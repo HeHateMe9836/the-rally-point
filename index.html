@@ -6,6 +6,9 @@
   <title>The Rally Point | Hell Let Loose Community Hub</title>
   <meta name="description" content="The free community hub for Hell Let Loose players. Find platoons, share tactics, and rally together.">
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4a5d23">
+  <link rel="apple-touch-icon" href="/icon-192.jpg">
 </head>
 <body>
   <header>
@@ -21,9 +24,11 @@
       </ul>
     </nav>
   </header>
-
   <main>
     <section class="hero">
+      <div class="smoke smoke1"></div>
+      <div class="smoke smoke2"></div>
+      <div class="smoke smoke3"></div>
       <h1>The Rally Point</h1>
       <p class="tagline">Hell Let Loose Community Hub</p>
       <p>Find your platoon. Share tactics. Rally together. Free for every soldier.</p>
@@ -32,26 +37,16 @@
         <a href="support.html" class="btn secondary">Support the Site</a>
       </div>
     </section>
-
     <section class="features">
-      <div class="card">
-        <h3>Platoon Listings</h3>
-        <p>Discover active Hell Let Loose platoons by region, play times, and style.</p>
-      </div>
-      <div class="card">
-        <h3>Community First</h3>
-        <p>A welcoming space focused on teamwork, tactics, and good games.</p>
-      </div>
-      <div class="card">
-        <h3>Free Forever</h3>
-        <p>No paywalls. Supported by the community through donations and partners.</p>
-      </div>
+      <div class="card"><h3>Platoon Listings</h3><p>Discover active Hell Let Loose platoons by region, play times, and style.</p></div>
+      <div class="card"><h3>Community First</h3><p>A welcoming space focused on teamwork, tactics, and good games.</p></div>
+      <div class="card"><h3>Free Forever</h3><p>No paywalls. Supported by the community through donations and partners.</p></div>
     </section>
   </main>
-
   <footer>
     <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
     <p><a href="rules.html">Community Rules</a> &bull; <a href="support.html">Support</a></p>
   </footer>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>
