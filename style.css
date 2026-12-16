@@ -6,17 +6,22 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #0f1419;
+  background: #1a2118;
   color: #e8e6e3;
   line-height: 1.6;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-image: url('camo.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+  background-color: #1a2118;
 }
 
 header {
-  background: #1a1f26;
-  border-bottom: 2px solid #c9a227;
+  background: rgba(26, 33, 24, 0.95);
+  border-bottom: 3px solid #4a5d23;
   padding: 1rem 2rem;
   position: sticky;
   top: 0;
@@ -34,10 +39,11 @@ nav {
 }
 
 .logo {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  color: #c9a227;
-  letter-spacing: 0.5px;
+  color: #a8b07a;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 nav ul {
@@ -48,7 +54,7 @@ nav ul {
 }
 
 nav a {
-  color: #e8e6e3;
+  color: #d4d0c8;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
@@ -56,7 +62,7 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  color: #c9a227;
+  color: #a8b07a;
 }
 
 main {
@@ -69,22 +75,26 @@ main {
 
 .hero {
   text-align: center;
-  padding: 3rem 1rem;
-  background: linear-gradient(180deg, #1a1f26 0%, #0f1419 100%);
+  padding: 4rem 1rem;
+  background: linear-gradient(rgba(26, 33, 24, 0.7), rgba(26, 33, 24, 0.85)), url('kursk.jpg');
+  background-size: cover;
+  background-position: center;
   border-radius: 8px;
   margin-bottom: 2rem;
-  border: 1px solid #2a3038;
+  border: 2px solid #4a5d23;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
 .hero h1 {
-  font-size: 2.8rem;
-  color: #c9a227;
+  font-size: 3rem;
+  color: #a8b07a;
   margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px #000;
 }
 
 .tagline {
-  font-size: 1.2rem;
-  color: #a0a0a0;
+  font-size: 1.3rem;
+  color: #c8c4bc;
   margin-bottom: 1rem;
 }
 
@@ -98,28 +108,29 @@ main {
 
 .btn {
   display: inline-block;
-  background: #c9a227;
-  color: #0f1419;
+  background: #4a5d23;
+  color: #e8e6e3;
   padding: 0.75rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
   font-weight: 600;
   transition: background 0.2s;
+  border: 1px solid #6b7f3a;
 }
 
 .btn:hover {
-  background: #e0b84a;
+  background: #5d742c;
 }
 
 .btn.secondary {
   background: transparent;
-  color: #c9a227;
-  border: 2px solid #c9a227;
+  color: #a8b07a;
+  border: 2px solid #a8b07a;
 }
 
 .btn.secondary:hover {
-  background: #c9a227;
-  color: #0f1419;
+  background: #4a5d23;
+  color: #e8e6e3;
 }
 
 .features {
@@ -130,26 +141,44 @@ main {
 }
 
 .card {
-  background: #1a1f26;
-  border: 1px solid #2a3038;
+  background: rgba(26, 33, 24, 0.9);
+  border: 1px solid #4a5d23;
   border-radius: 8px;
   padding: 1.5rem;
   transition: border-color 0.2s;
 }
 
 .card:hover {
-  border-color: #c9a227;
+  border-color: #a8b07a;
 }
 
 .card h3 {
-  color: #c9a227;
+  color: #a8b07a;
   margin-bottom: 0.5rem;
+}
+
+.page-hero {
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  border: 2px solid #4a5d23;
+  position: relative;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, rgba(26,33,24,0.8));
+  border-radius: 8px;
 }
 
 .placeholder-box,
 .support-options {
-  background: #1a1f26;
-  border: 1px dashed #3a4048;
+  background: rgba(26, 33, 24, 0.9);
+  border: 1px dashed #4a5d23;
   border-radius: 8px;
   padding: 2rem;
   margin: 1.5rem 0;
@@ -180,20 +209,20 @@ main {
 }
 
 h1 {
-  color: #c9a227;
+  color: #a8b07a;
   margin-bottom: 1rem;
-  font-size: 2rem;
+  font-size: 2.2rem;
 }
 
 h2 {
-  color: #c9a227;
+  color: #a8b07a;
   margin: 1.5rem 0 0.75rem;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
 }
 
 footer {
-  background: #1a1f26;
-  border-top: 1px solid #2a3038;
+  background: rgba(26, 33, 24, 0.95);
+  border-top: 2px solid #4a5d23;
   text-align: center;
   padding: 1.5rem;
   font-size: 0.9rem;
@@ -201,7 +230,7 @@ footer {
 }
 
 footer a {
-  color: #c9a227;
+  color: #a8b07a;
   text-decoration: none;
 }
 
@@ -211,7 +240,7 @@ footer a:hover {
 
 @media (max-width: 600px) {
   .hero h1 {
-    font-size: 2rem;
+    font-size: 2.2rem;
   }
   nav {
     flex-direction: column;
