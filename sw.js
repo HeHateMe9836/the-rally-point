@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v7';
+const CACHE_NAME = 'rallypoint-v8';
 const urlsToCache = [
   '/',
   '/index.html',
