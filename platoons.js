@@ -1,5 +1,6 @@
 /* The Rally Point platoon directory.
    Add a platoon by copying the example into this array. That is the only edit.
+   A production deploy announces each new platoon in Discord #general.
    Set featured: true on one platoon for Platoon of the Week.
    sponsor is optional. When featured and sponsor is set, the homepage shows
    "presented by [sponsor]". Leave sponsor off when nobody is sponsoring it.

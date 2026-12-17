@@ -1,4 +1,8 @@
 {
+  "framework": null,
+  "buildCommand": "node scripts/announce-new-platoons.js",
+  "outputDirectory": ".",
+  "ignoreCommand": "exit 1",
   "headers": [
     {
       "source": "/.well-known/assetlinks.json",
