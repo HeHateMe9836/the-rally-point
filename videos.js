@@ -27,6 +27,13 @@
   var ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
   function renderGameplay() {
+    var rallyCode = window.RALLY_POINT_DISCORD_INVITE;
+    if (rallyCode && /^[A-Za-z0-9-]{2,32}$/.test(rallyCode)) {
+      document.querySelectorAll("[data-rally-discord]").forEach(function (link) {
+        link.href = "https://discord.gg/" + rallyCode;
+      });
+    }
+
     document.querySelectorAll("[data-channel-link]").forEach(function (link) {
       link.href = CHANNEL.url;
     });

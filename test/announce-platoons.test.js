@@ -363,7 +363,12 @@ test("the repo directory file parses, and the build config stays static", functi
   assert.equal(vercel.buildCommand, "node scripts/announce-new-platoons.js");
   assert.equal(vercel.outputDirectory, ".");
   assert.equal(vercel.ignoreCommand, "exit 1");
-  assert.equal(vercel.rewrites, undefined);
+  assert.deepEqual(vercel.rewrites.map(function (item) {
+    return item.source + " -> " + item.destination;
+  }), [
+    "/platoons/:slug -> /api/platoon-page?slug=:slug",
+    "/sitemap.xml -> /api/sitemap"
+  ]);
   assert.equal(vercel.redirects, undefined);
   const header = vercel.headers.find(function (item) {
     return item.source === "/.well-known/assetlinks.json";

@@ -1,5 +1,9 @@
 /* GET /api/platoon-page?slug= — crawlable HTML for /platoons/<slug>.
-   Vercel rewrites the pretty URL here. The directory stays the source of truth. */
+   Vercel rewrites the pretty URL here. The directory stays the source of truth.
+   Optional Platoon HQ fields render only when a listing provides them:
+   roster [{ gamerTag, role }], announcements [{ date, title, body }],
+   featuredVideos [{ youtubeId, title, creator }]. Empty sections are omitted.
+   lib/platoon-render.js builds that HTML so this response and the browser match. */
 const fs = require("fs");
 const path = require("path");
 const slugApi = require("../lib/platoon-slug");
