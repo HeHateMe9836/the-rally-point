@@ -13,7 +13,9 @@
   root.id = "rally-bot";
   root.className = "rally-bot";
   root.innerHTML = ''
-    + '<button type="button" class="rally-launcher" aria-expanded="false" aria-controls="rally-panel">' + launcherLabel + '</button>'
+    + '<button type="button" class="rally-launcher" aria-expanded="false" aria-controls="rally-panel" aria-label="' + launcherLabel + '">'
+    + '<svg class="rally-launcher-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 5.4h10.8A2.4 2.4 0 0 1 18.2 7.8v5.2a2.4 2.4 0 0 1-2.4 2.4H10l-3.8 3.2v-3.2H5a2.4 2.4 0 0 1-2.4-2.4V7.8A2.4 2.4 0 0 1 5 5.4z"/><path fill="#243022" d="M6.7 9.1h7.2v1.45H6.7zm0 2.7h4.6v1.45H6.7z"/></svg>'
+    + '<span class="rally-launcher-label">' + launcherLabel + '</span></button>'
     + '<section id="rally-panel" class="rally-panel" role="dialog" aria-modal="false" aria-labelledby="rally-title" hidden>'
     + '  <div class="rally-head"><h2 id="rally-title">Rally Bot</h2><button type="button" class="rally-close">Close</button></div>'
     + '  <div class="rally-log" aria-live="polite"></div>'

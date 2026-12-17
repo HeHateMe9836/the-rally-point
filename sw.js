@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v6';
+const CACHE_NAME = 'rallypoint-v7';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -16,6 +16,7 @@ const urlsToCache = [
   '/lib/partner-fields.js',
   '/client-post.js',
   '/rally-bot.js',
+  '/motion.js',
   '/badge.js',
   '/badge.svg',
   '/badge.png',
