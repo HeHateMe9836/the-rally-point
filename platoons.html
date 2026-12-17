@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Platoons | The Rally Point</title>
-  <meta name="description" content="Browse active Hell Let Loose platoons or list your own. Find a group to run with at The Rally Point.">
+  <title>Hell Let Loose Platoons | HLL Clans Recruiting</title>
+  <meta name="description" content="Find a Hell Let Loose clan. Browse HLL platoons recruiting by region and playstyle, or list yours free.">
   <link rel="canonical" href="https://www.hllrallypoint.com/platoons.html">
-  <meta property="og:title" content="Platoons | The Rally Point">
-  <meta property="og:description" content="Browse active Hell Let Loose platoons or list your own. Find a group to run with at The Rally Point.">
+  <meta property="og:title" content="Hell Let Loose Platoons | HLL Clans Recruiting">
+  <meta property="og:description" content="Find a Hell Let Loose clan. Browse HLL platoons recruiting by region and playstyle, or list yours free.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.hllrallypoint.com/platoons.html">
   <meta property="og:site_name" content="The Rally Point">
@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Platoons | The Rally Point">
-  <meta name="twitter:description" content="Browse active Hell Let Loose platoons or list your own. Find a group to run with at The Rally Point.">
+  <meta name="twitter:title" content="Hell Let Loose Platoons | HLL Clans Recruiting">
+  <meta name="twitter:description" content="Find a Hell Let Loose clan. Browse HLL platoons recruiting by region and playstyle, or list yours free.">
   <meta name="twitter:image" content="https://www.hllrallypoint.com/og-image.jpg">
   <meta name="twitter:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,6 +27,13 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4a5d23">
   <link rel="apple-touch-icon" href="/icon-192.png">
+  <script type="application/ld+json" id="platoon-itemlist">
+  {"@context":"https://schema.org","@type":"ItemList","name":"Hell Let Loose platoons","url":"https://www.hllrallypoint.com/platoons.html","numberOfItems":0,"itemListElement":[]}
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <header>
@@ -42,6 +49,7 @@
         <li><a href="videos.html">Videos</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="partners.html">Partners</a></li>
+        <li><a href="sponsor.html">Sponsor</a></li>
         <li><a href="rules.html">Rules</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
@@ -51,7 +59,7 @@
     <section class="page-hero" style="--page-hero: url('platoon.jpg')">
       <h1>Platoon Listings</h1>
     </section>
-    <p>Looking for a group to run with? Browse active Hell Let Loose platoons, or list yours for free.</p>
+    <p>Find a Hell Let Loose clan. Browse HLL platoons recruiting by region and playstyle, or list yours for free.</p>
     <p class="page-actions"><a class="btn" href="signup.html">List your platoon</a></p>
     <div class="directory-tools">
       <label>Search
@@ -93,6 +101,7 @@
       <a href="signup.html">List Platoon</a>
       <a href="videos.html">Videos</a>
       <a href="partners.html">Partners</a>
+      <a href="sponsor.html">Sponsor</a>
       <a href="support.html">Support</a>
       <a href="rules.html">Rules</a>
       <a href="privacy.html">Privacy</a>
@@ -104,11 +113,14 @@
   <script src="lib/discord-invite.js"></script>
   <script src="lib/platoon-fields.js"></script>
   <script src="lib/partner-fields.js"></script>
+  <script src="lib/platoon-slug.js"></script>
+  <script src="lib/platoon-render.js"></script>
   <script src="platoons.js"></script>
   <script src="client-post.js"></script>
   <script src="directory.js"></script>
   <script src="rally-bot.js"></script>
   <script src="motion.js"></script>
+  <script src="analytics.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

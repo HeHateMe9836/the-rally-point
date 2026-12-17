@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy | The Rally Point</title>
-  <meta name="description" content="How The Rally Point handles platoon sign-ups, partner notes, YouTube embeds, and hosting logs. No accounts, and nothing is sold.">
+  <title>Privacy | The Rally Point HLL Community</title>
+  <meta name="description" content="How The Rally Point handles platoon sign-ups, partner notes, Vercel Web Analytics, and YouTube. No accounts, and nothing is sold.">
   <link rel="canonical" href="https://www.hllrallypoint.com/privacy.html">
-  <meta property="og:title" content="Privacy | The Rally Point">
-  <meta property="og:description" content="How The Rally Point handles platoon sign-ups, partner notes, YouTube embeds, and hosting logs. No accounts, and nothing is sold.">
+  <meta property="og:title" content="Privacy | The Rally Point HLL Community">
+  <meta property="og:description" content="How The Rally Point handles platoon sign-ups, partner notes, Vercel Web Analytics, and YouTube. No accounts, and nothing is sold.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.hllrallypoint.com/privacy.html">
   <meta property="og:site_name" content="The Rally Point">
@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy | The Rally Point">
-  <meta name="twitter:description" content="How The Rally Point handles platoon sign-ups, partner notes, YouTube embeds, and hosting logs. No accounts, and nothing is sold.">
+  <meta name="twitter:title" content="Privacy | The Rally Point HLL Community">
+  <meta name="twitter:description" content="How The Rally Point handles platoon sign-ups, partner notes, Vercel Web Analytics, and YouTube. No accounts, and nothing is sold.">
   <meta name="twitter:image" content="https://www.hllrallypoint.com/og-image.jpg">
   <meta name="twitter:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,6 +27,10 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4a5d23">
   <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <header>
@@ -42,6 +46,7 @@
         <li><a href="videos.html">Videos</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="partners.html">Partners</a></li>
+        <li><a href="sponsor.html">Sponsor</a></li>
         <li><a href="rules.html">Rules</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
@@ -82,6 +87,9 @@
     <h2>YouTube</h2>
     <p>The home page and the <a href="videos.html">Videos</a> page show Hell Let Loose clips. Thumbnail images are loaded from YouTube. The player itself stays unloaded until you press play. Playback uses YouTube's privacy-enhanced player, and YouTube may set its own cookies once that player loads. "Watch on YouTube" and the channel link open YouTube. YouTube's own policy covers what they do there. The Rally Point does not receive those cookies.</p>
 
+    <h2>Audience measurement</h2>
+    <p>The site uses Vercel Web Analytics, included with hosting. It counts page views and a few actions: a platoon listing submitted, a partner note sent, a Discord join link opened, a video played, and a partner link clicked. It does not use advertising cookies. Those actions are not tied to your name or email. Monthly visitor totals are not published on the site.</p>
+
     <h2>Hosting logs</h2>
     <p>The site is hosted on Vercel. Like most hosts, Vercel can log the network address, browser, and page you requested so the site can run and stay secure. The Rally Point does not use those logs to advertise, and it does not sell them.</p>
 
@@ -97,6 +105,7 @@
       <a href="signup.html">List Platoon</a>
       <a href="videos.html">Videos</a>
       <a href="partners.html">Partners</a>
+      <a href="sponsor.html">Sponsor</a>
       <a href="support.html">Support</a>
       <a href="rules.html">Rules</a>
       <a href="privacy.html">Privacy</a>
@@ -106,6 +115,7 @@
     <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
   <script src="motion.js"></script>
+  <script src="analytics.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

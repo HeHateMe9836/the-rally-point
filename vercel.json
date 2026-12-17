@@ -8,5 +8,17 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     }
-  ]
+  ],
+  "rewrites": [
+    { "source": "/platoons/:slug", "destination": "/api/platoon-page?slug=:slug" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+  ],
+  "functions": {
+    "api/sitemap.js": {
+      "includeFiles": "platoons.js"
+    },
+    "api/platoon-page.js": {
+      "includeFiles": "{platoons.js,platoon.html}"
+    }
+  }
 }

@@ -16,6 +16,8 @@
     { id: "GAhCpSKxi_g", title: "Hell Let Loose MG clip" }
   ];
 
+  window.RALLY_VIDEO_COUNT = GAMEPLAY_VIDEOS.length;
+
   var CHANNEL = {
     name: "HeHateMe",
     url: "https://www.youtube.com/@HeHateMe9836"
@@ -73,6 +75,9 @@
 
     button.append(img, play);
     button.addEventListener("click", function () {
+      if (typeof window.va === "function") {
+        window.va("event", { name: "video played", data: { video: video.id } });
+      }
       frame.replaceChildren(createEmbed(video.id, title));
     });
 
