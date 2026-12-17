@@ -18,6 +18,7 @@
    announcements: [{ date, title, body }] — notes from the platoon.
    featuredVideos: [{ youtubeId, title, creator }] — clips tagged with a member
    gamer tag. youtubeId is the 11-character YouTube id. creator is that gamer tag.
+   Clips in js/clips.js with a matching platoonSlug are merged into this section.
 */
 window.RALLY_PLATOONS = [
   // {

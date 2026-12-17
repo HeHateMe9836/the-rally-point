@@ -1,10 +1,13 @@
-const CACHE_NAME = 'rallypoint-v13';
+const CACHE_NAME = 'rallypoint-v14';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
   '/index.html',
   '/style.css',
   '/videos.js',
+  '/js/clips.js',
+  '/lib/clip-fields.js',
+  '/submit-clip.js',
   '/videos.html',
   '/platoons.html',
   '/platoons.js',
@@ -42,6 +45,9 @@ const urlsToCache = [
   '/sponsor.html',
   '/media-kit.html',
   '/platoon.html',
+  '/player.html',
+  '/lib/player-render.js',
+  '/player-page.js',
   '/analytics.js',
   '/audience.js',
   '/platoon-page.js',

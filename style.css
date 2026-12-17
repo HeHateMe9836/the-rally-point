@@ -152,8 +152,26 @@ body:has(.rally-bot) .site-footer { padding-bottom: calc(5.75rem + env(safe-area
 .video-card figcaption { padding: 0.9rem 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
 .video-card h3 { color: #a8b07a; font-size: 1.05rem; line-height: 1.35; margin: 0; }
 .video-byline { color: #c8c4bc; font-size: 0.92rem; margin: 0; }
-.video-card figcaption a { color: #a8b07a; font-weight: 600; text-decoration: none; margin-top: auto; }
+.video-card figcaption a { color: #a8b07a; font-weight: 600; text-decoration: none; }
+.video-card figcaption > a { margin-top: auto; }
 .video-card figcaption a:hover { color: #e8e6e3; text-decoration: underline; }
+.video-byline a, .platoon-badge { margin-top: 0; }
+.platoon-badge {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--paper);
+  background: rgba(74, 93, 35, 0.55);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.video-category, .video-date { margin: 0; color: var(--muted); font-size: 0.82rem; }
+.video-card h3 { overflow-wrap: anywhere; }
 @media (min-width: 700px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
 @media (min-width: 1201px) { .nav-check, .nav-burger { display: none; } }
@@ -787,6 +805,10 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
   background: #10150f;
 }
 .highlight-creator { margin: 0.2rem 0 0; color: var(--gold-soft); }
+.highlight-creator a { color: var(--gold); font-weight: 700; }
+.player-platoon-list { list-style: none; margin: 0.55rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+#submit-clip, #platoon-vs-platoon { scroll-margin-top: 5.25rem; }
+.channel-cta { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
 @media (min-width: 700px) {
   .highlight-list { grid-template-columns: 1fr 1fr; }
 }
@@ -799,4 +821,11 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
 }
 @media (max-width: 640px) {
   .frontline-actions .btn { display: block; text-align: center; }
+}
+@media (max-width: 480px) {
+  #clip-form .btn, .channel-cta .btn, #submit-clip .page-actions .btn, .clip-contest .page-actions .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
 }

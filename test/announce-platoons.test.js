@@ -367,6 +367,7 @@ test("the repo directory file parses, and the build config stays static", functi
     return item.source + " -> " + item.destination;
   }), [
     "/platoons/:slug -> /api/platoon-page?slug=:slug",
+    "/players/:slug -> /api/player-page?slug=:slug",
     "/sitemap.xml -> /api/sitemap"
   ]);
   assert.equal(vercel.redirects, undefined);
