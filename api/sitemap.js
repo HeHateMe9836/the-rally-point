@@ -1,6 +1,7 @@
 /* GET /sitemap.xml — public pages plus /platoons/<slug> when a listing exists. */
 const slugApi = require("../lib/platoon-slug");
 const loadPlatoons = require("../lib/load-platoons");
+const clipsApi = require("../js/clips");
 const PAGES = require("../lib/site-pages");
 
 function escapeXml(value) {
@@ -11,11 +12,16 @@ function escapeXml(value) {
     .replace(/"/g, "&quot;");
 }
 
-function urlsFor(platoons) {
+function urlsFor(platoons, clips) {
   var urls = PAGES.map(function (page) { return page.loc; });
   slugApi.indexPlatoons(platoons).forEach(function (entry) {
     urls.push("https://www.hllrallypoint.com/platoons/" + entry.slug);
   });
+  if (Array.isArray(clips)) {
+    clipsApi.creators(clips).forEach(function (player) {
+      urls.push("https://www.hllrallypoint.com/players/" + player.slug);
+    });
+  }
   return urls;
 }
 
@@ -47,7 +53,13 @@ async function handler(req, res) {
   } catch (error) {
     platoons = [];
   }
-  var xml = xmlFor(urlsFor(platoons));
+  var clipList = [];
+  try {
+    clipList = clipsApi.clips();
+  } catch (error) {
+    clipList = [];
+  }
+  var xml = xmlFor(urlsFor(platoons, clipList));
   if (method === "HEAD") {
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300, stale-while-revalidate=600");

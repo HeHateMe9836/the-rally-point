@@ -49,7 +49,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v13/);
+  assert.match(sw, /rallypoint-v14/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);
@@ -139,8 +139,8 @@ test("Platoon HQ sections render roster, announcements, and clips only when pres
 
 test("the founder profile shows the ten real clips and no invented stats", function () {
   const page = read("hehateme.html");
-  const videos = read("videos.js");
-  const ids = Array.from(videos.matchAll(/id:\s*"([A-Za-z0-9_-]{11})"/g), function (match) { return match[1]; });
+  const videos = read("js/clips.js");
+  const ids = Array.from(videos.matchAll(/youtubeId:\s*"([A-Za-z0-9_-]{11})"/g), function (match) { return match[1]; });
   assert.equal(ids.length, 10);
   assert.deepEqual(ids, CLIPS.map(function (clip) { return clip[0]; }));
   CLIPS.forEach(function (clip) {
@@ -149,6 +149,8 @@ test("the founder profile shows the ten real clips and no invented stats", funct
   });
   assert.match(page, /data-video-grid/);
   assert.match(page, /src="videos\.js"/);
+  assert.match(page, /src="js\/clips\.js"/);
+  assert.match(page, /data-creator="HeHateMe#9836"/);
   assert.match(page, /Approved platoon members can have their YouTube clips featured under their gamer tag too\./);
   assert.doesNotMatch(page, /\d[\d,]*\s+views/i);
   assert.doesNotMatch(page, /subscribers/i);

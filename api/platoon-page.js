@@ -11,6 +11,7 @@ const fields = require("../lib/platoon-fields");
 const discord = require("../lib/discord-invite");
 const render = require("../lib/platoon-render");
 const loadPlatoons = require("../lib/load-platoons");
+const clipsApi = require("../js/clips");
 
 function readTemplate() {
   return fs.readFileSync(path.join(__dirname, "..", "platoon.html"), "utf8");
@@ -66,7 +67,7 @@ function slugParam(req) {
   return String(value || "").slice(0, 120);
 }
 
-function pageFor(platoons, slug, template) {
+function pageFor(platoons, slug, template, clips) {
   var entry = slugApi.findBySlug(platoons, slug);
   if (!entry) {
     var missing = {
@@ -79,7 +80,8 @@ function pageFor(platoons, slug, template) {
     html = fillBody(html, "Platoon not listed", "Directory", render.renderMissing(), "server");
     return { status: 404, html: html };
   }
-  var model = render.modelFrom(entry, fields, discord);
+  var shared = Array.isArray(clips) ? clips : clipsApi.clips();
+  var model = render.modelFrom(entry, fields, discord, shared);
   var meta = render.metaFor(model);
   var html = fillHead(template, meta, render.jsonLd(model));
   html = fillBody(html, model.name, "Hell Let Loose platoon", render.renderBody(model), "server");

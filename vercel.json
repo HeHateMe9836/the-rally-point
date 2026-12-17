@@ -15,14 +15,18 @@
   ],
   "rewrites": [
     { "source": "/platoons/:slug", "destination": "/api/platoon-page?slug=:slug" },
+    { "source": "/players/:slug", "destination": "/api/player-page?slug=:slug" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ],
   "functions": {
     "api/sitemap.js": {
-      "includeFiles": "platoons.js"
+      "includeFiles": "{platoons.js,js/clips.js}"
     },
     "api/platoon-page.js": {
-      "includeFiles": "{platoons.js,platoon.html}"
+      "includeFiles": "{platoons.js,platoon.html,js/clips.js}"
+    },
+    "api/player-page.js": {
+      "includeFiles": "{platoons.js,player.html,js/clips.js}"
     }
   }
 }

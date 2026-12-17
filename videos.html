@@ -56,13 +56,14 @@
     <section class="page-hero" style="--page-hero: url('snow-tank.jpg')">
       <h1>HeHateMe Gameplay</h1>
     </section>
-    <p>Hell Let Loose clips from <a class="text-link" data-channel-link href="https://www.youtube.com/@HeHateMe9836">HeHateMe</a>, founder of The Rally Point. <a class="text-link" href="hehateme.html">HeHateMe#9836 profile</a>.</p>
+    <p>Hell Let Loose clips from the community, starting with founder <a class="text-link" data-channel-link href="https://www.youtube.com/@HeHateMe9836">HeHateMe</a>. <a class="text-link" href="hehateme.html">HeHateMe#9836 profile</a>. Approved clips show the player and their platoon.</p>
     <p class="channel-cta"><a class="btn secondary" data-channel-link href="https://www.youtube.com/@HeHateMe9836" target="_blank" rel="noopener noreferrer">HeHateMe on YouTube</a></p>
     <div class="video-grid" data-video-grid></div>
     <section class="clip-contest" id="platoon-vs-platoon" aria-labelledby="contest-heading">
       <h2 id="contest-heading"><span class="kicker">Monthly</span>Platoon vs. Platoon</h2>
       <p>A free monthly clip contest. Share a YouTube clip link in <a class="text-link" data-rally-discord href="https://discord.gg/xus3jbVfuY">The Rally Point Discord</a>. The community votes in Discord, and the winning platoon is featured on the homepage.</p>
       <p class="contest-open">Submissions are open for the first contest.</p>
+      <p class="page-actions"><a class="btn" href="#submit-clip">Submit a clip</a></p>
       <ol class="contest-categories">
         <li class="card">Best Tank Kill</li>
         <li class="card">Funniest Battlefield Moment</li>
@@ -76,6 +77,43 @@
         <li>The community votes in Discord.</li>
         <li>The winning platoon gets featured on the homepage.</li>
       </ol>
+    </section>
+    <section class="clip-submit" id="submit-clip" aria-labelledby="submit-clip-heading">
+      <h2 id="submit-clip-heading">Submit a Clip</h2>
+      <p>Free for every soldier. Host the clip on YouTube, then paste the link. HeHateMe reviews it. Once approved, it shows on your player profile, your platoon's HQ page, and this Videos feed.</p>
+      <p id="clip-banner" class="form-banner" role="status" tabindex="-1" hidden></p>
+      <form id="clip-form" class="sheet" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label>Company website<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <label class="field">Gamer tag
+          <input name="gamerTag" required maxlength="40" autocomplete="nickname" placeholder="HeHateMe#9836">
+          <span class="field-error" data-error="gamerTag"></span>
+        </label>
+        <label class="field">YouTube link
+          <input name="youtubeUrl" required maxlength="500" inputmode="url" placeholder="https://youtu.be/…" autocomplete="off">
+          <span class="counter">A watch link, youtu.be link, Shorts link, or the 11-character video id.</span>
+          <span class="field-error" data-error="youtubeUrl"></span>
+        </label>
+        <label class="field">Clip title
+          <input name="title" required maxlength="120" placeholder="Hill push on Omaha">
+          <span class="field-error" data-error="title"></span>
+        </label>
+        <label class="field"><span>Platoon <span class="optional">optional</span></span>
+          <input name="platoon" maxlength="80" placeholder="Platoon name or slug">
+          <span class="field-error" data-error="platoon"></span>
+        </label>
+        <label class="field">Category
+          <select name="category"></select>
+          <span class="field-error" data-error="category"></span>
+        </label>
+        <label class="field"><span>Notes <span class="optional">optional</span></span>
+          <textarea name="notes" maxlength="500" rows="4" placeholder="What should people watch for?"></textarea>
+          <span id="clip-notes-count" class="counter">0 / 500</span>
+          <span class="field-error" data-error="notes"></span>
+        </label>
+        <button class="btn btn-lg" type="submit">Submit clip</button>
+      </form>
     </section>
     <noscript>
       <p>JavaScript is required to load these clips here. Watch them on <a href="https://www.youtube.com/@HeHateMe9836">HeHateMe's YouTube channel</a>.</p>
@@ -99,7 +137,11 @@
     <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
   <script src="js/config.js"></script>
+  <script src="js/clips.js"></script>
   <script src="videos.js"></script>
+  <script src="lib/clip-fields.js"></script>
+  <script src="client-post.js"></script>
+  <script src="submit-clip.js"></script>
   <script src="motion.js"></script>
   <script src="analytics.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>

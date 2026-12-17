@@ -47,7 +47,7 @@ test("manifest is installable and names the shortcuts", function () {
 
 test("service worker caches a new version and falls back offline", function () {
   const source = read("sw.js");
-  assert.match(source, /rallypoint-v13/);
+  assert.match(source, /rallypoint-v14/);
   assert.match(source, /startsWith\('\/_vercel\/'\)/);
   assert.match(source, /sponsor\.html/);
   assert.match(source, /offline\.html/);
@@ -82,6 +82,7 @@ test("asset links name the app and keep the fingerprint marked", function () {
   assert.ok(header.headers.some(item => item.key === "Content-Type" && item.value === "application/json"));
   assert.deepEqual(vercel.rewrites.map(item => item.source + " -> " + item.destination), [
     "/platoons/:slug -> /api/platoon-page?slug=:slug",
+    "/players/:slug -> /api/player-page?slug=:slug",
     "/sitemap.xml -> /api/sitemap"
   ]);
   assert.equal(vercel.redirects, undefined);
