@@ -6,6 +6,8 @@
    region: NA, EU, UK, OCE, ASIA, SA, GLOBAL
    platform: PC, Xbox, PlayStation, Crossplay
    playstyles: Competitive, Casual, Milsim, Training/New Player Friendly
+   discord: a discord.gg or discord.com/invite link. The directory uses it
+   for the Join button and, when the invite is still live, member and online counts.
 */
 window.RALLY_PLATOONS = [
   // {

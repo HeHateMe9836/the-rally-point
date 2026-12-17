@@ -68,6 +68,25 @@
       <p class="stats-invite">Be one of the first platoons. <a href="signup.html">List yours</a> — it is free.</p>
     </div>
   </section>
+  <section class="discord-band" id="rally-discord-band" hidden>
+    <div class="discord-band-inner">
+      <article class="rally-discord" aria-labelledby="rally-discord-heading">
+        <p class="eyebrow">Community server</p>
+        <h2 id="rally-discord-heading">Join the Rally Point Discord</h2>
+        <div class="rally-discord-live" id="rally-discord-live" hidden>
+          <img class="rally-discord-icon" id="rally-discord-icon" alt="" width="64" height="64" hidden>
+          <div class="rally-discord-live-copy">
+            <p class="rally-discord-name" id="rally-discord-name" hidden></p>
+            <p class="rally-discord-counts">
+              <span id="rally-discord-members"></span>
+              <span class="online-now"><span class="online-dot" aria-hidden="true"></span><span id="rally-discord-online"></span></span>
+            </p>
+          </div>
+        </div>
+        <a class="btn" id="rally-discord-join" target="_blank" rel="noopener noreferrer" aria-label="Join the Rally Point Discord">Join</a>
+      </article>
+    </div>
+  </section>
   <main id="content">
     <section class="how" aria-labelledby="how-heading">
       <h2 id="how-heading"><span class="kicker">Field manual</span>How it works</h2>
@@ -135,6 +154,8 @@
     <p class="footer-free">Free for every soldier</p>
     <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
+  <script src="js/config.js"></script>
+  <script src="lib/discord-invite.js"></script>
   <script src="lib/platoon-fields.js"></script>
   <script src="lib/partner-fields.js"></script>
   <script src="platoons.js"></script>
