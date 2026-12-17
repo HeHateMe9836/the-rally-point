@@ -32,7 +32,7 @@
   <header>
     <a class="skip-link" href="#content">Skip to content</a>
     <nav>
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <a href="index.html" class="logo"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
       <input type="checkbox" id="nav-toggle" class="nav-check">
       <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
       <ul id="site-nav">
@@ -48,15 +48,10 @@
     </nav>
   </header>
   <main id="content">
-    <div class="page-hero" style="--hero: url('snow-tank.jpg')">
-      <p class="kicker">Sustain</p>
+    <section class="page-hero" style="--page-hero: url('snow-tank.jpg')">
       <h1>Support The Rally Point</h1>
-    </div>
+    </section>
     <p>The site is free for everyone. Your support helps keep the lights on.</p>
-    <div class="section-head">
-      <p class="kicker">Contribute</p>
-      <h2>Ways to help</h2>
-    </div>
     <div class="support-options">
       <div class="card"><h3>Ko-fi</h3><p>One-time or monthly support</p><a href="#" class="btn">Ko-fi Link Coming Soon</a></div>
       <div class="card"><h3>Buy Me a Coffee</h3><p>Fuel the next feature</p><a href="#" class="btn">BMC Link Coming Soon</a></div>
@@ -64,20 +59,19 @@
     </div>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="" width="36" height="36">The Rally Point</a>
-      <p class="footer-tag">Find your platoon. Rally together.</p>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="platoons.html">Platoons</a>
-        <a href="signup.html">List Platoon</a>
-        <a href="videos.html">Videos</a>
-        <a href="partners.html">Partners</a>
-        <a href="support.html">Support</a>
-        <a href="rules.html">Rules</a>
-      </nav>
-      <p class="footer-owner">Owned by HeHateMe#9836</p>
-      <p class="footer-free">Free for every soldier</p>
-    </div>
+    <a class="logo footer-logo" href="index.html"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
+    <p class="footer-tag">Find your platoon. Rally together.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="platoons.html">Platoons</a>
+      <a href="signup.html">List Platoon</a>
+      <a href="videos.html">Videos</a>
+      <a href="partners.html">Partners</a>
+      <a href="support.html">Support</a>
+      <a href="rules.html">Rules</a>
+    </nav>
+    <p class="footer-own">Owned by HeHateMe#9836</p>
+    <p class="footer-free">Free for every soldier</p>
+    <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
   <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>

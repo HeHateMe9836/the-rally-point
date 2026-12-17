@@ -32,7 +32,7 @@
   <header>
     <a class="skip-link" href="#content">Skip to content</a>
     <nav>
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <a href="index.html" class="logo"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
       <input type="checkbox" id="nav-toggle" class="nav-check">
       <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
       <ul id="site-nav">
@@ -48,10 +48,9 @@
     </nav>
   </header>
   <main id="content">
-    <div class="page-hero" style="--hero: url('map.jpg')">
-      <p class="kicker">Orders</p>
+    <section class="page-hero" style="--page-hero: url('map.jpg')">
       <h1>Community Rules</h1>
-    </div>
+    </section>
     <p>Keep The Rally Point a welcoming place for every Hell Let Loose player.</p>
     <ol class="rules">
       <li><strong>Respect every soldier.</strong> No harassment, slurs, or personal attacks.</li>
@@ -62,26 +61,23 @@
       <li><strong>Settle beef privately.</strong></li>
       <li><strong>Report, don't retaliate.</strong></li>
     </ol>
-    <div class="divider" aria-hidden="true"><span></span></div>
-    <p class="kicker">Discipline</p>
-    <h2>Enforcement</h2>
+    <h2><span class="kicker">Standing orders</span>Enforcement</h2>
     <p>Warnings, then suspensions, then bans. Appeals to HeHateMe#9836.</p>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="" width="36" height="36">The Rally Point</a>
-      <p class="footer-tag">Find your platoon. Rally together.</p>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="platoons.html">Platoons</a>
-        <a href="signup.html">List Platoon</a>
-        <a href="videos.html">Videos</a>
-        <a href="partners.html">Partners</a>
-        <a href="support.html">Support</a>
-        <a href="rules.html">Rules</a>
-      </nav>
-      <p class="footer-owner">Owned by HeHateMe#9836</p>
-      <p class="footer-free">Free for every soldier</p>
-    </div>
+    <a class="logo footer-logo" href="index.html"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
+    <p class="footer-tag">Find your platoon. Rally together.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="platoons.html">Platoons</a>
+      <a href="signup.html">List Platoon</a>
+      <a href="videos.html">Videos</a>
+      <a href="partners.html">Partners</a>
+      <a href="support.html">Support</a>
+      <a href="rules.html">Rules</a>
+    </nav>
+    <p class="footer-own">Owned by HeHateMe#9836</p>
+    <p class="footer-free">Free for every soldier</p>
+    <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
   <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>

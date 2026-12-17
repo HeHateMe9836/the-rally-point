@@ -1,42 +1,57 @@
-/* Gentle scroll fade-in. No-ops when the visitor prefers reduced motion. */
+/* Gentle reveal for sections and cards. No-ops when motion is reduced. */
 (function () {
-  if (!window.IntersectionObserver) return;
+  if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var sel = ".how-step, .card, .platoon-card, .video-card, .empty-state, .promise, .rules > li, .badge-kit, .sheet";
-  document.documentElement.classList.add("js-motion");
+  var sel = [
+    ".page-hero",
+    ".how-steps > li",
+    ".features > .card",
+    ".support-options > .card",
+    ".offer-card",
+    ".platoon-card",
+    ".video-card",
+    ".promise",
+    ".empty-state",
+    ".badge-kit",
+    ".rules",
+    "main > section > h2",
+    ".gameplay-intro"
+  ].join(",");
 
-  var io = new IntersectionObserver(function (entries) {
+  document.documentElement.classList.add("js-motion");
+  var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-in");
-      io.unobserve(entry.target);
+      observer.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
 
-  function arm(el) {
-    if (!el || el.nodeType !== 1 || !el.matches || !el.matches(sel) || el.classList.contains("reveal")) return;
-    var n = 0;
-    var prev = el.previousElementSibling;
-    while (prev && n < 4) {
-      if (prev.matches && prev.matches(sel)) n += 1;
-      prev = prev.previousElementSibling;
-    }
-    el.style.setProperty("--d", (n * 70) + "ms");
-    el.classList.add("reveal");
-    io.observe(el);
+  function arm(node) {
+    if (!node || node.nodeType !== 1 || !node.matches || !node.matches(sel)) return;
+    if (node.classList.contains("reveal")) return;
+    node.classList.add("reveal");
+    observer.observe(node);
   }
 
-  function scan(root) {
-    if (!root || root.nodeType !== 1) return;
-    if (root.matches && root.matches(sel)) arm(root);
-    if (root.querySelectorAll) root.querySelectorAll(sel).forEach(arm);
+  document.querySelectorAll(sel).forEach(arm);
+
+  if (window.MutationObserver) {
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        record.addedNodes.forEach(function (node) {
+          if (!node || node.nodeType !== 1) return;
+          arm(node);
+          if (node.querySelectorAll) node.querySelectorAll(sel).forEach(arm);
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
-  scan(document.body);
-  new MutationObserver(function (records) {
-    records.forEach(function (record) {
-      record.addedNodes.forEach(scan);
+  window.setTimeout(function () {
+    document.querySelectorAll(".reveal:not(.is-in)").forEach(function (node) {
+      node.classList.add("is-in");
     });
-  }).observe(document.body, { childList: true, subtree: true });
+  }, 1600);
 })();

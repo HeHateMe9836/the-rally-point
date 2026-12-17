@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v7';
+const CACHE_NAME = 'rallypoint-v8';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -17,6 +17,9 @@ const urlsToCache = [
   '/client-post.js',
   '/rally-bot.js',
   '/motion.js',
+  '/bullet-hole.svg',
+  '/logo-mark.webp',
+  '/404.html',
   '/badge.js',
   '/badge.svg',
   '/badge.png',
