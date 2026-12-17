@@ -30,11 +30,15 @@
 </head>
 <body>
   <header>
+    <a class="skip-link" href="#content">Skip to content</a>
     <nav>
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point">The Rally Point</a>
-      <ul>
-        <li><a href="index.html">Home</a></li>
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <input type="checkbox" id="nav-toggle" class="nav-check">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
+      <ul id="site-nav">
+        <li><a href="index.html" class="active">Home</a></li>
         <li><a href="platoons.html">Platoons</a></li>
+        <li><a href="signup.html">List Platoon</a></li>
         <li><a href="videos.html">Videos</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="partners.html">Partners</a></li>
@@ -43,15 +47,29 @@
       </ul>
     </nav>
   </header>
-  <main>
-    <section class="hero">
+  <section class="battle-hero" aria-label="The Rally Point">
+    <div class="kenburns" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <img class="hero-mark" src="icon-192.jpg" alt="" width="88" height="88">
+      <p class="eyebrow">Hell Let Loose Community Hub</p>
       <h1>The Rally Point</h1>
-      <p class="tagline">Hell Let Loose Community Hub</p>
-      <p>Find your platoon. Share tactics. Rally together. Free for every soldier.</p>
+      <p class="tagline">Find your platoon. Rally together. Free for every soldier.</p>
       <div class="cta">
-        <a href="platoons.html" class="btn">Browse Platoons</a>
-        <a href="support.html" class="btn secondary">Support the Site</a>
+        <a href="platoons.html" class="btn btn-lg">Find a Platoon</a>
+        <a href="signup.html" class="btn btn-lg secondary">List Your Platoon</a>
       </div>
+    </div>
+  </section>
+  <section class="stats-band" aria-label="Community roster">
+    <div id="stats-bar" class="stats-inner">
+      <p class="stats-invite">Be one of the first platoons. <a href="signup.html">List yours</a> — it is free.</p>
+    </div>
+  </section>
+  <main id="content">
+    <section class="featured" id="featured-platoon" hidden>
+      <h2 id="featured-heading">Platoon of the Week</h2>
+      <p class="presented" id="featured-sponsor" hidden></p>
+      <div id="featured-slot"></div>
     </section>
     <section class="gameplay" aria-labelledby="gameplay-heading">
       <h2 id="gameplay-heading">Featured Gameplay</h2>
@@ -70,9 +88,15 @@
   </main>
   <footer>
     <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
-    <p><a href="rules.html">Community Rules</a> &bull; <a href="support.html">Support</a></p>
+    <p><a href="platoons.html">Platoons</a> &bull; <a href="signup.html">List your platoon</a> &bull; <a href="partners.html">Partners</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="about.html#badge">Badge</a></p>
   </footer>
+  <script src="lib/platoon-fields.js"></script>
+  <script src="lib/partner-fields.js"></script>
+  <script src="platoons.js"></script>
+  <script src="client-post.js"></script>
+  <script src="directory.js"></script>
   <script src="videos.js"></script>
+  <script src="rally-bot.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

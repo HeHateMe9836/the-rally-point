@@ -29,12 +29,25 @@
   <link rel="apple-touch-icon" href="/icon-192.jpg">
 </head>
 <body>
-  <header><nav><a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point">The Rally Point</a><ul>
-    <li><a href="index.html">Home</a></li><li><a href="platoons.html">Platoons</a></li><li><a href="videos.html">Videos</a></li>
-    <li><a href="support.html" class="active">Support</a></li><li><a href="partners.html">Partners</a></li>
-    <li><a href="rules.html">Rules</a></li><li><a href="about.html">About</a></li>
-  </ul></nav></header>
-  <main>
+  <header>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <nav>
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <input type="checkbox" id="nav-toggle" class="nav-check">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
+      <ul id="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platoons.html">Platoons</a></li>
+        <li><a href="signup.html">List Platoon</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="support.html" class="active">Support</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
     <div class="page-hero" style="background-image: url('snow-tank.jpg');"></div>
     <h1>Support The Rally Point</h1>
     <p>The site is free for everyone. Your support helps keep the lights on.</p>
@@ -44,7 +57,10 @@
       <div class="card"><h3>PayPal</h3><p>Direct support</p><a href="#" class="btn">PayPal Link Coming Soon</a></div>
     </div>
   </main>
-  <footer><p>The Rally Point &copy; 2026 &bull; <a href="index.html">Home</a></p></footer>
+  <footer>
+    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
+    <p><a href="partners.html">Partners</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="index.html">Home</a></p>
+  </footer>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

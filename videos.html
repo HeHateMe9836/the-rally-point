@@ -29,12 +29,25 @@
   <link rel="apple-touch-icon" href="/icon-192.jpg">
 </head>
 <body>
-  <header><nav><a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point">The Rally Point</a><ul>
-    <li><a href="index.html">Home</a></li><li><a href="platoons.html">Platoons</a></li><li><a href="videos.html" class="active">Videos</a></li>
-    <li><a href="support.html">Support</a></li><li><a href="partners.html">Partners</a></li>
-    <li><a href="rules.html">Rules</a></li><li><a href="about.html">About</a></li>
-  </ul></nav></header>
-  <main>
+  <header>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <nav>
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <input type="checkbox" id="nav-toggle" class="nav-check">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
+      <ul id="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platoons.html">Platoons</a></li>
+        <li><a href="signup.html">List Platoon</a></li>
+        <li><a href="videos.html" class="active">Videos</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
     <div class="page-hero" style="background-image: url('snow-tank.jpg');"></div>
     <h1>HeHateMe Gameplay</h1>
     <p>Hell Let Loose clips from <a class="text-link" data-channel-link href="https://www.youtube.com/@HeHateMe9836">HeHateMe</a>, founder of The Rally Point.</p>
@@ -44,7 +57,10 @@
       <p>JavaScript is required to load these clips here. Watch them on <a href="https://www.youtube.com/@HeHateMe9836">HeHateMe's YouTube channel</a>.</p>
     </noscript>
   </main>
-  <footer><p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; <a href="index.html">Home</a></p></footer>
+  <footer>
+    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
+    <p><a href="platoons.html">Platoons</a> &bull; <a href="signup.html">List your platoon</a> &bull; <a href="partners.html">Partners</a> &bull; <a href="index.html">Home</a></p>
+  </footer>
   <script src="videos.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>

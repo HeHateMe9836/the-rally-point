@@ -1,0 +1,23 @@
+/* The Rally Point platoon directory.
+   Add a platoon by copying the example into this array. That is the only edit.
+   Set featured: true on one platoon for Platoon of the Week.
+   sponsor is optional. When featured and sponsor is set, the homepage shows
+   "presented by [sponsor]". Leave sponsor off when nobody is sponsoring it.
+   region: NA, EU, UK, OCE, ASIA, SA, GLOBAL
+   platform: PC, Xbox, PlayStation, Crossplay
+   playstyles: Competitive, Casual, Milsim, Training/New Player Friendly
+*/
+window.RALLY_PLATOONS = [
+  // {
+  //   name: "Example Rifles",
+  //   discord: "https://discord.gg/example",
+  //   logo: "",
+  //   region: "NA",
+  //   platform: "PC",
+  //   playstyles: ["Casual", "Training/New Player Friendly"],
+  //   members: 24,
+  //   pitch: "Evening ops on NA servers. New riflemen welcome.",
+  //   featured: true,
+  //   sponsor: "Example Outfitters"
+  // }
+];
