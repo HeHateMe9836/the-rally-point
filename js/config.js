@@ -1,3 +1,2 @@
-/* Site settings. Swap this for a never-expiring invite when one is ready.
-   The current code expires about 30 days after it was issued. */
-window.RALLY_POINT_DISCORD_INVITE = "MgyMxX488";
+/* Site settings. Permanent invite to #general. This code never expires. */
+window.RALLY_POINT_DISCORD_INVITE = "xus3jbVfuY";

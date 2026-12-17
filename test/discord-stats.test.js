@@ -56,15 +56,15 @@ test.afterEach(function () {
 });
 
 test("extracts a bare code and strips invite prefixes without changing case", function () {
-  assert.equal(discord.extractCode("MgyMxX488"), "MgyMxX488");
-  assert.equal(discord.extractCode("https://discord.gg/MgyMxX488"), "MgyMxX488");
-  assert.equal(discord.extractCode("discord.gg/MgyMxX488/"), "MgyMxX488");
-  assert.equal(discord.extractCode("https://discord.com/invite/MgyMxX488?event=1"), "MgyMxX488");
+  assert.equal(discord.extractCode("xus3jbVfuY"), "xus3jbVfuY");
+  assert.equal(discord.extractCode("https://discord.gg/xus3jbVfuY"), "xus3jbVfuY");
+  assert.equal(discord.extractCode("discord.gg/xus3jbVfuY/"), "xus3jbVfuY");
+  assert.equal(discord.extractCode("https://discord.com/invite/xus3jbVfuY?event=1"), "xus3jbVfuY");
   assert.equal(discord.extractCode("http://www.discordapp.com/invite/Ab-12"), "Ab-12");
   assert.equal(discord.extractCode("not a code"), "");
-  assert.equal(discord.extractCode("https://example.com/invite/MgyMxX488"), "");
+  assert.equal(discord.extractCode("https://example.com/invite/xus3jbVfuY"), "");
   assert.equal(discord.extractCode("bad<code>"), "");
-  assert.equal(discord.inviteUrl("discord.com/invite/MgyMxX488"), "https://discord.gg/MgyMxX488");
+  assert.equal(discord.inviteUrl("discord.com/invite/xus3jbVfuY"), "https://discord.gg/xus3jbVfuY");
 });
 
 test("a live invite returns the guild name, icon, and counts", async function () {
@@ -73,16 +73,16 @@ test("a live invite returns the guild name, icon, and counts", async function ()
     captured = { url: url, options: options };
     return jsonResponse(200, guildBody());
   };
-  const result = await invoke("/api/discord-stats?code=https://discord.gg/MgyMxX488");
+  const result = await invoke("/api/discord-stats?code=https://discord.gg/xus3jbVfuY");
   assert.equal(result.statusCode, 200);
   assert.equal(result.payload.ok, true);
-  assert.equal(result.payload.code, "MgyMxX488");
+  assert.equal(result.payload.code, "xus3jbVfuY");
   assert.equal(result.payload.name, "The Rally Point");
   assert.equal(result.payload.members, 128);
   assert.equal(result.payload.online, 14);
   assert.equal(result.payload.icon, "https://cdn.discordapp.com/icons/1582987910175662194/7aa476e02ef02c87cb404205b9015ad3.png?size=128");
   assert.equal(JSON.stringify(result.payload).includes("should-not-leak"), false);
-  assert.equal(captured.url, "https://discord.com/api/v10/invites/MgyMxX488?with_counts=true");
+  assert.equal(captured.url, "https://discord.com/api/v10/invites/xus3jbVfuY?with_counts=true");
   assert.equal(captured.options.headers.Authorization, undefined);
   assert.match(result.headers["cache-control"], /s-maxage=300/);
   assert.match(result.headers["cache-control"], /stale-while-revalidate=300/);
@@ -125,7 +125,7 @@ test("429 backs off and retries, then returns the invite", async function () {
     if (calls === 1) return jsonResponse(429, { retry_after: 0, message: "You are being rate limited." }, { "retry-after": "0" });
     return jsonResponse(200, guildBody({ approximate_member_count: 9, approximate_presence_count: 2 }));
   };
-  const result = await invoke("/api/discord-stats?code=MgyMxX488");
+  const result = await invoke("/api/discord-stats?code=xus3jbVfuY");
   assert.equal(calls, 2);
   assert.equal(result.payload.ok, true);
   assert.equal(result.payload.members, 9);
@@ -136,7 +136,7 @@ test("repeated 429s surface as rate_limited with a short cache", async function 
   global.fetch = async function () {
     return jsonResponse(429, { retry_after: 0 }, { "retry-after": "0" });
   };
-  const result = await invoke("/api/discord-stats?code=MgyMxX488");
+  const result = await invoke("/api/discord-stats?code=xus3jbVfuY");
   assert.equal(result.payload.ok, false);
   assert.equal(result.payload.reason, "rate_limited");
   assert.match(result.headers["cache-control"], /s-maxage=15/);
@@ -160,7 +160,7 @@ test("missing code and unsupported methods are rejected", async function () {
   global.fetch = async function () { throw new Error("should not send"); };
   const missing = await invoke("/api/discord-stats");
   const empty = await invoke("/api/discord-stats?code=");
-  const posted = await invoke("/api/discord-stats?code=MgyMxX488", "POST");
+  const posted = await invoke("/api/discord-stats?code=xus3jbVfuY", "POST");
   assert.equal(missing.statusCode, 400);
   assert.equal(missing.payload.reason, "missing_code");
   assert.equal(empty.statusCode, 400);
