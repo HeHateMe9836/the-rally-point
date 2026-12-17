@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Partners | The Rally Point</title>
-  <meta name="description" content="Partners of The Rally Point. Brands that fit the Hell Let Loose military gaming community.">
+  <meta name="description" content="Sponsor The Rally Point, a free Hell Let Loose hub for players and platoon leaders. Contact us for rates. Labeled placements, no pop-ups, and no paywall.">
   <link rel="canonical" href="https://www.hllrallypoint.com/partners.html">
   <meta property="og:title" content="Partners | The Rally Point">
-  <meta property="og:description" content="Partners of The Rally Point. Brands that fit the Hell Let Loose military gaming community.">
+  <meta property="og:description" content="Sponsor The Rally Point, a free Hell Let Loose hub for players and platoon leaders. Contact us for rates. Labeled placements, no pop-ups, and no paywall.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.hllrallypoint.com/partners.html">
   <meta property="og:site_name" content="The Rally Point">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Partners | The Rally Point">
-  <meta name="twitter:description" content="Partners of The Rally Point. Brands that fit the Hell Let Loose military gaming community.">
+  <meta name="twitter:description" content="Sponsor The Rally Point, a free Hell Let Loose hub for players and platoon leaders. Contact us for rates. Labeled placements, no pop-ups, and no paywall.">
   <meta name="twitter:image" content="https://www.hllrallypoint.com/og-image.jpg">
   <meta name="twitter:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -29,18 +29,137 @@
   <link rel="apple-touch-icon" href="/icon-192.jpg">
 </head>
 <body>
-  <header><nav><a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point">The Rally Point</a><ul>
-    <li><a href="index.html">Home</a></li><li><a href="platoons.html">Platoons</a></li><li><a href="videos.html">Videos</a></li>
-    <li><a href="support.html">Support</a></li><li><a href="partners.html" class="active">Partners</a></li>
-    <li><a href="rules.html">Rules</a></li><li><a href="about.html">About</a></li>
-  </ul></nav></header>
-  <main>
+  <header>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <nav>
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <input type="checkbox" id="nav-toggle" class="nav-check">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
+      <ul id="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platoons.html">Platoons</a></li>
+        <li><a href="signup.html">List Platoon</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="partners.html" class="active">Partners</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
     <div class="page-hero" style="background-image: url('rubble.jpg');"></div>
     <h1>Partners</h1>
-    <p>We work with brands that fit the military gaming community.</p>
-    <div class="placeholder-box"><h3>Featured Partners</h3><p>Partner spots coming soon.</p></div>
+    <p class="lede">The Rally Point is a free Hell Let Loose hub. Players come here to find a platoon. Platoon leaders come here to recruit. The community is growing, and a few quiet placements help keep the lights on.</p>
+
+    <h2>Who you reach</h2>
+    <ul class="audience">
+      <li>Hell Let Loose players looking for a platoon</li>
+      <li>Platoon leaders recruiting on Discord</li>
+      <li>A growing free community hub</li>
+    </ul>
+
+    <h2>Sponsor options</h2>
+    <p>Contact us for rates. Tell us which placement fits, and HeHateMe will follow up. Nothing here is a checkout.</p>
+    <div class="offer-grid">
+      <article class="card offer-card">
+        <h3>Homepage banner</h3>
+        <p>A labeled banner on the homepage, beside the community tools.</p>
+        <p class="rates">Contact us for rates</p>
+      </article>
+      <article class="card offer-card">
+        <h3>Featured Platoon of the Week, presented by your brand</h3>
+        <p>Your name on that week's featured platoon. The label only shows when a sponsor is set.</p>
+        <p class="rates">Contact us for rates</p>
+      </article>
+      <article class="card offer-card">
+        <h3>Sponsor shout-out on the Videos page</h3>
+        <p>A labeled mention next to HeHateMe's Hell Let Loose clips.</p>
+        <p class="rates">Contact us for rates</p>
+      </article>
+      <article class="card offer-card">
+        <h3>Partner logo wall</h3>
+        <p>Your logo on this page, linking to your site.</p>
+        <p class="rates">Contact us for rates</p>
+      </article>
+    </div>
+
+    <section class="promise" aria-labelledby="promise-heading">
+      <h2 id="promise-heading">Quiet on purpose</h2>
+      <ul>
+        <li>Placements are clearly labeled.</li>
+        <li>No pop-ups.</li>
+        <li>Players are never paywalled. The platoon directory stays free.</li>
+      </ul>
+    </section>
+
+    <h2>Partner logo wall</h2>
+    <div id="partner-wall">
+      <div class="empty-state">
+        <h3>The wall is open</h3>
+        <p>Partner logos show up here after a placement is confirmed. The first spot is waiting.</p>
+        <a class="btn" href="#become-a-partner">Become a Partner</a>
+      </div>
+    </div>
+
+    <h2 id="become-a-partner">Become a Partner</h2>
+    <p>Send a note. HeHateMe reads it and replies with what a placement would look like.</p>
+    <p id="partner-banner" class="form-banner" role="status" hidden></p>
+    <form id="partner-form" class="sheet" novalidate>
+      <div class="hp" aria-hidden="true">
+        <label>Phone<input type="text" name="phone" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <label class="field">Brand or company
+        <input name="brand" required maxlength="80" autocomplete="organization">
+        <span class="field-error" data-error="brand"></span>
+      </label>
+      <label class="field">Website
+        <input name="website" required inputmode="url" placeholder="https://example.com" autocomplete="url">
+        <span class="field-error" data-error="website"></span>
+      </label>
+      <div class="split">
+        <label class="field">Contact name
+          <input name="contactName" required maxlength="80" autocomplete="name">
+          <span class="field-error" data-error="contactName"></span>
+        </label>
+        <label class="field">Email or Discord
+          <input name="contact" required maxlength="120" autocomplete="email">
+          <span class="field-error" data-error="contact"></span>
+        </label>
+      </div>
+      <fieldset class="field">
+        <legend>Interested in</legend>
+        <div id="partner-options" class="choice-row"></div>
+        <span class="field-error" data-error="options"></span>
+      </fieldset>
+      <label class="field">Budget range
+        <select name="budget" required>
+          <option value="">Choose a range</option>
+        </select>
+        <span class="field-error" data-error="budget"></span>
+      </label>
+      <label class="field">Message
+        <textarea name="message" required maxlength="1000" rows="5" placeholder="What you want to run, and when."></textarea>
+        <span id="message-count" class="counter">0 / 1000</span>
+        <span class="field-error" data-error="message"></span>
+      </label>
+      <button class="btn btn-lg" type="submit">Send partnership note</button>
+    </form>
+    <section id="partner-success" class="success-panel" tabindex="-1" hidden>
+      <h2>Note received</h2>
+      <p data-success-copy>Thanks. HeHateMe will review this and follow up.</p>
+    </section>
   </main>
-  <footer><p>The Rally Point &copy; 2026 &bull; <a href="index.html">Home</a></p></footer>
+  <footer>
+    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
+    <p><a href="platoons.html">Platoons</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="index.html">Home</a></p>
+  </footer>
+  <script src="lib/platoon-fields.js"></script>
+  <script src="lib/partner-fields.js"></script>
+  <script src="partners.js"></script>
+  <script src="client-post.js"></script>
+  <script src="partners-page.js"></script>
+  <script src="rally-bot.js" data-rally-topic="partner"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List Your Platoon | The Rally Point</title>
+  <meta name="description" content="List your Hell Let Loose platoon on The Rally Point for free. Add your Discord, region, and playstyle. HeHateMe reviews every listing.">
+  <link rel="canonical" href="https://www.hllrallypoint.com/signup.html">
+  <meta property="og:title" content="List Your Platoon | The Rally Point">
+  <meta property="og:description" content="List your Hell Let Loose platoon on The Rally Point for free. Add your Discord, region, and playstyle. HeHateMe reviews every listing.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.hllrallypoint.com/signup.html">
+  <meta property="og:site_name" content="The Rally Point">
+  <meta property="og:image" content="https://www.hllrallypoint.com/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="List Your Platoon | The Rally Point">
+  <meta name="twitter:description" content="List your Hell Let Loose platoon on The Rally Point for free. Add your Discord, region, and playstyle. HeHateMe reviews every listing.">
+  <meta name="twitter:image" content="https://www.hllrallypoint.com/og-image.jpg">
+  <meta name="twitter:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4a5d23">
+  <link rel="apple-touch-icon" href="/icon-192.jpg">
+</head>
+<body>
+  <header>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <nav>
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <input type="checkbox" id="nav-toggle" class="nav-check">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
+      <ul id="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platoons.html">Platoons</a></li>
+        <li><a href="signup.html" class="active">List Platoon</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+    <div class="page-hero" style="background-image: url('platoon.jpg');"></div>
+    <h1>List Your Platoon</h1>
+    <p>Free for every Hell Let Loose platoon. HeHateMe reviews the note, then the card goes on the directory.</p>
+    <p id="form-banner" class="form-banner" role="status" hidden></p>
+    <form id="platoon-form" class="sheet" novalidate>
+      <div class="hp" aria-hidden="true">
+        <label>Company website<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <label class="field">Platoon name
+        <input name="name" required maxlength="48" autocomplete="organization">
+        <span class="field-error" data-error="name"></span>
+      </label>
+      <label class="field">Discord invite
+        <input name="discord" required inputmode="url" placeholder="https://discord.gg/yourcode" autocomplete="off">
+        <span class="field-error" data-error="discord"></span>
+      </label>
+      <label class="field"><span>Logo URL <span class="optional">optional</span></span>
+        <input name="logo" inputmode="url" placeholder="https://" autocomplete="off">
+        <span class="field-error" data-error="logo"></span>
+      </label>
+      <div class="split">
+        <label class="field">Region
+          <select name="region" required>
+            <option value="">Choose a region</option>
+          </select>
+          <span class="field-error" data-error="region"></span>
+        </label>
+        <label class="field">Platform
+          <select name="platform" required>
+            <option value="">Choose a platform</option>
+          </select>
+          <span class="field-error" data-error="platform"></span>
+        </label>
+      </div>
+      <fieldset class="field">
+        <legend>Playstyle</legend>
+        <div id="playstyle-options" class="choice-row"></div>
+        <span class="field-error" data-error="playstyles"></span>
+      </fieldset>
+      <label class="field">Approximate member count
+        <input name="members" required inputmode="numeric" min="1" max="999" placeholder="24">
+        <span class="field-error" data-error="members"></span>
+      </label>
+      <label class="field">Short pitch
+        <textarea name="pitch" required maxlength="280" rows="4" placeholder="Evening ops, new players welcome."></textarea>
+        <span id="pitch-count" class="counter">0 / 280</span>
+        <span class="field-error" data-error="pitch"></span>
+      </label>
+      <label class="field">Your Discord username
+        <input name="contact" required maxlength="37" placeholder="HeHateMe#9836" autocomplete="off">
+        <span class="field-error" data-error="contact"></span>
+      </label>
+      <label class="field check-line">
+        <input type="checkbox" name="rules" required>
+        <span>I agree to the <a href="rules.html">community rules</a>.</span>
+      </label>
+      <span class="field-error" data-error="rules"></span>
+      <button class="btn btn-lg" type="submit">Submit listing</button>
+    </form>
+    <section id="signup-success" class="success-panel" tabindex="-1" hidden>
+      <h2>Request received</h2>
+      <p data-success-copy>Your listing will appear after review by HeHateMe.</p>
+      <div class="badge-kit" id="badge">
+        <h2>Get your badge</h2>
+        <p>When the listing is up, show this on Discord or your site. It links back to The Rally Point.</p>
+        <p><img src="badge.png" width="320" height="80" alt="Listed on The Rally Point"></p>
+        <p>A sharp copy is also available as an <a href="badge.svg">SVG badge</a>.</p>
+        <h3>Markdown</h3>
+        <pre id="badge-markdown">[![Listed on The Rally Point](https://www.hllrallypoint.com/badge.png)](https://www.hllrallypoint.com)</pre>
+        <button type="button" class="btn secondary" data-copy="badge-markdown">Copy markdown</button>
+        <h3>HTML</h3>
+        <pre id="badge-html">&lt;a href="https://www.hllrallypoint.com"&gt;&lt;img alt="Listed on The Rally Point" src="https://www.hllrallypoint.com/badge.png" width="320" height="80"&gt;&lt;/a&gt;</pre>
+        <button type="button" class="btn secondary" data-copy="badge-html">Copy HTML</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
+    <p><a href="rules.html">Rules</a> &bull; <a href="platoons.html">Platoons</a> &bull; <a href="index.html">Home</a></p>
+  </footer>
+  <script src="lib/platoon-fields.js"></script>
+  <script src="lib/partner-fields.js"></script>
+  <script src="client-post.js"></script>
+  <script src="signup.js"></script>
+  <script src="badge.js"></script>
+  <script src="rally-bot.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+</body>
+</html>
