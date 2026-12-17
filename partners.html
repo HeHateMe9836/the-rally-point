@@ -26,13 +26,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4a5d23">
-  <link rel="apple-touch-icon" href="/icon-192.jpg">
+  <link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
   <header>
     <a class="skip-link" href="#content">Skip to content</a>
     <nav>
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <a href="index.html" class="logo"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
       <input type="checkbox" id="nav-toggle" class="nav-check">
       <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
       <ul id="site-nav">
@@ -48,18 +48,19 @@
     </nav>
   </header>
   <main id="content">
-    <div class="page-hero" style="background-image: url('rubble.jpg');"></div>
-    <h1>Partners</h1>
+    <section class="page-hero" style="--page-hero: url('rubble.jpg')">
+      <h1>Partners</h1>
+    </section>
     <p class="lede">The Rally Point is a free Hell Let Loose hub. Players come here to find a platoon. Platoon leaders come here to recruit. The community is growing, and a few quiet placements help keep the lights on.</p>
 
-    <h2>Who you reach</h2>
+    <h2><span class="kicker">Sectors</span>Who you reach</h2>
     <ul class="audience">
       <li>Hell Let Loose players looking for a platoon</li>
       <li>Platoon leaders recruiting on Discord</li>
       <li>A growing free community hub</li>
     </ul>
 
-    <h2>Sponsor options</h2>
+    <h2><span class="kicker">Placements</span>Sponsor options</h2>
     <p>Contact us for rates. Tell us which placement fits, and HeHateMe will follow up. Nothing here is a checkout.</p>
     <div class="offer-grid">
       <article class="card offer-card">
@@ -93,7 +94,7 @@
       </ul>
     </section>
 
-    <h2>Partner logo wall</h2>
+    <h2><span class="kicker">Roster</span>Partner logo wall</h2>
     <div id="partner-wall">
       <div class="empty-state">
         <h3>The wall is open</h3>
@@ -102,7 +103,8 @@
       </div>
     </div>
 
-    <h2 id="become-a-partner">Become a Partner</h2>
+    <div class="ornament" aria-hidden="true"></div>
+    <h2 id="become-a-partner"><span class="kicker">Contact</span>Become a Partner</h2>
     <p>Send a note. HeHateMe reads it and replies with what a placement would look like.</p>
     <p id="partner-banner" class="form-banner" role="status" hidden></p>
     <form id="partner-form" class="sheet" novalidate>
@@ -150,9 +152,21 @@
       <p data-success-copy>Thanks. HeHateMe will review this and follow up.</p>
     </section>
   </main>
-  <footer>
-    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
-    <p><a href="platoons.html">Platoons</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="index.html">Home</a></p>
+  <footer class="site-footer">
+    <a class="logo footer-logo" href="index.html"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
+    <p class="footer-tag">Find your platoon. Rally together.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="platoons.html">Platoons</a>
+      <a href="signup.html">List Platoon</a>
+      <a href="videos.html">Videos</a>
+      <a href="partners.html">Partners</a>
+      <a href="support.html">Support</a>
+      <a href="rules.html">Rules</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="footer-own">Owned by HeHateMe#9836</p>
+    <p class="footer-free">Free for every soldier</p>
+    <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
   <script src="lib/platoon-fields.js"></script>
   <script src="lib/partner-fields.js"></script>
@@ -160,6 +174,7 @@
   <script src="client-post.js"></script>
   <script src="partners-page.js"></script>
   <script src="rally-bot.js" data-rally-topic="partner"></script>
+  <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

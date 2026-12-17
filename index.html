@@ -26,13 +26,13 @@
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4a5d23">
-  <link rel="apple-touch-icon" href="/icon-192.jpg">
+  <link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
   <header>
     <a class="skip-link" href="#content">Skip to content</a>
     <nav>
-      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="Rally Point" width="40" height="40">The Rally Point</a>
+      <a href="index.html" class="logo"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
       <input type="checkbox" id="nav-toggle" class="nav-check">
       <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
       <ul id="site-nav">
@@ -49,8 +49,11 @@
   </header>
   <section class="battle-hero" aria-label="The Rally Point">
     <div class="kenburns" aria-hidden="true"></div>
+    <span class="bullet-hole hole-hero-a" aria-hidden="true"></span>
+    <span class="bullet-hole hole-hero-b" aria-hidden="true"></span>
+    <span class="bullet-hole hole-hero-c" aria-hidden="true"></span>
     <div class="hero-copy">
-      <img class="hero-mark" src="icon-192.jpg" alt="" width="88" height="88">
+      <img class="hero-mark" src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="(max-width: 640px) 112px, 96px" width="96" height="96" alt="" decoding="async">
       <p class="eyebrow">Hell Let Loose Community Hub</p>
       <h1>The Rally Point</h1>
       <p class="tagline">Find your platoon. Rally together. Free for every soldier.</p>
@@ -85,13 +88,42 @@
     </div>
   </section>
   <main id="content">
+    <section class="how" aria-labelledby="how-heading">
+      <h2 id="how-heading"><span class="kicker">Field manual</span>How it works</h2>
+      <p class="how-lead">Three steps from a name on the board to recruits in your Discord.</p>
+      <ol class="how-steps">
+        <li class="card step-card">
+          <span class="bullet-hole" aria-hidden="true"></span>
+          <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="8" width="22" height="30" rx="2" fill="none" stroke="#c6a15b" stroke-width="2"/><path d="M17 16h10M17 22h10M17 28h7" stroke="#a8b07a" stroke-width="2" stroke-linecap="round"/></svg>
+          <p class="step-num">1</p>
+          <h3>List your platoon</h3>
+          <p>Add your Discord, region, and playstyle. Listing is free.</p>
+        </li>
+        <li class="card step-card">
+          <span class="bullet-hole" aria-hidden="true"></span>
+          <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24s6-10 16-10 16 10 16 10-6 10-16 10S8 24 8 24z" fill="none" stroke="#c6a15b" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="none" stroke="#a8b07a" stroke-width="2"/></svg>
+          <p class="step-num">2</p>
+          <h3>HeHateMe reviews it</h3>
+          <p>Every note is checked before the card goes on the directory.</p>
+        </li>
+        <li class="card step-card">
+          <span class="bullet-hole" aria-hidden="true"></span>
+          <svg class="step-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="17" r="5" fill="none" stroke="#c6a15b" stroke-width="2"/><circle cx="31" cy="19" r="4" fill="none" stroke="#c6a15b" stroke-width="2"/><path d="M7 36c1.6-6 5.2-9 10-9s8.4 3 10 9M27 34c.8-3 2.6-5 5.2-5 2.1 0 3.6 1.2 4.6 4" fill="none" stroke="#a8b07a" stroke-width="2" stroke-linecap="round"/></svg>
+          <p class="step-num">3</p>
+          <h3>Recruits find you on Discord</h3>
+          <p>Players browse the directory and join from your invite.</p>
+        </li>
+      </ol>
+      <p class="how-cta"><a class="btn btn-lg" href="signup.html">List your platoon</a></p>
+    </section>
+    <div class="ornament" aria-hidden="true"></div>
     <section class="featured" id="featured-platoon" hidden>
       <h2 id="featured-heading">Platoon of the Week</h2>
       <p class="presented" id="featured-sponsor" hidden></p>
       <div id="featured-slot"></div>
     </section>
     <section class="gameplay" aria-labelledby="gameplay-heading">
-      <h2 id="gameplay-heading">Featured Gameplay</h2>
+      <h2 id="gameplay-heading"><span class="kicker">From the front</span>Featured Gameplay</h2>
       <p class="gameplay-intro">Hell Let Loose clips from founder <a class="text-link" data-channel-link href="https://www.youtube.com/@HeHateMe9836">HeHateMe</a>.</p>
       <div class="video-grid" data-video-grid data-limit="3"></div>
       <noscript>
@@ -99,15 +131,28 @@
       </noscript>
       <p class="gameplay-more"><a class="btn" href="videos.html">See all gameplay</a></p>
     </section>
+    <div class="ornament" aria-hidden="true"></div>
     <section class="features">
       <div class="card"><h3>Platoon Listings</h3><p>Discover active Hell Let Loose platoons by region, play times, and style.</p></div>
       <div class="card"><h3>Community First</h3><p>A welcoming space focused on teamwork, tactics, and good games.</p></div>
       <div class="card"><h3>Free Forever</h3><p>No paywalls. Supported by the community through donations and partners.</p></div>
     </section>
   </main>
-  <footer>
-    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
-    <p><a href="platoons.html">Platoons</a> &bull; <a href="signup.html">List your platoon</a> &bull; <a href="partners.html">Partners</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="about.html#badge">Badge</a></p>
+  <footer class="site-footer">
+    <a class="logo footer-logo" href="index.html"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
+    <p class="footer-tag">Find your platoon. Rally together.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="platoons.html">Platoons</a>
+      <a href="signup.html">List Platoon</a>
+      <a href="videos.html">Videos</a>
+      <a href="partners.html">Partners</a>
+      <a href="support.html">Support</a>
+      <a href="rules.html">Rules</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="footer-own">Owned by HeHateMe#9836</p>
+    <p class="footer-free">Free for every soldier</p>
+    <span class="bullet-hole hole-footer" aria-hidden="true"></span>
   </footer>
   <script src="js/config.js"></script>
   <script src="lib/discord-invite.js"></script>
@@ -118,6 +163,7 @@
   <script src="directory.js"></script>
   <script src="videos.js"></script>
   <script src="rally-bot.js"></script>
+  <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

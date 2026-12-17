@@ -1,4 +1,5 @@
-const CACHE_NAME = 'rallypoint-v7';
+const CACHE_NAME = 'rallypoint-v10';
+const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -16,6 +17,17 @@ const urlsToCache = [
   '/lib/partner-fields.js',
   '/client-post.js',
   '/rally-bot.js',
+  '/motion.js',
+  '/bullet-hole.svg',
+  '/logo-mark.webp',
+  '/404.html',
+  '/offline.html',
+  '/privacy.html',
+  '/manifest.json',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/icon-maskable-192.png',
+  '/icon-maskable-512.png',
   '/badge.js',
   '/badge.svg',
   '/badge.png',
@@ -29,6 +41,10 @@ const urlsToCache = [
   '/favicon-32.png',
   '/fonts/AllertaStencil-Regular.ttf'
 ];
+
+function fromCache(request) {
+  return caches.match(request, { ignoreSearch: true });
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)).then(() => self.skipWaiting()));
@@ -55,9 +71,20 @@ self.addEventListener('fetch', event => {
       const copy = response.clone();
       caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
       return response;
-    }).catch(() => caches.match(request)));
+    }).catch(() => fromCache(request).then(cached => cached || new Response('', { status: 503, statusText: 'Offline' }))));
     return;
   }
 
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
+  event.respondWith(fromCache(request).then(cached => {
+    if (cached) return cached;
+    return fetch(request).catch(() => {
+      if (request.mode === 'navigate') {
+        return fromCache(OFFLINE_URL).then(offline => offline || new Response('Offline', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        }));
+      }
+      return new Response('', { status: 503, statusText: 'Offline' });
+    });
+  }));
 });
