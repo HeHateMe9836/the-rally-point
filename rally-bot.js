@@ -49,7 +49,7 @@
 
   var faqs = {
     free: "Yes, always. Browsing platoons, listing yours, and earning badges are all free. The Rally Point does not charge players or platoons.",
-    timing: "HeHateMe reviews each listing before it goes up. You get a confirmation when the request is sent. The card appears after that review.",
+    timing: "The Rally Point team reviews each listing before it goes up. You get a confirmation when the request is sent, and clean platoons usually go live right after review.",
     need: "You need a platoon name, a Discord invite, region, platform, at least one playstyle, an approximate member count, a short pitch (280 characters), and your Discord username. A logo URL is optional, and you agree to the rules.",
     invite: "In Discord, open your server and choose Invite People. Edit the invite and set Expire after to Never, and Max number of uses to No limit. Copy the link. It should look like https://discord.gg/yourcode. An invite that expires will break the Join button.",
     badge: "Once you are listed, add the Listed on The Rally Point badge to your Discord or site. Copy the markdown or HTML on the About page. It links back to https://www.hllrallypoint.com. The same snippets appear after you submit a listing.",
