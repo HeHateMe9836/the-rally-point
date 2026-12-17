@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline | The Rally Point</title>
+  <meta name="description" content="You are offline. Pages you already opened on The Rally Point are still available.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#4a5d23">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+</head>
+<body>
+  <header>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <nav>
+      <a href="index.html" class="logo"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
+      <input type="checkbox" id="nav-toggle" class="nav-check">
+      <label for="nav-toggle" class="nav-burger"><span class="sr-only">Menu</span><span></span><span></span><span></span></label>
+      <ul id="site-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="platoons.html">Platoons</a></li>
+        <li><a href="signup.html">List Platoon</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="page-hero" style="--page-hero: url('map.jpg')">
+      <h1>You are offline</h1>
+    </section>
+    <article class="card miss-card">
+      <span class="bullet-hole" aria-hidden="true"></span>
+      <h2>No signal on this trail</h2>
+      <p>This page was not saved on your device yet. Home, platoons, sign-up, and videos should still open if you have loaded them before.</p>
+      <p class="page-actions"><a class="btn" href="index.html">Back to The Rally Point</a></p>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <a class="logo footer-logo" href="index.html"><img src="logo-mark.webp" srcset="logo-mark.webp 360w" sizes="40px" width="40" height="40" alt="" decoding="async">The Rally Point</a>
+    <p class="footer-tag">Find your platoon. Rally together.</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="platoons.html">Platoons</a>
+      <a href="signup.html">List Platoon</a>
+      <a href="videos.html">Videos</a>
+      <a href="partners.html">Partners</a>
+      <a href="support.html">Support</a>
+      <a href="rules.html">Rules</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <p class="footer-own">Owned by HeHateMe#9836</p>
+    <p class="footer-free">Free for every soldier</p>
+    <span class="bullet-hole hole-footer" aria-hidden="true"></span>
+  </footer>
+  <script src="motion.js"></script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
+</body>
+</html>
