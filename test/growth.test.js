@@ -167,7 +167,7 @@ test("the sponsor kit uses real sources and does not invent visitors", function 
   assert.match(sponsor, /Hell Let Loose players/);
   assert.match(sponsor, /media-kit\.html/);
   assert.match(read("partners.html"), /href="sponsor\.html"/);
-  assert.match(read("index.html"), /google-site-verification" content="REPLACE_WITH_SEARCH_CONSOLE_TOKEN"/);
+  assert.match(read("index.html"), /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   assert.match(read("index.html"), /"@type": "WebSite"/);
   assert.match(read("index.html"), /"@type": "Organization"/);
   assert.match(read("platoons.html"), /"@type":"ItemList"/);
