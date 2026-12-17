@@ -1,13 +1,68 @@
 {
   "name": "The Rally Point",
   "short_name": "Rally Point",
-  "description": "Hell Let Loose Community Hub",
-  "start_url": "/",
+  "description": "Free Hell Let Loose community hub. Find a platoon, list yours, and watch gameplay.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#1a2118",
   "theme_color": "#4a5d23",
+  "lang": "en",
+  "categories": ["games", "social"],
   "icons": [
-    { "src": "/icon-192.jpg", "sizes": "192x192", "type": "image/jpeg" },
-    { "src": "/icon-512.jpg", "sizes": "512x512", "type": "image/jpeg" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Find a Platoon",
+      "short_name": "Platoons",
+      "description": "Browse Hell Let Loose platoons",
+      "url": "/platoons.html",
+      "icons": [
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+      ]
+    },
+    {
+      "name": "List Your Platoon",
+      "short_name": "List",
+      "description": "Submit your platoon for review",
+      "url": "/signup.html",
+      "icons": [
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+      ]
+    },
+    {
+      "name": "Videos",
+      "short_name": "Videos",
+      "description": "Watch Hell Let Loose gameplay",
+      "url": "/videos.html",
+      "icons": [
+        { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+      ]
+    }
   ]
 }
