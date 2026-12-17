@@ -48,10 +48,13 @@
     </nav>
   </header>
   <main id="content">
-    <div class="page-hero" style="background-image: url('rubble.jpg');"></div>
-    <h1>Partners</h1>
+    <div class="page-hero" style="--hero: url('rubble.jpg')">
+      <p class="kicker">Sponsors</p>
+      <h1>Partners</h1>
+    </div>
     <p class="lede">The Rally Point is a free Hell Let Loose hub. Players come here to find a platoon. Platoon leaders come here to recruit. The community is growing, and a few quiet placements help keep the lights on.</p>
 
+    <p class="kicker">Audience</p>
     <h2>Who you reach</h2>
     <ul class="audience">
       <li>Hell Let Loose players looking for a platoon</li>
@@ -59,6 +62,8 @@
       <li>A growing free community hub</li>
     </ul>
 
+    <div class="divider" aria-hidden="true"><span></span></div>
+    <p class="kicker">Placements</p>
     <h2>Sponsor options</h2>
     <p>Contact us for rates. Tell us which placement fits, and HeHateMe will follow up. Nothing here is a checkout.</p>
     <div class="offer-grid">
@@ -93,6 +98,8 @@
       </ul>
     </section>
 
+    <div class="divider" aria-hidden="true"><span></span></div>
+    <p class="kicker">The wall</p>
     <h2>Partner logo wall</h2>
     <div id="partner-wall">
       <div class="empty-state">
@@ -102,6 +109,8 @@
       </div>
     </div>
 
+    <div class="divider" aria-hidden="true"><span></span></div>
+    <p class="kicker">Inquiry</p>
     <h2 id="become-a-partner">Become a Partner</h2>
     <p>Send a note. HeHateMe reads it and replies with what a placement would look like.</p>
     <p id="partner-banner" class="form-banner" role="status" hidden></p>
@@ -150,9 +159,21 @@
       <p data-success-copy>Thanks. HeHateMe will review this and follow up.</p>
     </section>
   </main>
-  <footer>
-    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
-    <p><a href="platoons.html">Platoons</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="index.html">Home</a></p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="" width="36" height="36">The Rally Point</a>
+      <p class="footer-tag">Find your platoon. Rally together.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="platoons.html">Platoons</a>
+        <a href="signup.html">List Platoon</a>
+        <a href="videos.html">Videos</a>
+        <a href="partners.html">Partners</a>
+        <a href="support.html">Support</a>
+        <a href="rules.html">Rules</a>
+      </nav>
+      <p class="footer-owner">Owned by HeHateMe#9836</p>
+      <p class="footer-free">Free for every soldier</p>
+    </div>
   </footer>
   <script src="lib/platoon-fields.js"></script>
   <script src="lib/partner-fields.js"></script>
@@ -160,6 +181,7 @@
   <script src="client-post.js"></script>
   <script src="partners-page.js"></script>
   <script src="rally-bot.js" data-rally-topic="partner"></script>
+  <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

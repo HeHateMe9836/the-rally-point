@@ -48,19 +48,38 @@
     </nav>
   </header>
   <main id="content">
-    <div class="page-hero" style="background-image: url('snow-tank.jpg');"></div>
-    <h1>Support The Rally Point</h1>
+    <div class="page-hero" style="--hero: url('snow-tank.jpg')">
+      <p class="kicker">Sustain</p>
+      <h1>Support The Rally Point</h1>
+    </div>
     <p>The site is free for everyone. Your support helps keep the lights on.</p>
+    <div class="section-head">
+      <p class="kicker">Contribute</p>
+      <h2>Ways to help</h2>
+    </div>
     <div class="support-options">
       <div class="card"><h3>Ko-fi</h3><p>One-time or monthly support</p><a href="#" class="btn">Ko-fi Link Coming Soon</a></div>
       <div class="card"><h3>Buy Me a Coffee</h3><p>Fuel the next feature</p><a href="#" class="btn">BMC Link Coming Soon</a></div>
       <div class="card"><h3>PayPal</h3><p>Direct support</p><a href="#" class="btn">PayPal Link Coming Soon</a></div>
     </div>
   </main>
-  <footer>
-    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
-    <p><a href="partners.html">Partners</a> &bull; <a href="rules.html">Rules</a> &bull; <a href="index.html">Home</a></p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="" width="36" height="36">The Rally Point</a>
+      <p class="footer-tag">Find your platoon. Rally together.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="platoons.html">Platoons</a>
+        <a href="signup.html">List Platoon</a>
+        <a href="videos.html">Videos</a>
+        <a href="partners.html">Partners</a>
+        <a href="support.html">Support</a>
+        <a href="rules.html">Rules</a>
+      </nav>
+      <p class="footer-owner">Owned by HeHateMe#9836</p>
+      <p class="footer-free">Free for every soldier</p>
+    </div>
   </footer>
+  <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

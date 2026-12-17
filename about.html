@@ -48,11 +48,14 @@
     </nav>
   </header>
   <main id="content">
-    <div class="page-hero" style="background-image: url('kursk.jpg');"></div>
-    <h1>About The Rally Point</h1>
+    <div class="page-hero" style="--hero: url('kursk.jpg')">
+      <p class="kicker">The unit</p>
+      <h1>About The Rally Point</h1>
+    </div>
     <p>The Rally Point is a free community hub for Hell Let Loose players. Founded and owned by <strong>HeHateMe#9836</strong>.</p>
     <p>Our goal is simple: give HLL players a clean place to find platoons, share tactics, and grow the community without paywalls or clutter.</p>
     <section class="badge-kit" id="badge">
+      <p class="kicker">Insignia</p>
       <h2>Get your badge</h2>
       <p>Listed platoons can show this on Discord or their own site. It links back to The Rally Point.</p>
       <p><img src="badge.png" width="320" height="80" alt="Listed on The Rally Point"></p>
@@ -65,11 +68,24 @@
       <button type="button" class="btn secondary" data-copy="badge-html">Copy HTML</button>
     </section>
   </main>
-  <footer>
-    <p>The Rally Point &copy; 2026 &bull; Owned by HeHateMe#9836 &bull; Free for all players</p>
-    <p><a href="signup.html">List your platoon</a> &bull; <a href="platoons.html">Platoons</a> &bull; <a href="index.html">Home</a></p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a href="index.html" class="logo"><img src="icon-192.jpg" alt="" width="36" height="36">The Rally Point</a>
+      <p class="footer-tag">Find your platoon. Rally together.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="platoons.html">Platoons</a>
+        <a href="signup.html">List Platoon</a>
+        <a href="videos.html">Videos</a>
+        <a href="partners.html">Partners</a>
+        <a href="support.html">Support</a>
+        <a href="rules.html">Rules</a>
+      </nav>
+      <p class="footer-owner">Owned by HeHateMe#9836</p>
+      <p class="footer-free">Free for every soldier</p>
+    </div>
   </footer>
   <script src="badge.js"></script>
+  <script src="motion.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>
