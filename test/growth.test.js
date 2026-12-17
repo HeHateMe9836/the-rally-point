@@ -114,6 +114,9 @@ test("sitemap lists every public page and only real platoon urls", function () {
   assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/<\/loc>/);
   assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/sponsor\.html<\/loc>/);
   assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/media-kit\.html<\/loc>/);
+  assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/hehateme\.html<\/loc>/);
+  assert.equal(urls.length, PAGES.length);
+  assert.equal(PAGES.length, 12);
   const robots = read("robots.txt");
   assert.match(robots, /Sitemap: https:\/\/www\.hllrallypoint\.com\/sitemap\.xml/);
   assert.match(robots, /DNS TXT/);
@@ -138,7 +141,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v12/);
+  assert.match(sw, /rallypoint-v13/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);

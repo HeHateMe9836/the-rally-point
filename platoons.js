@@ -11,6 +11,13 @@
    for the Join button and, when the invite is still live, member and online counts.
    slug is optional. When set, the public page is /platoons/<slug>.
    When omitted, the slug comes from the platoon name.
+
+   Optional Platoon HQ fields. Omit a field, or use an empty array, and that
+   section stays off the page. Do not invent members, announcements, or clips.
+   roster: [{ gamerTag, role }] — member roster with gamer tags.
+   announcements: [{ date, title, body }] — notes from the platoon.
+   featuredVideos: [{ youtubeId, title, creator }] — clips tagged with a member
+   gamer tag. youtubeId is the 11-character YouTube id. creator is that gamer tag.
 */
 window.RALLY_PLATOONS = [
   // {
@@ -23,6 +30,15 @@ window.RALLY_PLATOONS = [
   //   members: 24,
   //   pitch: "Evening ops on NA servers. New riflemen welcome.",
   //   featured: true,
-  //   sponsor: "Example Outfitters"
+  //   sponsor: "Example Outfitters",
+  //   roster: [
+  //     { gamerTag: "Rifleman#0001", role: "Squad lead" }
+  //   ],
+  //   announcements: [
+  //     { date: "2026-12-17", title: "Op night", body: "Server and time go here." }
+  //   ],
+  //   featuredVideos: [
+  //     { youtubeId: "xxxxxxxxxxx", title: "Clip title", creator: "Rifleman#0001" }
+  //   ]
   // }
 ];

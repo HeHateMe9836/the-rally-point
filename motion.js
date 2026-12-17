@@ -16,7 +16,11 @@
     ".badge-kit",
     ".rules",
     "main > section > h2",
-    ".gameplay-intro"
+    ".gameplay-intro",
+    ".frontline-card",
+    ".contest-callout > .card",
+    ".clip-contest",
+    ".contest-categories > li"
   ].join(",");
 
   document.documentElement.classList.add("js-motion");
