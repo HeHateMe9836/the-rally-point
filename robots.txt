@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Search Console can be verified with a DNS TXT record on hllrallypoint.com.
+# The homepage also has a google-site-verification meta tag placeholder.
+
+Sitemap: https://www.hllrallypoint.com/sitemap.xml

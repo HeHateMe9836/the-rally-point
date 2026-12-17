@@ -47,7 +47,9 @@ test("manifest is installable and names the shortcuts", function () {
 
 test("service worker caches a new version and falls back offline", function () {
   const source = read("sw.js");
-  assert.match(source, /rallypoint-v11/);
+  assert.match(source, /rallypoint-v12/);
+  assert.match(source, /startsWith\('\/_vercel\/'\)/);
+  assert.match(source, /sponsor\.html/);
   assert.match(source, /offline\.html/);
   assert.match(source, /privacy\.html/);
   assert.match(source, /ignoreSearch:\s*true/);
@@ -63,7 +65,7 @@ test("every page links the manifest, registers the worker, and links privacy", f
     const html = read(name);
     assert.match(html, /rel="manifest" href="\/manifest\.json"/, name);
     assert.match(html, /serviceWorker\.register\("\/sw\.js"\)/, name);
-    assert.match(html, /href="privacy\.html">Privacy</, name);
+    assert.match(html, /href="\/?privacy\.html">Privacy</, name);
   });
 });
 
@@ -78,8 +80,13 @@ test("asset links name the app and keep the fingerprint marked", function () {
   const header = vercel.headers.find(item => item.source === "/.well-known/assetlinks.json");
   assert.ok(header);
   assert.ok(header.headers.some(item => item.key === "Content-Type" && item.value === "application/json"));
-  assert.equal(vercel.rewrites, undefined);
+  assert.deepEqual(vercel.rewrites.map(item => item.source + " -> " + item.destination), [
+    "/platoons/:slug -> /api/platoon-page?slug=:slug",
+    "/sitemap.xml -> /api/sitemap"
+  ]);
   assert.equal(vercel.redirects, undefined);
+  assert.ok(vercel.functions["api/platoon-page.js"]);
+  assert.ok(vercel.functions["api/sitemap.js"]);
 });
 
 test("play listing text fits the store limits and the graphics are the right size", function () {

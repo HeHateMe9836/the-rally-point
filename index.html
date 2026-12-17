@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Rally Point | Hell Let Loose Community Hub</title>
-  <meta name="description" content="The free community hub for Hell Let Loose players. Find platoons, share tactics, and rally together.">
+  <title>The Rally Point | Hell Let Loose Platoons & HLL Clans</title>
+  <meta name="description" content="Find a Hell Let Loose clan. Browse HLL platoons recruiting, watch gameplay, and join the free HLL community at The Rally Point.">
   <link rel="canonical" href="https://www.hllrallypoint.com/">
-  <meta property="og:title" content="The Rally Point | Hell Let Loose Community Hub">
-  <meta property="og:description" content="The free community hub for Hell Let Loose players. Find platoons, share tactics, and rally together.">
+  <meta property="og:title" content="The Rally Point | Hell Let Loose Platoons & HLL Clans">
+  <meta property="og:description" content="Find a Hell Let Loose clan. Browse HLL platoons recruiting, watch gameplay, and join the free HLL community at The Rally Point.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.hllrallypoint.com/">
   <meta property="og:site_name" content="The Rally Point">
@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Rally Point | Hell Let Loose Community Hub">
-  <meta name="twitter:description" content="The free community hub for Hell Let Loose players. Find platoons, share tactics, and rally together.">
+  <meta name="twitter:title" content="The Rally Point | Hell Let Loose Platoons & HLL Clans">
+  <meta name="twitter:description" content="Find a Hell Let Loose clan. Browse HLL platoons recruiting, watch gameplay, and join the free HLL community at The Rally Point.">
   <meta name="twitter:image" content="https://www.hllrallypoint.com/og-image.jpg">
   <meta name="twitter:image:alt" content="The Rally Point — Hell Let Loose Community Hub. Find your platoon.">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -27,6 +27,39 @@
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4a5d23">
   <link rel="apple-touch-icon" href="/icon-192.png">
+  <!-- Search Console: replace the token below, or verify with a DNS TXT record on hllrallypoint.com. -->
+  <meta name="google-site-verification" content="REPLACE_WITH_SEARCH_CONSOLE_TOKEN">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "The Rally Point",
+        "url": "https://www.hllrallypoint.com/",
+        "description": "Find a Hell Let Loose clan. Browse HLL platoons recruiting, watch gameplay, and join the free HLL community at The Rally Point."
+      },
+      {
+        "@type": "Organization",
+        "name": "The Rally Point",
+        "url": "https://www.hllrallypoint.com/",
+        "logo": "https://www.hllrallypoint.com/icon-512.png",
+        "description": "Free Hell Let Loose community hub for players, platoons, and clans.",
+        "founder": {
+          "@type": "Person",
+          "name": "HeHateMe#9836"
+        },
+        "sameAs": [
+          "https://www.youtube.com/@HeHateMe9836"
+        ]
+      }
+    ]
+  }
+  </script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <header>
@@ -42,6 +75,7 @@
         <li><a href="videos.html">Videos</a></li>
         <li><a href="support.html">Support</a></li>
         <li><a href="partners.html">Partners</a></li>
+        <li><a href="sponsor.html">Sponsor</a></li>
         <li><a href="rules.html">Rules</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
@@ -146,6 +180,7 @@
       <a href="signup.html">List Platoon</a>
       <a href="videos.html">Videos</a>
       <a href="partners.html">Partners</a>
+      <a href="sponsor.html">Sponsor</a>
       <a href="support.html">Support</a>
       <a href="rules.html">Rules</a>
       <a href="privacy.html">Privacy</a>
@@ -158,12 +193,14 @@
   <script src="lib/discord-invite.js"></script>
   <script src="lib/platoon-fields.js"></script>
   <script src="lib/partner-fields.js"></script>
+  <script src="lib/platoon-slug.js"></script>
   <script src="platoons.js"></script>
   <script src="client-post.js"></script>
   <script src="directory.js"></script>
   <script src="videos.js"></script>
   <script src="rally-bot.js"></script>
   <script src="motion.js"></script>
+  <script src="analytics.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");</script>
 </body>
 </html>

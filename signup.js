@@ -137,6 +137,9 @@
         sessionStorage.removeItem("rally-platoon-draft");
         var message = success.querySelector("[data-success-copy]");
         if (message && result.data.message) message.textContent = result.data.message;
+        if (typeof window.va === "function") {
+          window.va("event", { name: "platoon signup submitted" });
+        }
         form.hidden = true;
         success.hidden = false;
         success.focus();

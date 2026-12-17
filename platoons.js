@@ -8,6 +8,8 @@
    playstyles: Competitive, Casual, Milsim, Training/New Player Friendly
    discord: a discord.gg or discord.com/invite link. The directory uses it
    for the Join button and, when the invite is still live, member and online counts.
+   slug is optional. When set, the public page is /platoons/<slug>.
+   When omitted, the slug comes from the platoon name.
 */
 window.RALLY_PLATOONS = [
   // {

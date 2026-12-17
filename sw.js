@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v11';
+const CACHE_NAME = 'rallypoint-v12';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
@@ -36,6 +36,16 @@ const urlsToCache = [
   '/partners.html',
   '/rules.html',
   '/about.html',
+  '/sponsor.html',
+  '/media-kit.html',
+  '/platoon.html',
+  '/analytics.js',
+  '/audience.js',
+  '/platoon-page.js',
+  '/lib/platoon-slug.js',
+  '/lib/platoon-render.js',
+  '/js/config.js',
+  '/lib/discord-invite.js',
   '/og-image.jpg',
   '/favicon.ico',
   '/favicon-32.png',
@@ -65,6 +75,7 @@ self.addEventListener('fetch', event => {
   }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith('/_vercel/')) return;
 
   if (url.pathname.endsWith('/platoons.js') || url.pathname.endsWith('/partners.js')) {
     event.respondWith(fetch(request).then(response => {

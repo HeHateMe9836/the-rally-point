@@ -70,6 +70,7 @@
         link.href = site;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
+        link.setAttribute("data-partner-link", "");
         link.append(frame);
         item.append(link);
       } else {
@@ -183,6 +184,9 @@
           sessionStorage.removeItem("rally-partner-draft");
           var copy = success.querySelector("[data-success-copy]");
           if (copy && result.data.message) copy.textContent = result.data.message;
+          if (typeof window.va === "function") {
+            window.va("event", { name: "partner inquiry submitted" });
+          }
           form.hidden = true;
           success.hidden = false;
           success.focus();

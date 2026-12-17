@@ -116,11 +116,36 @@
     return line;
   }
 
+  function platoonHref(platoon) {
+    if (!window.RALLY_SLUG || !window.RALLY_SLUG.indexPlatoons) return "";
+    var entries = window.RALLY_SLUG.indexPlatoons(list());
+    for (var i = 0; i < entries.length; i += 1) {
+      if (entries[i].platoon === platoon) return "/platoons/" + entries[i].slug;
+    }
+    return "";
+  }
+
+  function renderItemList() {
+    var node = document.getElementById("platoon-itemlist");
+    if (!node || !window.RALLY_PLATOON_RENDER || !window.RALLY_SLUG) return;
+    var data = window.RALLY_PLATOON_RENDER.itemList(window.RALLY_SLUG.indexPlatoons(list()));
+    node.textContent = JSON.stringify(data);
+  }
+
   function card(platoon) {
     var article = el("article", "platoon-card");
     article.append(logoNode(platoon));
     var body = el("div", "platoon-body");
-    body.append(el("h3", null, String(platoon.name)));
+    var heading = el("h3");
+    var href = platoonHref(platoon);
+    if (href) {
+      var pageLink = el("a", "platoon-name-link", String(platoon.name));
+      pageLink.href = href;
+      heading.append(pageLink);
+    } else {
+      heading.textContent = String(platoon.name);
+    }
+    body.append(heading);
 
     var region = fields.regionById(platoon.region);
     var meta = el("p", "platoon-meta");
@@ -496,6 +521,7 @@
     renderFeatured();
     fillFilters();
     renderDirectory();
+    renderItemList();
     ["platoon-search", "platoon-region", "platoon-style", "platoon-sort"].forEach(function (id) {
       var node = document.getElementById(id);
       if (!node) return;
