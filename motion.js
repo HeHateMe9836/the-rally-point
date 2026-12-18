@@ -19,6 +19,8 @@
     ".gameplay-intro",
     ".frontline-card",
     ".contest-callout > .card",
+    ".guide-grid > .card",
+    ".guide-join",
     ".clip-contest",
     ".contest-categories > li"
   ].join(",");
