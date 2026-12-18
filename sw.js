@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v15';
+const CACHE_NAME = 'rallypoint-v16';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
@@ -23,6 +23,8 @@ const urlsToCache = [
   '/motion.js',
   '/bullet-hole.svg',
   '/logo-mark.webp',
+  '/hero-logo.js',
+  '/rally-point-tank-poster.jpg',
   '/404.html',
   '/offline.html',
   '/privacy.html',
