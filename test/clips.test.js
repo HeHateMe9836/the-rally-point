@@ -214,7 +214,7 @@ test("the shared clip list is the ten real HeHateMe videos and invents nothing",
   assert.match(read("videos.html"), /id="submit-clip"/);
   assert.match(read("videos.html"), /api\/submit-clip|submit-clip\.js/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v20/);
+  assert.match(read("sw.js"), /rallypoint-v21/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
   assert.match(read("sw.js"), /\/player\.html/);
@@ -313,5 +313,5 @@ test("the founder player page lists his real clips and the sitemap can name it",
   assert.match(page.html, /No platoon is listed on these clips yet/);
   const urls = sitemap._urlsFor([], list);
   assert.ok(urls.includes("https://www.hllrallypoint.com/players/hehateme-9836"));
-  assert.equal(sitemap._urlsFor([]).length, 16);
+  assert.equal(sitemap._urlsFor([]).length, 17);
 });

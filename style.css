@@ -354,7 +354,11 @@ button.btn { font-family: inherit; }
 fieldset.field { border: 0; padding: 0; }
 fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; color: #a8b07a; margin-bottom: 0.45rem; }
 .form-banner, .success-panel { background: rgba(26, 33, 24, 0.94); border: 1px solid #c6a15b; border-radius: 8px; padding: 0.9rem 1rem; margin: 0 0 1rem; }
+.form-banner.is-error { border-color: #f0c9a0; }
+.form-banner.is-success { border-color: #a8b07a; }
 .success-panel { padding: 1.25rem; }
+.privacy-note { color: #a0a0a0; font-size: 0.92rem; font-weight: 500; }
+.suggestion-callout { margin: 0.35rem 0 1.35rem; padding: 0.85rem 1rem; border: 1px solid #4a5d23; border-radius: 8px; background: rgba(26, 33, 24, 0.92); }
 .sheet { position: relative; margin-top: 1rem; }
 .hp { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
