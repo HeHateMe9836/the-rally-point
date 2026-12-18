@@ -23,14 +23,16 @@ function htmlPages() {
 
 test("the directory lists every platoon and slugs stay stable", function () {
   const listed = loadPlatoons();
-  assert.equal(listed.length, 3);
+  assert.equal(listed.length, 4);
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
   assert.equal(listed[2].name, "Hellbound Battalion");
+  assert.equal(listed[3].name, "6th Armoured Division");
   const indexed = slugApi.indexPlatoons(listed);
   assert.equal(indexed[0].slug, "2nd-ranger-battalion");
   assert.equal(indexed[1].slug, "marine-combat-reconnaissance");
   assert.equal(indexed[2].slug, "hellbound-battalion");
+  assert.equal(indexed[3].slug, "6th-armoured-division");
   assert.match(read("platoons.js"), /Example Rifles/);
   assert.equal(slugApi.slugify("Example Rifles!"), "example-rifles");
   assert.equal(slugApi.slugify("A & B"), "a-and-b");
@@ -134,7 +136,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.ok(meta.description.length > 40 && meta.description.length <= 160);
 
   const itemList = render.itemList(slugApi.indexPlatoons(listed));
-  assert.equal(itemList.numberOfItems, 3);
+  assert.equal(itemList.numberOfItems, 4);
   assert.equal(itemList.itemListElement[0].position, 1);
   assert.equal(itemList.itemListElement[0].name, "2nd Ranger Battalion");
   assert.equal(itemList.itemListElement[0].url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
@@ -144,15 +146,20 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.equal(itemList.itemListElement[2].position, 3);
   assert.equal(itemList.itemListElement[2].name, "Hellbound Battalion");
   assert.equal(itemList.itemListElement[2].url, "https://www.hllrallypoint.com/platoons/hellbound-battalion");
+  assert.equal(itemList.itemListElement[3].position, 4);
+  assert.equal(itemList.itemListElement[3].name, "6th Armoured Division");
+  assert.equal(itemList.itemListElement[3].url, "https://www.hllrallypoint.com/platoons/6th-armoured-division");
 
   const urls = sitemap._urlsFor(listed);
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/2nd-ranger-battalion"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/marine-combat-reconnaissance"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/hellbound-battalion"));
-  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 3);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/6th-armoured-division"));
+  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 4);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/2nd-ranger-battalion<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/marine-combat-reconnaissance<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/hellbound-battalion<\/loc>/);
+  assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/6th-armoured-division<\/loc>/);
 });
 
 test("Marine Combat Reconnaissance matches the directory schema and renders its detail page", function () {
@@ -378,6 +385,118 @@ test("Hellbound Battalion matches the directory schema and renders its detail pa
   assert.doesNotMatch(xml, /DR\.Cornholio_PHD/);
 });
 
+test("6th Armoured Division matches the directory schema and renders its detail page", function () {
+  const listed = loadPlatoons();
+  const platoon = listed[3];
+  const pitch = "6AD is a combined arms clan with a focus on Armour, and a milsim structure. We cover all levels of gameplay, from casual game nights to comp matches, and are open to new players. Currently participating in Devils Gambit and the upcoming HLL Championship Series. 18+ Mic's required";
+  assert.equal(listed[0].name, "2nd Ranger Battalion");
+  assert.equal(listed[1].name, "Marine Combat Reconnaissance");
+  assert.equal(listed[2].name, "Hellbound Battalion");
+  assert.deepEqual(Object.keys(platoon).sort(), [
+    "discord",
+    "logo",
+    "members",
+    "name",
+    "pitch",
+    "platform",
+    "playstyles",
+    "region"
+  ]);
+  assert.equal(platoon.name, "6th Armoured Division");
+  assert.equal(platoon.discord, "https://discord.gg/6ad");
+  assert.equal(fields.normalizeDiscordInvite(platoon.discord), "https://discord.gg/6ad");
+  assert.equal(discord.extractCode(platoon.discord), "6ad");
+  assert.equal(platoon.region, "NA");
+  assert.equal(fields.regionById(platoon.region).label, "North America");
+  assert.equal(platoon.platform, "Crossplay");
+  assert.equal(fields.PLATFORMS.includes(platoon.platform), true);
+  assert.equal(platoon.playstyles.length, 4);
+  assert.equal(platoon.playstyles[0], "Competitive");
+  assert.equal(platoon.playstyles[1], "Casual");
+  assert.equal(platoon.playstyles[2], "Milsim");
+  assert.equal(platoon.playstyles[3], "Training/New Player Friendly");
+  platoon.playstyles.forEach(function (style) {
+    assert.equal(fields.PLAYSTYLES.includes(style), true);
+  });
+  assert.equal(platoon.members, 215);
+  assert.equal(platoon.pitch, pitch);
+  assert.equal(platoon.logo, "/assets/platoons/6th-armoured-division.png");
+  assert.equal(platoon.featured, undefined);
+  assert.equal(platoon.sponsor, undefined);
+  assert.equal(platoon.slug, undefined);
+  assert.equal(platoon.roster, undefined);
+  assert.equal(platoon.announcements, undefined);
+  assert.equal(platoon.featuredVideos, undefined);
+
+  const entry = slugApi.findBySlug(listed, "6th-armoured-division");
+  assert.ok(entry);
+  assert.equal(entry.slug, "6th-armoured-division");
+  const model = render.modelFrom(entry, fields, discord);
+  assert.equal(model.invite, "https://discord.gg/6ad");
+  assert.equal(model.code, "6ad");
+  assert.equal(model.logo, "/assets/platoons/6th-armoured-division.png");
+  assert.equal(model.members, 215);
+  assert.equal(model.regionLabel, "🇺🇸 North America");
+  assert.equal(model.platform, "Crossplay");
+  assert.equal(model.playstyles.length, 4);
+  assert.equal(model.playstyles[0], "Competitive");
+  assert.equal(model.playstyles[1], "Casual");
+  assert.equal(model.playstyles[2], "Milsim");
+  assert.equal(model.playstyles[3], "Training/New Player Friendly");
+  assert.deepEqual(model.roster, []);
+  assert.deepEqual(model.announcements, []);
+  assert.deepEqual(model.featuredVideos, []);
+  assert.equal(model.url, "https://www.hllrallypoint.com/platoons/6th-armoured-division");
+
+  const html = render.renderBody(model);
+  assert.match(html, /class="platoon-page-logo platoon-logo-custom"/);
+  assert.match(html, /src="\/assets\/platoons\/6th-armoured-division\.png"/);
+  assert.doesNotMatch(html, /src="\/emblem\.svg"/);
+  assert.match(html, /North America/);
+  assert.match(html, /Crossplay/);
+  assert.match(html, /215 listed members/);
+  assert.match(html, /<ul class="tags"><li>Competitive<\/li><li>Casual<\/li><li>Milsim<\/li><li>Training\/New Player Friendly<\/li><\/ul>/);
+  assert.match(html, /6AD is a combined arms clan with a focus on Armour/);
+  assert.match(html, /18\+ Mic&#39;s required/);
+  assert.match(html, /href="https:\/\/discord\.gg\/6ad"/);
+  assert.match(html, /data-discord-code="6ad"/);
+  assert.match(html, /Join Discord/);
+  assert.match(html, /Get your Rally Point badge/);
+  assert.doesNotMatch(html, /Member Roster/);
+  assert.doesNotMatch(html, /Platoon Announcements/);
+  assert.doesNotMatch(html, /Featured Gameplay Highlights/);
+  assert.doesNotMatch(html, /presented by/);
+
+  const template = read("platoon.html");
+  const page = platoonPage._pageFor(listed, "6th-armoured-division", template);
+  assert.equal(page.status, 200);
+  assert.match(page.html, /<title>6th Armoured Division \| Hell Let Loose Platoon<\/title>/);
+  assert.match(page.html, /rel="canonical" href="https:\/\/www\.hllrallypoint\.com\/platoons\/6th-armoured-division"/);
+  assert.match(page.html, /content="index, follow"/);
+  assert.match(page.html, /"@type":"Organization"/);
+  assert.match(page.html, /https:\/\/discord\.gg\/6ad/);
+  assert.match(page.html, /Currently participating in Devils Gambit and the upcoming HLL Championship Series\./);
+  assert.match(page.html, /<li>Competitive<\/li>/);
+  assert.match(page.html, /<li>Casual<\/li>/);
+  assert.match(page.html, /<li>Milsim<\/li>/);
+  assert.match(page.html, /<li>Training\/New Player Friendly<\/li>/);
+  assert.match(page.html, /class="platoon-page-logo platoon-logo-custom"/);
+  assert.match(page.html, /<img src="\/assets\/platoons\/6th-armoured-division\.png" alt="" width="76" height="76" decoding="async">/);
+  assert.doesNotMatch(page.html, /src="\/emblem\.svg"/);
+  assert.doesNotMatch(page.html, /<!--platoon-body-->/);
+
+  const meta = render.metaFor(model);
+  assert.match(meta.title, /6th Armoured Division/);
+  assert.equal(meta.url, "https://www.hllrallypoint.com/platoons/6th-armoured-division");
+  assert.equal(meta.robots, "index, follow");
+  assert.ok(meta.description.length > 40 && meta.description.length <= 160);
+
+  const urls = sitemap._urlsFor(listed);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/6th-armoured-division"));
+  const xml = sitemap._xmlFor(urls);
+  assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/6th-armoured-division<\/loc>/);
+});
+
 test("a platoon page renders escaped copy, a join link, and a badge", function () {
   const platoon = {
     name: 'Wolf <Pack>',
@@ -483,7 +602,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v23/);
+  assert.match(sw, /rallypoint-v24/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
