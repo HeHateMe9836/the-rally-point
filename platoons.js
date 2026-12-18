@@ -35,6 +35,7 @@ window.RALLY_PLATOONS = [
   {
     name: "Marine Combat Reconnaissance",
     discord: "https://discord.gg/eZPK6kQpy",
+    logo: "/assets/platoons/marine-combat-reconnaissance.png",
     region: "NA",
     platform: "Crossplay",
     playstyles: ["Competitive", "Milsim", "Training/New Player Friendly"],
