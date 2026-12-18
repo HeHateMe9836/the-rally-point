@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v18';
+const CACHE_NAME = 'rallypoint-v19';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',

@@ -21,6 +21,15 @@
    Clips in js/clips.js with a matching platoonSlug are merged into this section.
 */
 window.RALLY_PLATOONS = [
+  {
+    name: "2nd Ranger Battalion",
+    discord: "https://discord.gg/Hm5gUzfQ3",
+    region: "NA",
+    platform: "Crossplay",
+    playstyles: ["Casual"],
+    members: 250,
+    pitch: "Life comes first, free speech protected, casual team that plays together to win!"
+  }
   // {
   //   name: "Example Rifles",
   //   discord: "https://discord.gg/example",
