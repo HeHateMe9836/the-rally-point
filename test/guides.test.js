@@ -169,8 +169,8 @@ test("every page footer links Guides, and the sitemap and service worker include
   });
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v22/);
-  assert.doesNotMatch(sw, /rallypoint-v21/);
+  assert.match(sw, /rallypoint-v23/);
+  assert.doesNotMatch(sw, /rallypoint-v22/);
   assert.doesNotMatch(sw, /rallypoint-v1[0-8]/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/guides\.html/);

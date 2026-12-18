@@ -49,7 +49,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v22/);
+  assert.match(sw, /rallypoint-v23/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);
@@ -58,9 +58,10 @@ test("the frontline QR is a local asset and decodes to the site", function () {
 
 test("Platoon HQ sections render roster, announcements, and clips only when present", function () {
   const listed = loadPlatoons();
-  assert.equal(listed.length, 2);
+  assert.equal(listed.length, 3);
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
+  assert.equal(listed[2].name, "Hellbound Battalion");
   listed.forEach(function (platoon) {
     assert.equal(platoon.roster, undefined);
     assert.equal(platoon.announcements, undefined);

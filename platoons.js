@@ -40,6 +40,15 @@ window.RALLY_PLATOONS = [
     playstyles: ["Competitive", "Milsim", "Training/New Player Friendly"],
     members: 45,
     pitch: "Frequent Operations"
+  },
+  {
+    name: "Hellbound Battalion",
+    discord: "https://discord.gg/EQ3Xz94gN",
+    region: "NA",
+    platform: "Crossplay",
+    playstyles: ["Casual", "Milsim", "Training/New Player Friendly"],
+    members: 20,
+    pitch: "Life and family always come first. Real life comes before the game. But when we hit the battlefield, we stand together as brothers. Hellbound Battalion is built on teamwork, loyalty, leadership, and respect. One Battalion. One Brotherhood. Into Hell We March."
   }
   // {
   //   name: "Example Rifles",
