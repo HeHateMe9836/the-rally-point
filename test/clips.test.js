@@ -199,7 +199,10 @@ test("a platoon name is not stored as a slug in the approval snippet", async fun
 
 test("the shared clip list is the ten real HeHateMe videos and invents nothing", function () {
   const list = clips.clips();
-  assert.equal(loadPlatoons().length, 0);
+  const listed = loadPlatoons();
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].name, "2nd Ranger Battalion");
+  assert.equal(listed[0].featuredVideos, undefined);
   assert.equal(list.length, 10);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
   list.forEach(function (clip) {
@@ -211,7 +214,7 @@ test("the shared clip list is the ten real HeHateMe videos and invents nothing",
   assert.match(read("videos.html"), /id="submit-clip"/);
   assert.match(read("videos.html"), /api\/submit-clip|submit-clip\.js/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v18/);
+  assert.match(read("sw.js"), /rallypoint-v19/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
   assert.match(read("sw.js"), /\/player\.html/);

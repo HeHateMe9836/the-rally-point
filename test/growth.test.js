@@ -21,9 +21,11 @@ function htmlPages() {
   return fs.readdirSync(root).filter(function (name) { return name.endsWith(".html"); });
 }
 
-test("the directory stays empty and slugs stay stable", function () {
+test("the directory lists 2nd Ranger Battalion and slugs stay stable", function () {
   const listed = loadPlatoons();
-  assert.equal(listed.length, 0);
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].name, "2nd Ranger Battalion");
+  assert.equal(slugApi.indexPlatoons(listed)[0].slug, "2nd-ranger-battalion");
   assert.match(read("platoons.js"), /Example Rifles/);
   assert.equal(slugApi.slugify("Example Rifles!"), "example-rifles");
   assert.equal(slugApi.slugify("A & B"), "a-and-b");
@@ -34,6 +36,103 @@ test("the directory stays empty and slugs stay stable", function () {
   ]);
   assert.deepEqual(entries.map(function (entry) { return entry.slug; }), ["custom-slug", "example-rifles", "platoon"]);
   assert.equal(slugApi.findBySlug(entries.map(function (entry) { return entry.platoon; }), "Example-Rifles").slug, "example-rifles");
+});
+
+test("2nd Ranger Battalion matches the directory schema and renders its detail page", function () {
+  const listed = loadPlatoons();
+  const platoon = listed[0];
+  assert.deepEqual(Object.keys(platoon).sort(), [
+    "discord",
+    "members",
+    "name",
+    "pitch",
+    "platform",
+    "playstyles",
+    "region"
+  ]);
+  assert.equal(platoon.name, "2nd Ranger Battalion");
+  assert.equal(platoon.discord, "https://discord.gg/Hm5gUzfQ3");
+  assert.equal(fields.normalizeDiscordInvite(platoon.discord), "https://discord.gg/Hm5gUzfQ3");
+  assert.equal(discord.extractCode(platoon.discord), "Hm5gUzfQ3");
+  assert.equal(platoon.region, "NA");
+  assert.equal(fields.regionById(platoon.region).label, "North America");
+  assert.equal(platoon.platform, "Crossplay");
+  assert.equal(fields.PLATFORMS.includes(platoon.platform), true);
+  assert.equal(platoon.playstyles.length, 1);
+  assert.equal(platoon.playstyles[0], "Casual");
+  assert.equal(fields.PLAYSTYLES.includes("Casual"), true);
+  assert.equal(platoon.members, 250);
+  assert.equal(platoon.pitch, "Life comes first, free speech protected, casual team that plays together to win!");
+  assert.equal(platoon.logo, undefined);
+  assert.equal(platoon.featured, undefined);
+  assert.equal(platoon.sponsor, undefined);
+  assert.equal(platoon.slug, undefined);
+  assert.equal(platoon.roster, undefined);
+  assert.equal(platoon.announcements, undefined);
+  assert.equal(platoon.featuredVideos, undefined);
+
+  const entry = slugApi.findBySlug(listed, "2nd-ranger-battalion");
+  assert.ok(entry);
+  assert.equal(entry.slug, "2nd-ranger-battalion");
+  const model = render.modelFrom(entry, fields, discord);
+  assert.equal(model.invite, "https://discord.gg/Hm5gUzfQ3");
+  assert.equal(model.code, "Hm5gUzfQ3");
+  assert.equal(model.logo, "");
+  assert.equal(model.members, 250);
+  assert.equal(model.regionLabel, "🇺🇸 North America");
+  assert.equal(model.platform, "Crossplay");
+  assert.equal(model.playstyles.length, 1);
+  assert.equal(model.playstyles[0], "Casual");
+  assert.deepEqual(model.roster, []);
+  assert.deepEqual(model.announcements, []);
+  assert.deepEqual(model.featuredVideos, []);
+  assert.equal(model.url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
+
+  const html = render.renderBody(model);
+  assert.match(html, /src="\/emblem\.svg"/);
+  assert.match(html, /North America/);
+  assert.match(html, /Crossplay/);
+  assert.match(html, /250 listed members/);
+  assert.match(html, /<li>Casual<\/li>/);
+  assert.match(html, /Life comes first, free speech protected, casual team that plays together to win!/);
+  assert.match(html, /href="https:\/\/discord\.gg\/Hm5gUzfQ3"/);
+  assert.match(html, /data-discord-code="Hm5gUzfQ3"/);
+  assert.match(html, /Join Discord/);
+  assert.match(html, /Get your Rally Point badge/);
+  assert.doesNotMatch(html, /Member Roster/);
+  assert.doesNotMatch(html, /Platoon Announcements/);
+  assert.doesNotMatch(html, /Featured Gameplay Highlights/);
+  assert.doesNotMatch(html, /presented by/);
+
+  const template = read("platoon.html");
+  const page = platoonPage._pageFor(listed, "2nd-ranger-battalion", template);
+  assert.equal(page.status, 200);
+  assert.match(page.html, /<title>2nd Ranger Battalion \| Hell Let Loose Platoon<\/title>/);
+  assert.match(page.html, /rel="canonical" href="https:\/\/www\.hllrallypoint\.com\/platoons\/2nd-ranger-battalion"/);
+  assert.match(page.html, /content="index, follow"/);
+  assert.match(page.html, /"@type":"Organization"/);
+  assert.match(page.html, /https:\/\/discord\.gg\/Hm5gUzfQ3/);
+  assert.match(page.html, /Life comes first, free speech protected, casual team that plays together to win!/);
+  assert.match(page.html, /src="\/emblem\.svg"/);
+  assert.doesNotMatch(page.html, /<!--platoon-body-->/);
+  assert.equal(platoonPage._pageFor(listed, "example-rifles", template).status, 404);
+
+  const meta = render.metaFor(model);
+  assert.match(meta.title, /2nd Ranger Battalion/);
+  assert.equal(meta.url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
+  assert.equal(meta.robots, "index, follow");
+  assert.ok(meta.description.length > 40 && meta.description.length <= 160);
+
+  const itemList = render.itemList(slugApi.indexPlatoons(listed));
+  assert.equal(itemList.numberOfItems, 1);
+  assert.equal(itemList.itemListElement[0].position, 1);
+  assert.equal(itemList.itemListElement[0].name, "2nd Ranger Battalion");
+  assert.equal(itemList.itemListElement[0].url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
+
+  const urls = sitemap._urlsFor(listed);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/2nd-ranger-battalion"));
+  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 1);
+  assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/2nd-ranger-battalion<\/loc>/);
 });
 
 test("a platoon page renders escaped copy, a join link, and a badge", function () {
@@ -141,7 +240,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v18/);
+  assert.match(sw, /rallypoint-v19/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
