@@ -1,5 +1,8 @@
 /* Gameplay grid for the homepage, videos.html, and player profiles.
-   Clip records live in js/clips.js. This file only paints them. */
+   Clip records live in js/clips.js. This file only paints them.
+   The Videos sponsor line stays hidden until a placement is confirmed.
+   Set window.RALLY_VIDEO_SPONSOR to that partner's name and site, and leave
+   it unset until then. Do not invent a sponsor. */
 (function () {
   var EMBED_ALLOW = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
   var ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
@@ -15,7 +18,45 @@
     return Array.isArray(list) ? list : [];
   }
 
+  function safeSponsorUrl(value) {
+    try {
+      var url = new URL(String(value || ""));
+      if (url.protocol !== "https:" && url.protocol !== "http:") return "";
+      return url.href;
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function renderVideoSponsor() {
+    var slot = document.getElementById("video-sponsor");
+    if (!slot) return;
+    var sponsor = window.RALLY_VIDEO_SPONSOR;
+    var name = sponsor && String(sponsor.name || "").replace(/[\u0000-\u001F]/g, "").trim();
+    slot.replaceChildren();
+    if (!name) {
+      slot.hidden = true;
+      return;
+    }
+    slot.hidden = false;
+    slot.append(document.createTextNode("Videos presented by "));
+    var href = safeSponsorUrl(sponsor.url);
+    if (href) {
+      var link = document.createElement("a");
+      link.className = "text-link";
+      link.href = href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("data-partner-link", "");
+      link.textContent = name;
+      slot.append(link);
+    } else {
+      slot.append(document.createTextNode(name));
+    }
+  }
+
   function renderGameplay() {
+    renderVideoSponsor();
     var rallyCode = window.RALLY_POINT_DISCORD_INVITE;
     if (rallyCode && /^[A-Za-z0-9-]{2,32}$/.test(rallyCode)) {
       document.querySelectorAll("[data-rally-discord]").forEach(function (link) {

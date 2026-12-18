@@ -54,7 +54,7 @@
     invite: "In Discord, open your server and choose Invite People. Edit the invite and set Expire after to Never, and Max number of uses to No limit. Copy the link. It should look like https://discord.gg/yourcode. An invite that expires will break the Join button.",
     badge: "Once you are listed, add the Listed on The Rally Point badge to your Discord or site. Copy the markdown or HTML on the About page. It links back to https://www.hllrallypoint.com. The same snippets appear after you submit a listing.",
     advertise: "Send a partnership note from the Partners page, or I can walk you through it here. HeHateMe reviews every inquiry and follows up with rates. There is no checkout on the site.",
-    offer: "Four placements: a homepage banner, Featured Platoon of the Week presented by your brand, a shout-out on the Videos page, and a logo on the partner wall. Each one is labeled. Contact us for rates.",
+    offer: "Founding Partner is the starter package for small gaming brands, server hosts, merch makers, and community supporters. It includes a Partner Wall badge and logo, a Featured Platoon presented-by line while that sponsorship is active, a Videos page shout-out, one Discord announcement, and direct onboarding with HeHateMe. Other labeled placements include a homepage banner. Contact us for rates. Players and platoons are never charged.",
     audience: "Hell Let Loose players looking for a platoon, platoon leaders recruiting on Discord, and a growing free community hub.",
     intrusive: "Placements stay out of the way. They are labeled as partners, the site does not use pop-ups, and players are never paywalled. The platoon directory stays free."
   };
@@ -391,8 +391,14 @@
   }
 
   function setChecks(form, name, values) {
+    var list = Array.isArray(values) ? values : [];
     form.querySelectorAll("[name='" + name + "']").forEach(function (box) {
-      box.checked = values.indexOf(box.value) !== -1;
+      if (box.tagName === "SELECT") {
+        var preferred = list.indexOf("founding") !== -1 ? "founding" : (list[0] || "");
+        if (preferred) box.value = preferred;
+        return;
+      }
+      box.checked = list.indexOf(box.value) !== -1;
     });
   }
 
