@@ -60,7 +60,7 @@ nav a.logo:hover { color: #f3ead2; }
 .nav-burger { display: none; }
 nav a:hover, nav a.active { color: #a8b07a; }
 main { flex: 1; max-width: 1100px; margin: 0 auto; padding: var(--space-xl) var(--space-md) var(--space-2xl); width: 100%; }
-.hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(rgba(26,33,24,0.7), rgba(26,33,24,0.85)), url('kursk.jpg'); background-size: cover; background-position: center; border-radius: 8px; margin-bottom: 2rem; border: 2px solid #4a5d23; }
+.hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(rgba(26,33,24,0.7), rgba(26,33,24,0.85)), url('banner-bombing.jpg'); background-size: cover; background-position: center; border-radius: 8px; margin-bottom: 2rem; border: 2px solid #4a5d23; }
 .hero h1 { font-size: 3rem; color: #a8b07a; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px #000; }
 .tagline { font-size: 1.3rem; color: #c8c4bc; margin-bottom: 1rem; }
 .cta { margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
@@ -211,7 +211,7 @@ button.btn { font-family: inherit; }
 .btn:disabled, button:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .battle-hero { position: relative; isolation: isolate; min-height: clamp(22rem, 62vh, 34rem); display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; border-bottom: 3px solid #c6a15b; }
-.battle-hero .kenburns { position: absolute; inset: -8%; background: linear-gradient(180deg, rgba(16, 20, 12, 0.28) 0%, rgba(16, 20, 12, 0.55) 48%, rgba(16, 20, 12, 0.9) 100%), url("kursk.jpg") center/cover no-repeat; animation: kenburns 28s ease-in-out infinite alternate; z-index: -1; }
+.battle-hero .kenburns { position: absolute; inset: -8%; background: linear-gradient(180deg, rgba(16, 20, 12, 0.28) 0%, rgba(16, 20, 12, 0.55) 48%, rgba(16, 20, 12, 0.9) 100%), url("banner-bombing.jpg") center/cover no-repeat; animation: kenburns 28s ease-in-out infinite alternate; z-index: -1; }
 @keyframes kenburns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
 .hero-copy { position: relative; z-index: 1; max-width: 46rem; padding: 2.5rem 1.25rem 2.75rem; }
 .hero-mark { width: 96px; height: 96px; border-radius: 18%; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
@@ -532,7 +532,7 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
   .battle-hero { min-height: auto; }
   .battle-hero .kenburns {
     inset: 0;
-    background-image: linear-gradient(180deg, rgba(16, 20, 12, 0.16) 0%, rgba(16, 20, 12, 0.26) 36%, rgba(16, 20, 12, 0.38) 62%, rgba(16, 20, 12, 0.5) 100%), url("kursk.jpg");
+    background-image: linear-gradient(180deg, rgba(16, 20, 12, 0.16) 0%, rgba(16, 20, 12, 0.26) 36%, rgba(16, 20, 12, 0.38) 62%, rgba(16, 20, 12, 0.5) 100%), url("banner-bombing.jpg");
     background-position: center, left center;
     background-size: cover, cover;
     background-repeat: no-repeat, no-repeat;
