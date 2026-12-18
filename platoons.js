@@ -31,6 +31,15 @@ window.RALLY_PLATOONS = [
     playstyles: ["Casual"],
     members: 250,
     pitch: "Life comes first, free speech protected, casual team that plays together to win!"
+  },
+  {
+    name: "Marine Combat Reconnaissance",
+    discord: "https://discord.gg/eZPK6kQpy",
+    region: "NA",
+    platform: "Crossplay",
+    playstyles: ["Competitive", "Milsim", "Training/New Player Friendly"],
+    members: 45,
+    pitch: "Frequent Operations"
   }
   // {
   //   name: "Example Rifles",
