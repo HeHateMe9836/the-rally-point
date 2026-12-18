@@ -168,6 +168,7 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.deepEqual(Object.keys(platoon).sort(), [
     "discord",
+    "logo",
     "members",
     "name",
     "pitch",
@@ -192,7 +193,7 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   });
   assert.equal(platoon.members, 45);
   assert.equal(platoon.pitch, "Frequent Operations");
-  assert.equal(platoon.logo, undefined);
+  assert.equal(platoon.logo, "/assets/platoons/marine-combat-reconnaissance.png");
   assert.equal(platoon.featured, undefined);
   assert.equal(platoon.sponsor, undefined);
   assert.equal(platoon.slug, undefined);
@@ -210,7 +211,7 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   const model = render.modelFrom(entry, fields, discord);
   assert.equal(model.invite, "https://discord.gg/eZPK6kQpy");
   assert.equal(model.code, "eZPK6kQpy");
-  assert.equal(model.logo, "");
+  assert.equal(model.logo, "/assets/platoons/marine-combat-reconnaissance.png");
   assert.equal(model.members, 45);
   assert.equal(model.regionLabel, "🇺🇸 North America");
   assert.equal(model.platform, "Crossplay");
@@ -224,8 +225,9 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   assert.equal(model.url, "https://www.hllrallypoint.com/platoons/marine-combat-reconnaissance");
 
   const html = render.renderBody(model);
-  assert.match(html, /<img class="platoon-page-logo" src="\/emblem\.svg"/);
-  assert.doesNotMatch(html, /platoon-logo-custom/);
+  assert.match(html, /class="platoon-page-logo platoon-logo-custom"/);
+  assert.match(html, /src="\/assets\/platoons\/marine-combat-reconnaissance\.png"/);
+  assert.doesNotMatch(html, /src="\/emblem\.svg"/);
   assert.match(html, /North America/);
   assert.match(html, /Crossplay/);
   assert.match(html, /45 listed members/);
@@ -254,8 +256,9 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   assert.match(page.html, /<li>Competitive<\/li>/);
   assert.match(page.html, /<li>Milsim<\/li>/);
   assert.match(page.html, /<li>Training\/New Player Friendly<\/li>/);
-  assert.match(page.html, /<img class="platoon-page-logo" src="\/emblem\.svg"/);
-  assert.doesNotMatch(page.html, /platoon-logo-custom/);
+  assert.match(page.html, /class="platoon-page-logo platoon-logo-custom"/);
+  assert.match(page.html, /<img src="\/assets\/platoons\/marine-combat-reconnaissance\.png" alt="" width="76" height="76" decoding="async">/);
+  assert.doesNotMatch(page.html, /src="\/emblem\.svg"/);
   assert.doesNotMatch(page.html, /<!--platoon-body-->/);
   assert.doesNotMatch(page.html, /AfroMelon97/);
 
@@ -602,7 +605,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v24/);
+  assert.match(sw, /rallypoint-v25/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
