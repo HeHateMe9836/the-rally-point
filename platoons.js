@@ -9,6 +9,7 @@
    playstyles: Competitive, Casual, Milsim, Training/New Player Friendly
    discord: a discord.gg or discord.com/invite link. The directory uses it
    for the Join button and, when the invite is still live, member and online counts.
+   logo: optional https image, or a root-relative path like /assets/platoons/name.png.
    slug is optional. When set, the public page is /platoons/<slug>.
    When omitted, the slug comes from the platoon name.
 
@@ -24,6 +25,7 @@ window.RALLY_PLATOONS = [
   {
     name: "2nd Ranger Battalion",
     discord: "https://discord.gg/Hm5gUzfQ3",
+    logo: "/assets/platoons/2nd-ranger-battalion.png",
     region: "NA",
     platform: "Crossplay",
     playstyles: ["Casual"],

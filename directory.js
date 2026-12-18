@@ -29,17 +29,14 @@
     return img;
   }
 
+  function logoSrc(value) {
+    if (fields && typeof fields.displayLogo === "function") return fields.displayLogo(value);
+    return "";
+  }
+
   function logoNode(platoon) {
-    var wrap = el("div", "platoon-logo");
-    var src = "";
-    try {
-      if (platoon.logo) {
-        var url = new URL(platoon.logo);
-        if (url.protocol === "https:") src = url.href;
-      }
-    } catch (error) {
-      src = "";
-    }
+    var src = logoSrc(platoon && platoon.logo);
+    var wrap = el("div", src ? "platoon-logo platoon-logo-custom" : "platoon-logo");
     if (!src) {
       wrap.append(emblem());
       return wrap;
@@ -50,6 +47,7 @@
     img.loading = "lazy";
     img.decoding = "async";
     img.addEventListener("error", function () {
+      wrap.className = "platoon-logo";
       img.replaceWith(emblem());
     });
     wrap.append(img);
