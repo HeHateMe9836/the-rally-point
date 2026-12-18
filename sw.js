@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v17';
+const CACHE_NAME = 'rallypoint-v18';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
@@ -9,6 +9,7 @@ const urlsToCache = [
   '/lib/clip-fields.js',
   '/submit-clip.js',
   '/videos.html',
+  '/guides.html',
   '/platoons.html',
   '/platoons.js',
   '/directory.js',

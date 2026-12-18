@@ -916,3 +916,20 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
     text-align: center;
   }
 }
+
+.guide-crumb { margin: 0 0 0.8rem; }
+.guide p { max-width: 46rem; margin: 0 0 0.85rem; }
+.guide .lede { font-size: 1.08rem; }
+.guide h2, .guide h3 { max-width: 46rem; }
+.guide h3 { margin: 0.9rem 0 0.35rem; }
+.guide ul, .guide ol { margin: 0 0 1rem 1.25rem; max-width: 46rem; }
+.guide li { margin-bottom: 0.45rem; }
+.guide-grid { display: grid; gap: 1rem; margin: 0.35rem 0 1.35rem; }
+.guide-card p { max-width: none; }
+.guide-card p:last-child { margin-bottom: 0; }
+.guide-join { margin-top: 0.5rem; }
+.guide-join h2 { margin-top: 0; }
+.guide-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.35rem 0 0.25rem; max-width: none; }
+@media (min-width: 800px) {
+  .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
