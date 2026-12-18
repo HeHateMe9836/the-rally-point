@@ -50,7 +50,7 @@ body {
 header { background: rgba(26, 33, 24, 0.96); border-bottom: 3px solid #4a5d23; padding: 0.85rem 1.25rem; position: sticky; top: 0; z-index: 40; }
 nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; gap: 0.75rem 1rem; }
 .logo { display: flex; align-items: center; gap: 0.75rem; font-family: "Allerta Stencil", Impact, sans-serif; font-size: clamp(1rem, 2vw, 1.35rem); font-weight: 400; color: #a8b07a; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; }
-.logo img, .hero-mark { object-fit: cover; image-rendering: auto; image-rendering: high-quality; }
+.logo img { object-fit: cover; image-rendering: auto; image-rendering: high-quality; }
 .logo img { width: 40px; height: 40px; border-radius: 18%; flex: 0 0 auto; }
 nav ul { display: flex; list-style: none; gap: 0.35rem 0.9rem; flex-wrap: wrap; align-items: center; }
 nav a { color: #d4d0c8; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
@@ -214,7 +214,53 @@ button.btn { font-family: inherit; }
 .battle-hero .kenburns { position: absolute; inset: -8%; background: linear-gradient(180deg, rgba(16, 20, 12, 0.28) 0%, rgba(16, 20, 12, 0.55) 48%, rgba(16, 20, 12, 0.9) 100%), url("banner-bombing.jpg") center/cover no-repeat; animation: kenburns 28s ease-in-out infinite alternate; z-index: -1; }
 @keyframes kenburns { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
 .hero-copy { position: relative; z-index: 1; max-width: 46rem; padding: 2.5rem 1.25rem 2.75rem; }
-.hero-mark { width: 96px; height: 96px; border-radius: 18%; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45); }
+.hero-badge { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; width: max-content; max-width: 100%; margin: 0 auto; }
+.hero-badge-frame {
+  position: relative;
+  width: 8.75rem;
+  height: 8.75rem;
+  flex: 0 0 auto;
+  border-radius: 22%;
+  overflow: hidden;
+  clip-path: inset(0 round 22%);
+  isolation: isolate;
+  background: #2a331c;
+  box-shadow:
+    0 0 0 1px rgba(198, 161, 91, 0.55),
+    0 8px 22px rgba(0, 0, 0, 0.55);
+}
+.hero-badge-media,
+.hero-badge-still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+  transform-origin: center;
+  border: 0;
+  background: #2a331c;
+  pointer-events: none;
+}
+.hero-badge-still { position: absolute; inset: 0; }
+.hero-badge-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #c6a15b;
+  border-radius: 999px;
+  background: rgba(18, 23, 14, 0.88);
+  color: #f3ead2;
+  font: 600 0.82rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+.hero-badge-sound:hover { background: #3d4a28; border-color: #e0c48a; }
+.hero-badge-icon { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; display: block; color: #c6a15b; }
 .eyebrow { margin: 0.8rem 0 0.35rem; letter-spacing: 0.18em; text-transform: uppercase; color: #c6a15b; font-size: 0.82rem; font-weight: 700; }
 .battle-hero h1 { font-size: clamp(2.7rem, 7vw, 5rem); color: #f3ead2; text-shadow: 0 2px 0 #000, 0 12px 28px rgba(0, 0, 0, 0.55); margin: 0 0 0.6rem; }
 .battle-hero .tagline { font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: #f3ead2; margin: 0 auto; max-width: 36rem; }
@@ -539,7 +585,9 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
     transform-origin: left center;
     animation-name: kenburns-mobile;
   }
-  .hero-mark { width: 112px; height: 112px; }
+  .battle-hero .hero-copy { padding: 1.35rem 1rem 1.65rem; }
+  .hero-badge-frame { width: 7.75rem; height: 7.75rem; }
+  .hero-badge-sound { min-width: 44px; min-height: 44px; }
   .hero-copy::before {
     content: "";
     position: absolute;

@@ -47,7 +47,7 @@ test("manifest is installable and names the shortcuts", function () {
 
 test("service worker caches a new version and falls back offline", function () {
   const source = read("sw.js");
-  assert.match(source, /rallypoint-v15/);
+  assert.match(source, /rallypoint-v16/);
   assert.match(source, /startsWith\('\/_vercel\/'\)/);
   assert.match(source, /sponsor\.html/);
   assert.match(source, /offline\.html/);
