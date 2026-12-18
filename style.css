@@ -58,7 +58,8 @@ nav a.logo { color: #a8b07a; font-weight: 400; }
 nav a.logo:hover { color: #f3ead2; }
 .nav-check { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .nav-burger { display: none; }
-nav a:hover, nav a.active { color: #a8b07a; }
+nav a:hover, nav a.active, nav a[aria-current="page"] { color: #a8b07a; }
+nav ul a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.15rem 0.1rem; }
 main { flex: 1; max-width: 1100px; margin: 0 auto; padding: var(--space-xl) var(--space-md) var(--space-2xl); width: 100%; }
 .hero { text-align: center; padding: 4rem 1rem; background: linear-gradient(rgba(26,33,24,0.7), rgba(26,33,24,0.85)), url('banner-bombing.jpg'); background-size: cover; background-position: center; border-radius: 8px; margin-bottom: 2rem; border: 2px solid #4a5d23; }
 .hero h1 { font-size: 3rem; color: #a8b07a; margin-bottom: 0.5rem; text-shadow: 2px 2px 4px #000; }
@@ -126,8 +127,9 @@ footer a { color: #a8b07a; text-decoration: none; }
 .footer-logo { justify-content: center; margin: 0 auto 0.35rem; width: fit-content; }
 .footer-tag { margin: 0.2rem 0 0.95rem; color: var(--muted); font-size: var(--text-md); }
 .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 1rem; margin: 0 0 0.95rem; }
-.footer-nav a { font-weight: 650; }
-.footer-nav a:hover { color: var(--paper); }
+.footer-nav a { font-weight: 650; display: inline-flex; align-items: center; min-height: 44px; padding: 0.15rem 0.1rem; }
+.footer-nav a:hover, .footer-nav a.active, .footer-nav a[aria-current="page"] { color: var(--paper); }
+.footer-nav a.active, .footer-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.22em; }
 .footer-own { margin: 0; }
 .footer-free { margin: 0.28rem 0 0; color: var(--gold); font-family: "Allerta Stencil", Impact, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; }
 body:has(.rally-bot) .site-footer { padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
@@ -174,15 +176,15 @@ body:has(.rally-bot) .site-footer { padding-bottom: calc(5.75rem + env(safe-area
 .video-card h3 { overflow-wrap: anywhere; }
 @media (min-width: 700px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
-@media (min-width: 1201px) { .nav-check, .nav-burger { display: none; } }
-@media (max-width: 1200px) {
+@media (min-width: 901px) { .nav-check, .nav-burger { display: none; } }
+@media (max-width: 900px) {
   .nav-burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 2.75rem; height: 2.75rem; margin-left: auto; cursor: pointer; }
   .nav-burger span:not(.sr-only) { display: block; height: 2px; background: #c6a15b; border-radius: 2px; }
   .logo { margin-right: auto; }
-  nav ul { display: none; flex-basis: 100%; flex-direction: column; align-items: flex-start; gap: 0.15rem; background: rgba(16, 20, 12, 0.98); padding: 0.35rem 0 0.6rem; }
+  nav ul { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0.15rem; background: rgba(16, 20, 12, 0.98); padding: 0.35rem 0 0.6rem; }
   .nav-check:checked ~ ul { display: flex; }
   .nav-check:focus-visible + .nav-burger { outline: 2px solid #c6a15b; outline-offset: 3px; }
-  nav ul a { display: block; padding: 0.45rem 0.15rem; }
+  nav ul a { display: flex; width: 100%; min-height: 44px; padding: 0.7rem 0.35rem; }
 }
 @media (max-width: 600px) {
   header { padding: 0.75rem 0.9rem; }
@@ -343,6 +345,7 @@ button.btn { font-family: inherit; }
   flex: 0 0 auto;
 }
 .field textarea { resize: vertical; }
+.field select { min-height: 44px; }
 .optional, .counter { font-weight: 500; color: #a0a0a0; font-size: 0.85rem; }
 .field-error { color: #f0c9a0; font-size: 0.9rem; font-weight: 600; min-height: 0; }
 .choice-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -404,6 +407,28 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
 .logo-frame { background: #121710; border: 1px solid #4a5d23; border-radius: 8px; min-height: 92px; display: grid; place-items: center; padding: 0.75rem; }
 .logo-frame img { max-width: 100%; max-height: 64px; object-fit: contain; }
 .logo-wall p, .logo-fallback { text-align: center; margin-top: 0.4rem; }
+.founding-badge {
+  display: inline-block;
+  width: fit-content;
+  margin: 0.45rem auto 0;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.founding-offer { border-color: var(--gold); margin: 0 0 1.35rem; }
+.founding-offer h2 { margin-top: 0.15rem; }
+.founding-lead { margin: 0.35rem 0 0.7rem; }
+#founding-partner,
+#contact,
+#become-a-partner,
+#partner-wall { scroll-margin-top: 5.75rem; }
+.founding-list { margin: 0.2rem 0 0.8rem 1.15rem; }
+.founding-list li { margin: 0.45rem 0; }
+.founding-offer .page-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 0; }
 
 .badge-kit { margin-top: 1.25rem; }
 .badge-kit img { max-width: min(100%, 320px); height: auto; border-radius: 8px; }
@@ -724,6 +749,20 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
 .kit-placements dt { font-weight: 750; }
 .kit-placements dd { margin: 0.1rem 0 0; }
 .kit-rates { font-size: 1.05rem; }
+.kit-sheet .founding-offer {
+  background: rgba(255, 255, 255, 0.72);
+  background-image: none;
+  color: #1c2416;
+  box-shadow: none;
+}
+.kit-sheet .founding-offer h2,
+.kit-sheet .founding-offer .kicker { color: #3e4d24; }
+.kit-sheet .founding-offer h2::before { display: none; }
+.kit-sheet .founding-offer a:not(.btn),
+.kit-sheet .founding-offer .rates { color: #6d5424; }
+.kit-sheet .founding-offer .btn { color: #f3ead2; background: #4a5d23; border-color: #6b7f3a; }
+.kit-sheet .founding-offer .btn.secondary { color: #3e4d24; background: transparent; border-color: #3e4d24; }
+.kit-sheet .founding-list { color: #1c2416; }
 @media (min-width: 700px) {
   .audience-stats { grid-template-columns: 1fr 1fr; }
   .visitor-hold { grid-column: 1 / -1; }
@@ -734,8 +773,8 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
   .visitor-hold { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
-  .sponsor-cta .page-actions { flex-direction: column; }
-  .sponsor-cta .btn, .kit-tools .btn { width: 100%; text-align: center; }
+  .sponsor-cta .page-actions, .founding-offer .page-actions { flex-direction: column; }
+  .sponsor-cta .btn, .kit-tools .btn, .founding-offer .btn { width: 100%; text-align: center; }
   .platoon-page-top { grid-template-columns: 64px 1fr; }
   .platoon-page-logo { width: 64px; height: 64px; }
 }

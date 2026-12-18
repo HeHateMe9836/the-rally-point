@@ -211,7 +211,7 @@ test("the shared clip list is the ten real HeHateMe videos and invents nothing",
   assert.match(read("videos.html"), /id="submit-clip"/);
   assert.match(read("videos.html"), /api\/submit-clip|submit-clip\.js/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v16/);
+  assert.match(read("sw.js"), /rallypoint-v17/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
   assert.match(read("sw.js"), /\/player\.html/);

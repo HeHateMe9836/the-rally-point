@@ -47,7 +47,7 @@ test("manifest is installable and names the shortcuts", function () {
 
 test("service worker caches a new version and falls back offline", function () {
   const source = read("sw.js");
-  assert.match(source, /rallypoint-v16/);
+  assert.match(source, /rallypoint-v17/);
   assert.match(source, /startsWith\('\/_vercel\/'\)/);
   assert.match(source, /sponsor\.html/);
   assert.match(source, /offline\.html/);
@@ -65,7 +65,7 @@ test("every page links the manifest, registers the worker, and links privacy", f
     const html = read(name);
     assert.match(html, /rel="manifest" href="\/manifest\.json"/, name);
     assert.match(html, /serviceWorker\.register\("\/sw\.js"\)/, name);
-    assert.match(html, /href="\/?privacy\.html">Privacy</, name);
+    assert.match(html, /href="\/?privacy\.html"(?: class="active"(?: aria-current="page")?)?>Privacy</, name);
   });
 });
 

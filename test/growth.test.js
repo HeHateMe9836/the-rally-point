@@ -132,7 +132,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
     assert.match(html, /window\.vaq = window\.vaq \|\| \[\]/, name);
     assert.match(html, /<script defer src="\/_vercel\/insights\/script\.js"><\/script>/, name);
     assert.match(html, /src="\/?analytics\.js"/, name);
-    assert.match(html, /href="\/?sponsor\.html"(?: class="active")?>Sponsor</, name);
+    assert.match(html, /href="\/?sponsor\.html"(?: class="active"(?: aria-current="page")?)?>Sponsor</, name);
   });
   assert.match(read("signup.js"), /window\.va\("event", \{ name: "platoon signup submitted" \}\)/);
   assert.match(read("partners-page.js"), /window\.va\("event", \{ name: "partner inquiry submitted" \}\)/);
@@ -141,7 +141,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v16/);
+  assert.match(sw, /rallypoint-v17/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
@@ -166,7 +166,8 @@ test("the sponsor kit uses real sources and does not invent visitors", function 
     assert.match(html, /\/api\/discord-stats|audience\.js/);
   });
   const sponsor = read("sponsor.html");
-  assert.match(sponsor, /partners\.html#become-a-partner/);
+  assert.match(sponsor, /partners\.html#contact/);
+  assert.match(sponsor, /partners\.html#founding-partner/);
   assert.match(sponsor, /Hell Let Loose players/);
   assert.match(sponsor, /media-kit\.html/);
   assert.match(read("partners.html"), /href="sponsor\.html"/);

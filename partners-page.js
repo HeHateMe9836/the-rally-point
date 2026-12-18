@@ -76,6 +76,7 @@
       } else {
         item.append(frame);
       }
+      if (partner.founding === true) item.append(el("p", "founding-badge", "Founding Partner"));
       item.append(el("p", null, String(partner.name)));
       wall.append(item);
     });
@@ -93,15 +94,32 @@
     var success = document.getElementById("partner-success");
     var submit = form.querySelector("[type=submit]");
 
-    fields.OPTIONS.forEach(function (option) {
-      var label = document.createElement("label");
-      var input = document.createElement("input");
-      input.type = "checkbox";
-      input.name = "options";
-      input.value = option.id;
-      label.append(input, document.createTextNode(option.label));
-      optionsBox.append(label);
-    });
+    if (optionsBox && optionsBox.tagName === "SELECT") {
+      if (optionsBox.options.length <= 1) {
+        var blank = document.createElement("option");
+        blank.value = "";
+        blank.textContent = "Choose a placement";
+        optionsBox.append(blank);
+        fields.OPTIONS.forEach(function (option) {
+          var node = document.createElement("option");
+          node.value = option.id;
+          node.textContent = option.label;
+          if (option.id === "founding") node.selected = true;
+          optionsBox.append(node);
+        });
+      }
+    } else if (optionsBox && !optionsBox.querySelector("input")) {
+      fields.OPTIONS.forEach(function (option) {
+        var label = document.createElement("label");
+        var input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "options";
+        input.value = option.id;
+        if (option.id === "founding") input.checked = true;
+        label.append(input, document.createTextNode(" " + option.label));
+        optionsBox.append(label);
+      });
+    }
     fields.BUDGETS.forEach(function (range) {
       var option = document.createElement("option");
       option.value = range;
@@ -142,12 +160,25 @@
           if (draft[key] != null && form.elements[key]) form.elements[key].value = draft[key];
         });
         var selected = Array.isArray(draft.options) ? draft.options : [];
-        form.querySelectorAll("[name=options]").forEach(function (box) {
-          box.checked = selected.indexOf(box.value) !== -1;
-        });
+        if (optionsBox && optionsBox.tagName === "SELECT") {
+          var preferred = selected.indexOf("founding") !== -1 ? "founding" : (selected[0] || "");
+          if (preferred) optionsBox.value = preferred;
+        } else {
+          form.querySelectorAll("[name=options]").forEach(function (box) {
+            box.checked = selected.indexOf(box.value) !== -1;
+          });
+        }
         updateCount();
       }
     } catch (error) {}
+
+    if (location.hash === "#founding-partner" && optionsBox) {
+      if (optionsBox.tagName === "SELECT") optionsBox.value = "founding";
+      else {
+        var foundingBox = form.querySelector("[name=options][value=founding]");
+        if (foundingBox) foundingBox.checked = true;
+      }
+    }
 
     window.RALLY_STATUS("/api/submit-partner").then(function (result) {
       if (result.status === 503) {
