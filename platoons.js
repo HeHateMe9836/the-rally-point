@@ -49,6 +49,16 @@ window.RALLY_PLATOONS = [
     playstyles: ["Casual", "Milsim", "Training/New Player Friendly"],
     members: 20,
     pitch: "Life and family always come first. Real life comes before the game. But when we hit the battlefield, we stand together as brothers. Hellbound Battalion is built on teamwork, loyalty, leadership, and respect. One Battalion. One Brotherhood. Into Hell We March."
+  },
+  {
+    name: "6th Armoured Division",
+    discord: "https://discord.gg/6ad",
+    logo: "/assets/platoons/6th-armoured-division.png",
+    region: "NA",
+    platform: "Crossplay",
+    playstyles: ["Competitive", "Casual", "Milsim", "Training/New Player Friendly"],
+    members: 215,
+    pitch: "6AD is a combined arms clan with a focus on Armour, and a milsim structure. We cover all levels of gameplay, from casual game nights to comp matches, and are open to new players. Currently participating in Devils Gambit and the upcoming HLL Championship Series. 18+ Mic's required"
   }
   // {
   //   name: "Example Rifles",
