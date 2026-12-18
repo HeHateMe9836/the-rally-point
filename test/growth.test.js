@@ -21,14 +21,16 @@ function htmlPages() {
   return fs.readdirSync(root).filter(function (name) { return name.endsWith(".html"); });
 }
 
-test("the directory lists both platoons and slugs stay stable", function () {
+test("the directory lists every platoon and slugs stay stable", function () {
   const listed = loadPlatoons();
-  assert.equal(listed.length, 2);
+  assert.equal(listed.length, 3);
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
+  assert.equal(listed[2].name, "Hellbound Battalion");
   const indexed = slugApi.indexPlatoons(listed);
   assert.equal(indexed[0].slug, "2nd-ranger-battalion");
   assert.equal(indexed[1].slug, "marine-combat-reconnaissance");
+  assert.equal(indexed[2].slug, "hellbound-battalion");
   assert.match(read("platoons.js"), /Example Rifles/);
   assert.equal(slugApi.slugify("Example Rifles!"), "example-rifles");
   assert.equal(slugApi.slugify("A & B"), "a-and-b");
@@ -132,20 +134,25 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.ok(meta.description.length > 40 && meta.description.length <= 160);
 
   const itemList = render.itemList(slugApi.indexPlatoons(listed));
-  assert.equal(itemList.numberOfItems, 2);
+  assert.equal(itemList.numberOfItems, 3);
   assert.equal(itemList.itemListElement[0].position, 1);
   assert.equal(itemList.itemListElement[0].name, "2nd Ranger Battalion");
   assert.equal(itemList.itemListElement[0].url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
   assert.equal(itemList.itemListElement[1].position, 2);
   assert.equal(itemList.itemListElement[1].name, "Marine Combat Reconnaissance");
   assert.equal(itemList.itemListElement[1].url, "https://www.hllrallypoint.com/platoons/marine-combat-reconnaissance");
+  assert.equal(itemList.itemListElement[2].position, 3);
+  assert.equal(itemList.itemListElement[2].name, "Hellbound Battalion");
+  assert.equal(itemList.itemListElement[2].url, "https://www.hllrallypoint.com/platoons/hellbound-battalion");
 
   const urls = sitemap._urlsFor(listed);
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/2nd-ranger-battalion"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/marine-combat-reconnaissance"));
-  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 2);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/hellbound-battalion"));
+  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 3);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/2nd-ranger-battalion<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/marine-combat-reconnaissance<\/loc>/);
+  assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/hellbound-battalion<\/loc>/);
 });
 
 test("Marine Combat Reconnaissance matches the directory schema and renders its detail page", function () {
@@ -258,6 +265,119 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   assert.doesNotMatch(xml, /AfroMelon97/);
 });
 
+test("Hellbound Battalion matches the directory schema and renders its detail page", function () {
+  const listed = loadPlatoons();
+  const platoon = listed[2];
+  const pitch = "Life and family always come first. Real life comes before the game. But when we hit the battlefield, we stand together as brothers. Hellbound Battalion is built on teamwork, loyalty, leadership, and respect. One Battalion. One Brotherhood. Into Hell We March.";
+  assert.equal(listed[0].name, "2nd Ranger Battalion");
+  assert.equal(listed[1].name, "Marine Combat Reconnaissance");
+  assert.deepEqual(Object.keys(platoon).sort(), [
+    "discord",
+    "members",
+    "name",
+    "pitch",
+    "platform",
+    "playstyles",
+    "region"
+  ]);
+  assert.equal(platoon.name, "Hellbound Battalion");
+  assert.equal(platoon.discord, "https://discord.gg/EQ3Xz94gN");
+  assert.equal(fields.normalizeDiscordInvite(platoon.discord), "https://discord.gg/EQ3Xz94gN");
+  assert.equal(discord.extractCode(platoon.discord), "EQ3Xz94gN");
+  assert.equal(platoon.region, "NA");
+  assert.equal(fields.regionById(platoon.region).label, "North America");
+  assert.equal(platoon.platform, "Crossplay");
+  assert.equal(fields.PLATFORMS.includes(platoon.platform), true);
+  assert.equal(platoon.playstyles.length, 3);
+  assert.equal(platoon.playstyles[0], "Casual");
+  assert.equal(platoon.playstyles[1], "Milsim");
+  assert.equal(platoon.playstyles[2], "Training/New Player Friendly");
+  platoon.playstyles.forEach(function (style) {
+    assert.equal(fields.PLAYSTYLES.includes(style), true);
+  });
+  assert.equal(platoon.members, 20);
+  assert.equal(platoon.pitch, pitch);
+  assert.equal(platoon.logo, undefined);
+  assert.equal(platoon.featured, undefined);
+  assert.equal(platoon.sponsor, undefined);
+  assert.equal(platoon.slug, undefined);
+  assert.equal(platoon.roster, undefined);
+  assert.equal(platoon.announcements, undefined);
+  assert.equal(platoon.featuredVideos, undefined);
+  assert.doesNotMatch(read("platoons.js"), /DR\.Cornholio_PHD/);
+  htmlPages().forEach(function (name) {
+    assert.doesNotMatch(read(name), /DR\.Cornholio_PHD/, name);
+  });
+
+  const entry = slugApi.findBySlug(listed, "hellbound-battalion");
+  assert.ok(entry);
+  assert.equal(entry.slug, "hellbound-battalion");
+  const model = render.modelFrom(entry, fields, discord);
+  assert.equal(model.invite, "https://discord.gg/EQ3Xz94gN");
+  assert.equal(model.code, "EQ3Xz94gN");
+  assert.equal(model.logo, "");
+  assert.equal(model.members, 20);
+  assert.equal(model.regionLabel, "🇺🇸 North America");
+  assert.equal(model.platform, "Crossplay");
+  assert.equal(model.playstyles.length, 3);
+  assert.equal(model.playstyles[0], "Casual");
+  assert.equal(model.playstyles[1], "Milsim");
+  assert.equal(model.playstyles[2], "Training/New Player Friendly");
+  assert.deepEqual(model.roster, []);
+  assert.deepEqual(model.announcements, []);
+  assert.deepEqual(model.featuredVideos, []);
+  assert.equal(model.url, "https://www.hllrallypoint.com/platoons/hellbound-battalion");
+
+  const html = render.renderBody(model);
+  assert.match(html, /<img class="platoon-page-logo" src="\/emblem\.svg"/);
+  assert.doesNotMatch(html, /platoon-logo-custom/);
+  assert.match(html, /North America/);
+  assert.match(html, /Crossplay/);
+  assert.match(html, /20 listed members/);
+  assert.match(html, /<ul class="tags"><li>Casual<\/li><li>Milsim<\/li><li>Training\/New Player Friendly<\/li><\/ul>/);
+  assert.doesNotMatch(html, /<li>Competitive<\/li>/);
+  assert.match(html, /Life and family always come first\. Real life comes before the game\./);
+  assert.match(html, /Into Hell We March\./);
+  assert.match(html, /href="https:\/\/discord\.gg\/EQ3Xz94gN"/);
+  assert.match(html, /data-discord-code="EQ3Xz94gN"/);
+  assert.match(html, /Join Discord/);
+  assert.match(html, /Get your Rally Point badge/);
+  assert.doesNotMatch(html, /Member Roster/);
+  assert.doesNotMatch(html, /Platoon Announcements/);
+  assert.doesNotMatch(html, /Featured Gameplay Highlights/);
+  assert.doesNotMatch(html, /presented by/);
+  assert.doesNotMatch(html, /DR\.Cornholio_PHD/);
+
+  const template = read("platoon.html");
+  const page = platoonPage._pageFor(listed, "hellbound-battalion", template);
+  assert.equal(page.status, 200);
+  assert.match(page.html, /<title>Hellbound Battalion \| Hell Let Loose Platoon<\/title>/);
+  assert.match(page.html, /rel="canonical" href="https:\/\/www\.hllrallypoint\.com\/platoons\/hellbound-battalion"/);
+  assert.match(page.html, /content="index, follow"/);
+  assert.match(page.html, /"@type":"Organization"/);
+  assert.match(page.html, /https:\/\/discord\.gg\/EQ3Xz94gN/);
+  assert.match(page.html, /One Battalion\. One Brotherhood\. Into Hell We March\./);
+  assert.match(page.html, /<li>Casual<\/li>/);
+  assert.match(page.html, /<li>Milsim<\/li>/);
+  assert.match(page.html, /<li>Training\/New Player Friendly<\/li>/);
+  assert.match(page.html, /<img class="platoon-page-logo" src="\/emblem\.svg"/);
+  assert.doesNotMatch(page.html, /platoon-logo-custom/);
+  assert.doesNotMatch(page.html, /<!--platoon-body-->/);
+  assert.doesNotMatch(page.html, /DR\.Cornholio_PHD/);
+
+  const meta = render.metaFor(model);
+  assert.match(meta.title, /Hellbound Battalion/);
+  assert.equal(meta.url, "https://www.hllrallypoint.com/platoons/hellbound-battalion");
+  assert.equal(meta.robots, "index, follow");
+  assert.ok(meta.description.length > 40 && meta.description.length <= 160);
+
+  const urls = sitemap._urlsFor(listed);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/hellbound-battalion"));
+  const xml = sitemap._xmlFor(urls);
+  assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/hellbound-battalion<\/loc>/);
+  assert.doesNotMatch(xml, /DR\.Cornholio_PHD/);
+});
+
 test("a platoon page renders escaped copy, a join link, and a badge", function () {
   const platoon = {
     name: 'Wolf <Pack>',
@@ -363,7 +483,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v22/);
+  assert.match(sw, /rallypoint-v23/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
