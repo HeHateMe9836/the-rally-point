@@ -42,6 +42,13 @@
     });
   }
 
+  function revealProblem() {
+    var first = form.querySelector("[aria-invalid='true']");
+    banner.focus();
+    if (banner.scrollIntoView) banner.scrollIntoView({ block: "center" });
+    else if (first && first.scrollIntoView) first.scrollIntoView({ block: "center" });
+  }
+
   function payload() {
     var data = new FormData(form);
     return {
@@ -88,10 +95,12 @@
     if (!local.ok) {
       applyErrors(local.errors);
       showBanner("Check the highlighted fields.", false);
+      revealProblem();
       return;
     }
     if (!window.RALLY_POST) {
       showBanner("Couldn't reach the Free Agent desk. Check your connection and try again.", false);
+      revealProblem();
       return;
     }
     submit.disabled = true;
@@ -110,8 +119,10 @@
       }
       if (result.data.fields) applyErrors(result.data.fields);
       showBanner(result.data.message || "Check the highlighted fields.", false);
+      revealProblem();
     } catch (error) {
       showBanner("Couldn't reach the Free Agent desk. Check your connection and try again.", false);
+      revealProblem();
     }
     submit.disabled = false;
     submit.textContent = previous;

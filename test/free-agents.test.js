@@ -383,6 +383,8 @@ describe("free agents page", function () {
     assert.match(html, /src="lib\/platoon-fields\.js"/);
     assert.match(read("free-agents.js"), /\/api\/submit-free-agent/);
     assert.match(read("free-agents.js"), /free agent submitted/);
+    assert.match(read("free-agents.js"), /scrollIntoView/);
+    assert.match(html, /<p class="lede">Browse the <a class="text-link" href="platoons.html">platoon directory<\/a>/);
     assert.doesNotMatch(read("api/submit-free-agent.js"), /discord\.com\/api\/webhooks\/\d+/);
     assert.doesNotMatch(read("free-agents.html"), /discord\.com\/api\/webhooks\/\d+/);
 
