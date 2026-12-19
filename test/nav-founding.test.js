@@ -39,6 +39,7 @@ const FOOTER_CURRENT = {
   "rules.html": "Rules",
   "about.html": "About",
   "suggestions.html": "Suggestions",
+  "free-agents.html": "Free Agents",
   "privacy.html": "Privacy",
   "guides.html": "Guides",
   "guide-squad-leader.html": "Guides",
@@ -189,8 +190,8 @@ test("the Founding Partner offer is honest and the inquiry dropdown pre-selects 
   assert.match(read("videos.html"), /id="video-sponsor" hidden/);
   const videosJs = read("videos.js").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.doesNotMatch(videosJs, /RALLY_VIDEO_SPONSOR\s*=/);
-  assert.match(read("sw.js"), /rallypoint-v25/);
-  assert.doesNotMatch(read("sw.js"), /rallypoint-v24/);
+  assert.match(read("sw.js"), /rallypoint-v26/);
+  assert.doesNotMatch(read("sw.js"), /rallypoint-v25/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v19/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v18/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v17/);

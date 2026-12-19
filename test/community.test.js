@@ -49,7 +49,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v25/);
+  assert.match(sw, /rallypoint-v26/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);
@@ -169,7 +169,7 @@ test("the founder profile shows the ten real clips and no invented stats", funct
   assert.match(read("sw.js"), /\/hehateme\.html/);
   const urls = sitemap._urlsFor([]);
   assert.ok(urls.includes("https://www.hllrallypoint.com/hehateme.html"));
-  assert.equal(urls.length, 17);
+  assert.equal(urls.length, 18);
 });
 
 test("the clip contest lists five categories and has no invented winner", function () {

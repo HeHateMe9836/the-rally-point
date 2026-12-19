@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v25';
+const CACHE_NAME = 'rallypoint-v26';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
@@ -48,6 +48,9 @@ const urlsToCache = [
   '/suggestions.html',
   '/suggestions.js',
   '/lib/suggestion-fields.js',
+  '/free-agents.html',
+  '/free-agents.js',
+  '/lib/free-agent-fields.js',
   '/hehateme.html',
   '/join-frontline-qr.svg',
   '/join-frontline-qr.png',

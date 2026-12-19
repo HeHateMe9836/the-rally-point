@@ -111,7 +111,7 @@ test("platoons.js points at the emblem and the detail page renders it with no lo
   assert.doesNotMatch(page.html, /src="\/emblem\.svg"/);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v25/);
+  assert.match(sw, /rallypoint-v26/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/assets\/platoons\/marine-combat-reconnaissance\.png/);
 });
