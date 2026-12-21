@@ -170,7 +170,7 @@ test("platoons.js points at the crest and the detail page renders it with no log
   assert.match(read("platoons.html"), /src="directory\.js"/);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v27/);
+  assert.match(sw, /rallypoint-v28/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/assets\/platoons\/2nd-ranger-battalion\.png/);
 });
