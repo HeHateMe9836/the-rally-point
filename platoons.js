@@ -30,7 +30,8 @@ window.RALLY_PLATOONS = [
     platform: "Crossplay",
     playstyles: ["Casual"],
     members: 250,
-    pitch: "Life comes first, free speech protected, casual team that plays together to win!"
+    pitch: "Life comes first, free speech protected, casual team that plays together to win!",
+    featured: true
   },
   {
     name: "Marine Combat Reconnaissance",

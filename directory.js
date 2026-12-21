@@ -130,10 +130,16 @@
     node.textContent = JSON.stringify(data);
   }
 
+  function weekBadge() {
+    return el("p", "week-badge", "Platoon of the Week");
+  }
+
   function card(platoon) {
-    var article = el("article", "platoon-card");
+    var featured = platoon && platoon.featured === true;
+    var article = el("article", featured ? "platoon-card is-featured" : "platoon-card");
     article.append(logoNode(platoon));
     var body = el("div", "platoon-body");
+    if (featured) body.append(weekBadge());
     var heading = el("h3");
     var href = platoonHref(platoon);
     if (href) {
