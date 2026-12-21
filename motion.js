@@ -19,6 +19,7 @@
     ".gameplay-intro",
     ".frontline-card",
     ".contest-callout > .card",
+    ".update-banner",
     ".guide-grid > .card",
     ".guide-join",
     ".clip-contest",
