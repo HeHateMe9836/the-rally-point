@@ -50,6 +50,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   const platoon = listed[0];
   assert.deepEqual(Object.keys(platoon).sort(), [
     "discord",
+    "featured",
     "logo",
     "members",
     "name",
@@ -72,7 +73,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.equal(platoon.members, 250);
   assert.equal(platoon.pitch, "Life comes first, free speech protected, casual team that plays together to win!");
   assert.equal(platoon.logo, "/assets/platoons/2nd-ranger-battalion.png");
-  assert.equal(platoon.featured, undefined);
+  assert.equal(platoon.featured, true);
   assert.equal(platoon.sponsor, undefined);
   assert.equal(platoon.slug, undefined);
   assert.equal(platoon.roster, undefined);
@@ -86,6 +87,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.equal(model.invite, "https://discord.gg/Hm5gUzfQ3");
   assert.equal(model.code, "Hm5gUzfQ3");
   assert.equal(model.logo, "/assets/platoons/2nd-ranger-battalion.png");
+  assert.equal(model.featured, true);
   assert.equal(model.members, 250);
   assert.equal(model.regionLabel, "🇺🇸 North America");
   assert.equal(model.platform, "Crossplay");
@@ -112,6 +114,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.doesNotMatch(html, /Member Roster/);
   assert.doesNotMatch(html, /Platoon Announcements/);
   assert.doesNotMatch(html, /Featured Gameplay Highlights/);
+  assert.match(html, /class="week-badge">Platoon of the Week</);
   assert.doesNotMatch(html, /presented by/);
 
   const template = read("platoon.html");
@@ -125,6 +128,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.match(page.html, /Life comes first, free speech protected, casual team that plays together to win!/);
   assert.match(page.html, /class="platoon-page-logo platoon-logo-custom"/);
   assert.match(page.html, /src="\/assets\/platoons\/2nd-ranger-battalion\.png"/);
+  assert.match(page.html, /class="week-badge">Platoon of the Week</);
   assert.doesNotMatch(page.html, /src="\/emblem\.svg"/);
   assert.doesNotMatch(page.html, /<!--platoon-body-->/);
   assert.equal(platoonPage._pageFor(listed, "example-rifles", template).status, 404);
@@ -242,6 +246,8 @@ test("Marine Combat Reconnaissance matches the directory schema and renders its 
   assert.doesNotMatch(html, /Platoon Announcements/);
   assert.doesNotMatch(html, /Featured Gameplay Highlights/);
   assert.doesNotMatch(html, /presented by/);
+  assert.doesNotMatch(html, /week-badge/);
+  assert.doesNotMatch(html, /Platoon of the Week/);
   assert.doesNotMatch(html, /AfroMelon97/);
 
   const template = read("platoon.html");
@@ -356,6 +362,8 @@ test("Hellbound Battalion matches the directory schema and renders its detail pa
   assert.doesNotMatch(html, /Platoon Announcements/);
   assert.doesNotMatch(html, /Featured Gameplay Highlights/);
   assert.doesNotMatch(html, /presented by/);
+  assert.doesNotMatch(html, /week-badge/);
+  assert.doesNotMatch(html, /Platoon of the Week/);
   assert.doesNotMatch(html, /DR\.Cornholio_PHD/);
 
   const template = read("platoon.html");
@@ -469,6 +477,8 @@ test("6th Armoured Division matches the directory schema and renders its detail 
   assert.doesNotMatch(html, /Platoon Announcements/);
   assert.doesNotMatch(html, /Featured Gameplay Highlights/);
   assert.doesNotMatch(html, /presented by/);
+  assert.doesNotMatch(html, /week-badge/);
+  assert.doesNotMatch(html, /Platoon of the Week/);
 
   const template = read("platoon.html");
   const page = platoonPage._pageFor(listed, "6th-armoured-division", template);
@@ -605,7 +615,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v26/);
+  assert.match(sw, /rallypoint-v27/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);

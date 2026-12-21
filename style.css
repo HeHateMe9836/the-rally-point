@@ -199,6 +199,8 @@ body:has(.rally-bot) .site-footer { padding-bottom: calc(5.75rem + env(safe-area
   .rally-discord-counts { justify-content: center; }
   .rally-discord .btn { width: 100%; }
   .platoon-card { grid-template-columns: 64px 1fr; }
+  .platoon-logo { width: 64px; height: 64px; }
+  .week-badge { white-space: normal; }
   .split { grid-template-columns: 1fr; }
 }
 
@@ -315,9 +317,48 @@ button.btn { font-family: inherit; }
 .rally-discord-live[hidden],
 #rally-discord-band[hidden],
 .platoon-presence[hidden] { display: none !important; }
-.featured { margin-bottom: 0.5rem; }
+.featured { margin: 0 0 1.25rem; }
 .featured h2, .presented { text-align: center; }
 .presented { color: #c6a15b; margin: -0.35rem 0 0.9rem; letter-spacing: 0.04em; }
+.week-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 0.4rem;
+  padding: 0.14rem 0.6rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold);
+  background: rgba(18, 23, 16, 0.72);
+  font-family: "Allerta Stencil", Impact, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.platoon-card.is-featured {
+  border-color: var(--gold);
+  box-shadow: inset 0 1px 0 rgba(243, 234, 210, 0.16), 0 0 0 1px rgba(198, 161, 91, 0.28);
+}
+#featured-slot .platoon-card {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 1.15rem 1.2rem;
+  align-items: start;
+}
+#featured-slot .platoon-logo {
+  width: 112px;
+  height: 112px;
+}
+#featured-slot .platoon-body h3 { font-size: 1.35rem; }
+@media (max-width: 600px) {
+  #featured-slot .platoon-card { grid-template-columns: 72px minmax(0, 1fr); gap: 0.85rem; padding: 1rem; }
+  #featured-slot .platoon-logo { width: 72px; height: 72px; }
+  #featured-slot .platoon-body h3 { font-size: 1.2rem; }
+}
 .page-actions { margin: 0.25rem 0 1rem; }
 
 .directory-tools, .sheet, .split { display: grid; gap: 0.85rem; }
@@ -558,7 +599,7 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
 .site-footer .footer-nav,
 .site-footer .footer-own,
 .site-footer .footer-free { position: relative; z-index: 1; }
-#featured-slot .platoon-card { position: relative; }
+#featured-slot .platoon-card { position: relative; overflow: hidden; }
 #featured-slot .platoon-card::after {
   content: "";
   position: absolute;
@@ -656,6 +697,7 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
   .battle-hero .bullet-hole,
   .hole-footer,
   #featured-slot .platoon-card::after { display: none; }
+  #featured-slot .platoon-body { padding-right: 0; }
   .step-card .bullet-hole, .miss-card .bullet-hole { width: 22px; height: 22px; opacity: 0.85; }
   .rally-launcher {
     width: 52px;
@@ -810,8 +852,9 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
 @media (max-width: 640px) {
   .sponsor-cta .page-actions, .founding-offer .page-actions { flex-direction: column; }
   .sponsor-cta .btn, .kit-tools .btn, .founding-offer .btn { width: 100%; text-align: center; }
-  .platoon-page-top { grid-template-columns: 64px 1fr; }
+  .platoon-page-top { grid-template-columns: 64px minmax(0, 1fr); }
   .platoon-page-logo { width: 64px; height: 64px; }
+  .platoon-page-top .week-badge { white-space: normal; }
 }
 @media print {
   body.media-kit {
