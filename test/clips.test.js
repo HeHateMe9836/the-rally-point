@@ -14,7 +14,18 @@ const root = path.join(__dirname, "..");
 const HOOK = "https://discord.com/api/webhooks/123456789012345678/clipTokenSecretValue";
 const originalFetch = global.fetch;
 
-const REAL_IDS = [
+const NEW_IDS = [
+  "kMqXI6Sbv8M",
+  "fm7xkVc-aY8",
+  "fcxUtO37y7Y",
+  "5_Nd7AtOS0U",
+  "LdLi3jGRbbA",
+  "w6e7wYWLTKY",
+  "bRDW-9ORzLY",
+  "v9NzTvjcbyM"
+];
+
+const EXISTING_IDS = [
   "zbWsFUEG0uY",
   "OefXpv3bq_w",
   "1oNaAEUqJy0",
@@ -26,6 +37,8 @@ const REAL_IDS = [
   "qtqmqf74fXo",
   "GAhCpSKxi_g"
 ];
+
+const REAL_IDS = NEW_IDS.concat(EXISTING_IDS);
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
@@ -197,7 +210,7 @@ test("a platoon name is not stored as a slug in the approval snippet", async fun
 });
 });
 
-test("the shared clip list is the ten real HeHateMe videos and invents nothing", function () {
+test("the shared clip list is the eighteen real HeHateMe videos and invents nothing", function () {
   const list = clips.clips();
   const listed = loadPlatoons();
   assert.equal(listed.length, 4);
@@ -209,23 +222,63 @@ test("the shared clip list is the ten real HeHateMe videos and invents nothing",
   assert.equal(listed[1].featuredVideos, undefined);
   assert.equal(listed[2].featuredVideos, undefined);
   assert.equal(listed[3].featuredVideos, undefined);
-  assert.equal(list.length, 10);
+  assert.equal(list.length, 18);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
+  assert.equal(new Set(REAL_IDS).size, REAL_IDS.length);
+  assert.deepEqual(list.slice(0, 8).map(function (clip) { return clip.youtubeId; }), NEW_IDS);
+  assert.deepEqual(list.slice(8).map(function (clip) { return clip.youtubeId; }), EXISTING_IDS);
   list.forEach(function (clip) {
     assert.equal(clip.creator, "HeHateMe#9836");
     assert.equal(clip.platoonSlug, undefined);
+    assert.deepEqual(clips.normalize(clip), clip);
   });
+  list.slice(0, 8).forEach(function (clip) {
+    assert.equal(clip.title, "Hell Let Loose Clip");
+    assert.equal(clip.date, "2026-12-23");
+  });
+  assert.equal(list[8].title, "Hell Let Loose MG Clip");
+  assert.equal(list[8].date, undefined);
   assert.equal(clips.playerPath("HeHateMe#9836"), "/players/hehateme-9836");
   assert.doesNotMatch(read("videos.js"), /zbWsFUEG0uY/);
   assert.match(read("videos.html"), /id="submit-clip"/);
   assert.match(read("videos.html"), /api\/submit-clip|submit-clip\.js/);
+  assert.match(read("videos.html"), /data-video-grid/);
+  assert.match(read("videos.html"), /src="js\/clips\.js"/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v28/);
+  assert.match(read("sw.js"), /rallypoint-v29/);
+  assert.doesNotMatch(read("sw.js"), /rallypoint-v28/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
   assert.match(read("sw.js"), /\/player\.html/);
+  const sw = read("sw.js");
+  const networkFirst = sw.slice(sw.indexOf("if (url.pathname.endsWith('/platoons.js')"), sw.indexOf("event.respondWith(fromCache(request)"));
+  assert.match(networkFirst, /platoons\.js/);
+  assert.match(networkFirst, /partners\.js/);
+  assert.doesNotMatch(networkFirst, /clips\.js/);
+  assert.match(sw, /fromCache\(request\)\.then\(cached => \{\s*if \(cached\) return cached;/);
   assert.match(read("index.html"), /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   assert.doesNotMatch(read("api/submit-clip.js"), /discord\.com\/api\/webhooks\/\d+/);
+});
+
+test("every approved clip renders a thumbnail, watch link, and nocookie embed id", function () {
+  const list = clips.clips();
+  const feed = clips.renderFeed(list);
+  assert.equal((feed.match(/class="video-card"/g) || []).length, 18);
+  REAL_IDS.forEach(function (id, index) {
+    assert.match(feed, new RegExp('data-youtube-id="' + id + '"'));
+    assert.match(feed, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/hqdefault\\.jpg"));
+    assert.match(feed, new RegExp("https://www\\.youtube\\.com/watch\\?v=" + id));
+    assert.equal(list[index].youtubeId, id);
+  });
+  assert.match(feed, /data-youtube-id="v9NzTvjcbyM"/);
+  assert.match(read("videos.js"), /youtube-nocookie\.com\/embed\/" \+ id/);
+  const homepage = clips.renderFeed(list.slice(0, 3));
+  NEW_IDS.slice(0, 3).forEach(function (id) {
+    assert.match(homepage, new RegExp(id));
+  });
+  EXISTING_IDS.forEach(function (id) {
+    assert.doesNotMatch(homepage, new RegExp(id));
+  });
 });
 
 test("one approved clip shows on the feed, the player page, and the platoon HQ", function () {
@@ -313,9 +366,14 @@ test("the founder player page lists his real clips and the sitemap can name it",
   const page = playerPage._pageFor(list, [], "hehateme-9836", read("player.html"));
   assert.equal(page.status, 200);
   assert.match(page.html, /HeHateMe#9836/);
+  assert.match(page.html, /18 approved clips/);
   REAL_IDS.forEach(function (id) {
     assert.match(page.html, new RegExp(id));
+    assert.match(page.html, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/hqdefault\\.jpg"));
   });
+  const firstNew = page.html.indexOf("kMqXI6Sbv8M");
+  const firstOld = page.html.indexOf("zbWsFUEG0uY");
+  assert.ok(firstNew > -1 && firstOld > firstNew);
   assert.match(page.html, /No platoon is listed on these clips yet/);
   const urls = sitemap._urlsFor([], list);
   assert.ok(urls.includes("https://www.hllrallypoint.com/players/hehateme-9836"));

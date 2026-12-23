@@ -70,7 +70,7 @@ test("the homepage hero plays the tank logo once and can replay it with sound", 
   assert.ok(mp4.length > 100000 && mp4.length < 400000, mp4.length);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v28/);
+  assert.match(sw, /rallypoint-v29/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/rally-point-tank-poster\.jpg/);
   assert.match(precache, /\/hero-logo\.js/);

@@ -1,7 +1,9 @@
 /* Approved Hell Let Loose clips. This is the only clip list.
    videos.html, /players/<slug>, and platoon HQ pages all read it.
-   To feature a clip HeHateMe approved, append one object:
+   To feature a clip HeHateMe approved, put one object at the top:
    { youtubeId, title, creator, platoonSlug, category, date }
+   videos.html, the homepage grid, and player profiles paint CLIPS in
+   array order, so newest approved uploads belong first.
    youtubeId is the 11-character YouTube id.
    creator is the player's gamer tag. That tag gets /players/<slug>.
    platoonSlug is optional. When it matches a directory slug, the clip
@@ -16,6 +18,14 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
+    { youtubeId: "kMqXI6Sbv8M", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "fm7xkVc-aY8", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "fcxUtO37y7Y", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "5_Nd7AtOS0U", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "LdLi3jGRbbA", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "w6e7wYWLTKY", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "bRDW-9ORzLY", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
+    { youtubeId: "v9NzTvjcbyM", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
     { youtubeId: "zbWsFUEG0uY", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },
     { youtubeId: "OefXpv3bq_w", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },
     { youtubeId: "1oNaAEUqJy0", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },

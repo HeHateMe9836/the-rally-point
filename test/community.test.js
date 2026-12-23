@@ -18,6 +18,14 @@ function read(rel) {
 }
 
 const CLIPS = [
+  ["kMqXI6Sbv8M", "Hell Let Loose Clip"],
+  ["fm7xkVc-aY8", "Hell Let Loose Clip"],
+  ["fcxUtO37y7Y", "Hell Let Loose Clip"],
+  ["5_Nd7AtOS0U", "Hell Let Loose Clip"],
+  ["LdLi3jGRbbA", "Hell Let Loose Clip"],
+  ["w6e7wYWLTKY", "Hell Let Loose Clip"],
+  ["bRDW-9ORzLY", "Hell Let Loose Clip"],
+  ["v9NzTvjcbyM", "Hell Let Loose Clip"],
   ["zbWsFUEG0uY", "Hell Let Loose MG Clip"],
   ["OefXpv3bq_w", "Hell Let Loose MG Clip"],
   ["1oNaAEUqJy0", "Hell Let Loose MG Clip"],
@@ -49,7 +57,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v28/);
+  assert.match(sw, /rallypoint-v29/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);
@@ -147,11 +155,12 @@ test("Platoon HQ sections render roster, announcements, and clips only when pres
   assert.doesNotMatch(rosterHtml, /Featured Gameplay Highlights/);
 });
 
-test("the founder profile shows the ten real clips and no invented stats", function () {
+test("the founder profile shows the eighteen real clips and no invented stats", function () {
   const page = read("hehateme.html");
   const videos = read("js/clips.js");
   const ids = Array.from(videos.matchAll(/youtubeId:\s*"([A-Za-z0-9_-]{11})"/g), function (match) { return match[1]; });
-  assert.equal(ids.length, 10);
+  assert.equal(ids.length, 18);
+  assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(ids, CLIPS.map(function (clip) { return clip[0]; }));
   CLIPS.forEach(function (clip) {
     assert.match(page, new RegExp("watch\\?v=" + clip[0]));
