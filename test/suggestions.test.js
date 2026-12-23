@@ -327,7 +327,7 @@ describe("suggestions page", function () {
     assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/suggestions\.html<\/loc>/);
 
     const sw = read("sw.js");
-    assert.match(sw, /rallypoint-v28/);
+    assert.match(sw, /rallypoint-v29/);
     assert.doesNotMatch(sw, /rallypoint-v25/);
     const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
     assert.match(precache, /\/suggestions\.html/);
