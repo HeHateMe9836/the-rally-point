@@ -105,7 +105,7 @@ test("the featured spotlight and badge stay readable on desktop and mobile", fun
   assert.match(index, />Support</);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v32/);
+  assert.match(sw, /rallypoint-v33/);
   assert.doesNotMatch(sw, /rallypoint-v29/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/assets\/platoons\/2nd-ranger-battalion\.png/);

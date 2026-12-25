@@ -419,7 +419,7 @@ describe("free agents page", function () {
     assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/free-agents\.html<\/loc>/);
 
     const sw = read("sw.js");
-    assert.match(sw, /rallypoint-v32/);
+    assert.match(sw, /rallypoint-v33/);
     assert.doesNotMatch(sw, /rallypoint-v25/);
     const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
     assert.match(precache, /\/free-agents\.html/);
