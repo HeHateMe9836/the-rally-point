@@ -17,14 +17,14 @@ const originalFetch = global.fetch;
 const SHORTS = [
   { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", date: "2026-12-25" },
   { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", date: "2026-12-25" },
-  { youtubeId: "vjZQDEb36Zk", title: "Hell Let Loose Short", date: "2026-12-25" },
-  { youtubeId: "ewTA4QBzwkE", title: "Hell Let Loose Short", date: "2026-12-25" },
-  { youtubeId: "oL7xjFcZulk", title: "Hell Let Loose Short", date: "2026-12-24" },
-  { youtubeId: "3QSsqkh0GP8", title: "Hell Let Loose Short", date: "2026-12-24" },
-  { youtubeId: "fwpF_4khRVE", title: "Hell Let Loose Short", date: "2026-12-24" },
+  { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", date: "2026-12-25" },
+  { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", date: "2026-12-25" },
+  { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", date: "2026-12-24" },
+  { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", date: "2026-12-24" },
+  { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", date: "2026-12-24" },
   { youtubeId: "TuAuCGE8vGI", title: "ping ping!", date: "2026-12-24" },
   { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", date: "2026-12-24" },
-  { youtubeId: "v9NzTvjcbyM", title: "Hell Let Loose Short", date: "2026-12-23" }
+  { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", date: "2026-12-23" }
 ];
 
 const REAL_IDS = SHORTS.map(function (clip) { return clip.youtubeId; });
@@ -237,7 +237,7 @@ test("the shared clip list is the ten real HeHateMe Shorts and invents nothing",
   assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
   assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v34/);
+  assert.match(read("sw.js"), /rallypoint-v35/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
