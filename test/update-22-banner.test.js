@@ -64,7 +64,7 @@ test("the Update 22 banner stays compact and the six-item nav is unchanged", fun
   assert.deepEqual(labels, ["Home", "Platoons", "List Platoon", "Videos", "Sponsor", "Support"]);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v34/);
+  assert.match(sw, /rallypoint-v35/);
   assert.doesNotMatch(sw, /rallypoint-v27/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/videos\.html/);

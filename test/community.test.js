@@ -20,14 +20,14 @@ function read(rel) {
 const CLIPS = [
   ["C2dgJBvbPEU", "Poor Little Fella!"],
   ["xUTdXeBEu5E", "Road Raging Bastard!"],
-  ["vjZQDEb36Zk", "Hell Let Loose Short"],
-  ["ewTA4QBzwkE", "Hell Let Loose Short"],
-  ["oL7xjFcZulk", "Hell Let Loose Short"],
-  ["3QSsqkh0GP8", "Hell Let Loose Short"],
-  ["fwpF_4khRVE", "Hell Let Loose Short"],
+  ["vjZQDEb36Zk", "Found Their Garrison!"],
+  ["ewTA4QBzwkE", "Squad & Outpost Deleted!"],
+  ["oL7xjFcZulk", "MG Trench Cleanup On Aisle #4"],
+  ["3QSsqkh0GP8", "It's All About Them Angles!"],
+  ["fwpF_4khRVE", "Harry! You're Alive, But You're A Horrible Shot!"],
   ["TuAuCGE8vGI", "ping ping!"],
   ["N_5EO5dsr7Q", "MG Hip Fire Cleanup!"],
-  ["v9NzTvjcbyM", "Hell Let Loose Short"]
+  ["v9NzTvjcbyM", "Flank Denied! Go Around!"]
 ];
 
 test("the frontline QR is a local asset and decodes to the site", function () {
@@ -49,7 +49,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v34/);
+  assert.match(sw, /rallypoint-v35/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);

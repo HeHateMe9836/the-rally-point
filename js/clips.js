@@ -22,14 +22,14 @@
   var CLIPS = [
     { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
     { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "vjZQDEb36Zk", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "ewTA4QBzwkE", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "oL7xjFcZulk", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "3QSsqkh0GP8", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "fwpF_4khRVE", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
+    { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
+    { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
     { youtubeId: "TuAuCGE8vGI", title: "ping ping!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
     { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "v9NzTvjcbyM", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-23", format: "short" }
+    { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", creator: "HeHateMe#9836", date: "2026-12-23", format: "short" }
   ];
 
   function escapeHtml(value) {
