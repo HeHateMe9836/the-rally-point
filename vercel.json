@@ -16,7 +16,13 @@
   "rewrites": [
     { "source": "/platoons/:slug", "destination": "/api/platoon-page?slug=:slug" },
     { "source": "/players/:slug", "destination": "/api/player-page?slug=:slug" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/api/auth/login", "destination": "/api/auth?action=login" },
+    { "source": "/api/auth/callback", "destination": "/api/auth?action=callback" },
+    { "source": "/api/auth/logout", "destination": "/api/auth?action=logout" },
+    { "source": "/api/auth/me", "destination": "/api/auth?action=me" },
+    { "source": "/api/comments", "destination": "/api/community?resource=comments" },
+    { "source": "/api/reactions", "destination": "/api/community?resource=reactions" }
   ],
   "functions": {
     "api/sitemap.js": {
@@ -27,6 +33,9 @@
     },
     "api/player-page.js": {
       "includeFiles": "{platoons.js,player.html,js/clips.js}"
+    },
+    "api/platoon-hq.js": {
+      "includeFiles": "{platoons.js}"
     }
   }
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v30';
+const CACHE_NAME = 'rallypoint-v31';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
@@ -64,6 +64,7 @@ const urlsToCache = [
   '/analytics.js',
   '/audience.js',
   '/platoon-page.js',
+  '/stage2.js',
   '/lib/platoon-slug.js',
   '/lib/platoon-render.js',
   '/js/config.js',
