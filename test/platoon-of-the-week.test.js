@@ -32,6 +32,7 @@ test("2nd Ranger Battalion is the only featured Platoon of the Week", function (
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
   assert.equal(listed[2].name, "Hellbound Battalion");
   assert.equal(listed[3].name, "6th Armoured Division");
+  assert.equal(listed[4].name, "THE 504TH DEVILS");
   assert.match(read("platoons.js"), /name: "2nd Ranger Battalion"[\s\S]*featured: true/);
   const liveFeatured = listed.filter(function (platoon) { return platoon.featured === true; });
   assert.equal(liveFeatured.length, 1);
@@ -104,8 +105,8 @@ test("the featured spotlight and badge stay readable on desktop and mobile", fun
   assert.match(index, />Support</);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v29/);
-  assert.doesNotMatch(sw, /rallypoint-v27/);
+  assert.match(sw, /rallypoint-v30/);
+  assert.doesNotMatch(sw, /rallypoint-v29/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/assets\/platoons\/2nd-ranger-battalion\.png/);
   assert.match(precache, /\/platoons\.js/);

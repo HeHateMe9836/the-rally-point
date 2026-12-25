@@ -111,7 +111,7 @@ test("platoons.js points at the emblem and the detail page renders it with no lo
   assert.doesNotMatch(page.html, /src="\/emblem\.svg"/);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v29/);
+  assert.match(sw, /rallypoint-v30/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/assets\/platoons\/6th-armoured-division\.png/);
 });

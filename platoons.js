@@ -61,6 +61,16 @@ window.RALLY_PLATOONS = [
     playstyles: ["Competitive", "Casual", "Milsim", "Training/New Player Friendly"],
     members: 215,
     pitch: "6AD is a combined arms clan with a focus on Armour, and a milsim structure. We cover all levels of gameplay, from casual game nights to comp matches, and are open to new players. Currently participating in Devils Gambit and the upcoming HLL Championship Series. 18+ Mic's required"
+  },
+  {
+    name: "THE 504TH DEVILS",
+    discord: "https://discord.gg/the504thdevils",
+    logo: "/assets/platoons/the-504th-devils.png",
+    region: "NA",
+    platform: "Crossplay",
+    playstyles: ["Casual"],
+    members: 999,
+    pitch: "The 504th Devils are a Hell Let Loose community playing both WW2 and Vietnam. We run our own servers, fill them ourselves, host events and competitive matches, and build our own tools. Built by players, for players. Hop in voice, play a match, and find a squad that shows up."
   }
   // {
   //   name: "Example Rifles",

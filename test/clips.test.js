@@ -213,15 +213,17 @@ test("a platoon name is not stored as a slug in the approval snippet", async fun
 test("the shared clip list is the eighteen real HeHateMe videos and invents nothing", function () {
   const list = clips.clips();
   const listed = loadPlatoons();
-  assert.equal(listed.length, 4);
+  assert.equal(listed.length, 5);
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
   assert.equal(listed[2].name, "Hellbound Battalion");
   assert.equal(listed[3].name, "6th Armoured Division");
+  assert.equal(listed[4].name, "THE 504TH DEVILS");
   assert.equal(listed[0].featuredVideos, undefined);
   assert.equal(listed[1].featuredVideos, undefined);
   assert.equal(listed[2].featuredVideos, undefined);
   assert.equal(listed[3].featuredVideos, undefined);
+  assert.equal(listed[4].featuredVideos, undefined);
   assert.equal(list.length, 18);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
   assert.equal(new Set(REAL_IDS).size, REAL_IDS.length);
@@ -245,8 +247,8 @@ test("the shared clip list is the eighteen real HeHateMe videos and invents noth
   assert.match(read("videos.html"), /data-video-grid/);
   assert.match(read("videos.html"), /src="js\/clips\.js"/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v29/);
-  assert.doesNotMatch(read("sw.js"), /rallypoint-v28/);
+  assert.match(read("sw.js"), /rallypoint-v30/);
+  assert.doesNotMatch(read("sw.js"), /rallypoint-v29/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
   assert.match(read("sw.js"), /\/player\.html/);
