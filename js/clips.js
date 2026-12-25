@@ -1,13 +1,15 @@
 /* Approved Hell Let Loose clips. This is the only clip list.
    videos.html, /players/<slug>, and platoon HQ pages all read it.
    To feature a clip HeHateMe approved, put one object at the top:
-   { youtubeId, title, creator, platoonSlug, category, date }
+   { youtubeId, title, creator, platoonSlug, category, date, format }
    videos.html, the homepage grid, and player profiles paint CLIPS in
    array order, so newest approved uploads belong first.
    youtubeId is the 11-character YouTube id.
    creator is the player's gamer tag. That tag gets /players/<slug>.
    platoonSlug is optional. When it matches a directory slug, the clip
    is also listed on that platoon's HQ page.
+   format is optional. Use "short" for a YouTube Short so cards stay 9:16
+   and outbound links open /shorts/<id>.
    Do not invent clips, players, or platoons. */
 (function (root, factory) {
   var api = factory();
@@ -18,24 +20,16 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
-    { youtubeId: "kMqXI6Sbv8M", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "fm7xkVc-aY8", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "fcxUtO37y7Y", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "5_Nd7AtOS0U", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "LdLi3jGRbbA", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "w6e7wYWLTKY", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "bRDW-9ORzLY", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "v9NzTvjcbyM", title: "Hell Let Loose Clip", creator: "HeHateMe#9836", date: "2026-12-23" },
-    { youtubeId: "zbWsFUEG0uY", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },
-    { youtubeId: "OefXpv3bq_w", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },
-    { youtubeId: "1oNaAEUqJy0", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },
-    { youtubeId: "sVjn2FV0di4", title: "Hell Let Loose MG Clip", creator: "HeHateMe#9836" },
-    { youtubeId: "zGwPs8dC_JY", title: "Hell Let Loose MG clip", creator: "HeHateMe#9836" },
-    { youtubeId: "FoGfBEFC15o", title: "Hell Let Loose MG clip", creator: "HeHateMe#9836" },
-    { youtubeId: "Xkr41uN2K-w", title: "Hell Let Loose MG clip", creator: "HeHateMe#9836" },
-    { youtubeId: "dYPTJBj4kLc", title: "Hell.Let Loose MG clip", creator: "HeHateMe#9836" },
-    { youtubeId: "qtqmqf74fXo", title: "Hell Let Loose MG Gameplay", creator: "HeHateMe#9836" },
-    { youtubeId: "GAhCpSKxi_g", title: "Hell Let Loose MG clip", creator: "HeHateMe#9836" }
+    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
+    { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
+    { youtubeId: "vjZQDEb36Zk", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
+    { youtubeId: "ewTA4QBzwkE", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
+    { youtubeId: "oL7xjFcZulk", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "3QSsqkh0GP8", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "fwpF_4khRVE", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "TuAuCGE8vGI", title: "ping ping!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
+    { youtubeId: "v9NzTvjcbyM", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-23", format: "short" }
   ];
 
   function escapeHtml(value) {
@@ -70,11 +64,34 @@
     if (platoonSlug && !SLUG.test(platoonSlug)) platoonSlug = "";
     var category = clipText(item.category, 80);
     var date = clipText(item.date, 32);
+    var format = clipText(item.format, 16).toLowerCase();
+    var isShort = format === "short" || item.isShort === true || item.short === true;
     var clip = { youtubeId: youtubeId, title: title, creator: creator };
     if (platoonSlug) clip.platoonSlug = platoonSlug;
     if (category) clip.category = category;
     if (date) clip.date = date;
+    if (isShort) clip.format = "short";
     return clip;
+  }
+
+  function isShortClip(clip) {
+    return !!(clip && clip.format === "short");
+  }
+
+  function watchUrl(clip) {
+    var id = clip && clip.youtubeId ? clip.youtubeId : "";
+    if (!YOUTUBE_ID.test(id)) return "";
+    return isShortClip(clip)
+      ? "https://www.youtube.com/shorts/" + id
+      : "https://www.youtube.com/watch?v=" + id;
+  }
+
+  function thumbUrl(clip) {
+    var id = clip && clip.youtubeId ? clip.youtubeId : "";
+    if (!YOUTUBE_ID.test(id)) return "";
+    return isShortClip(clip)
+      ? "https://i.ytimg.com/vi/" + id + "/oar2.jpg"
+      : "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
   }
 
   function clips() {
@@ -195,6 +212,7 @@
     var title = escapeHtml(video.title);
     var creator = escapeHtml(video.creator);
     var position = (index + 1) + " of " + total;
+    var shortClip = isShortClip(video);
     var byline = profile
       ? 'by <a href="' + profile + '">' + creator + "</a>"
       : "by " + creator;
@@ -207,16 +225,20 @@
     var dated = video.date
       ? '<p class="video-date">' + escapeHtml(video.date) + "</p>"
       : "";
-    return '<figure class="video-card">' +
+    var thumb = thumbUrl(video);
+    var fallback = shortClip ? "https://i.ytimg.com/vi/" + video.youtubeId + "/hqdefault.jpg" : "";
+    var watch = watchUrl(video);
+    var size = shortClip ? ' width="720" height="1280"' : ' width="480" height="360"';
+    return '<figure class="video-card' + (shortClip ? " is-short" : "") + '">' +
       '<div class="video-frame">' +
       '<button type="button" class="video-thumb" data-youtube-id="' + video.youtubeId + '" data-title="' + title + '" aria-label="Play ' + title + " by " + creator + " (" + position + ')">' +
-      '<img src="https://i.ytimg.com/vi/' + video.youtubeId + '/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">' +
+      '<img src="' + thumb + '" alt=""' + size + (fallback ? ' data-fallback="' + fallback + '"' : "") + ' loading="lazy" decoding="async">' +
       '<span class="video-play" aria-hidden="true"></span>' +
       "</button></div>" +
       "<figcaption><h3>" + title + "</h3>" +
       '<p class="video-byline">' + byline + "</p>" +
       badge + category + dated +
-      '<a href="https://www.youtube.com/watch?v=' + video.youtubeId + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>' +
+      '<a href="' + watch + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>' +
       "</figcaption></figure>";
   }
 
@@ -234,10 +256,13 @@
     findCreator: findCreator,
     labelFromSlug: labelFromSlug,
     memberships: memberships,
+    isShortClip: isShortClip,
     normalize: normalize,
     playerPath: playerPath,
     platoonPath: platoonPath,
     renderFeed: renderFeed,
-    slugify: slugify
+    slugify: slugify,
+    thumbUrl: thumbUrl,
+    watchUrl: watchUrl
   };
 });
