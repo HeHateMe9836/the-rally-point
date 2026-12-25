@@ -1107,3 +1107,121 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
   .stage2-bar, .stage2-editor, .stage2-comments { padding: 0.7rem; }
   .stage2-bar .btn, .stage2-editor .btn, .stage2-comment-form .btn { width: 100%; }
 }
+
+.platoon-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 100%;
+  height: 38px;
+  padding: 0 0.85rem;
+  overflow: hidden;
+  background: rgba(16, 20, 12, 0.96);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.38);
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.platoon-ribbon[hidden] { display: none; }
+.platoon-ribbon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--gold);
+  font-family: "Allerta Stencil", Impact, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.platoon-ribbon-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #3ddc6a;
+  box-shadow: 0 0 0 3px rgba(61, 220, 106, 0.2);
+  flex: 0 0 auto;
+}
+.platoon-ribbon-label-short { display: none; }
+.platoon-ribbon-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.platoon-ribbon-marquee {
+  display: flex;
+  width: max-content;
+  animation: platoon-ribbon-scroll 48s linear infinite;
+}
+.platoon-ribbon-track {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin: 0;
+  padding: 0 1.15rem 0 0;
+  list-style: none;
+}
+.platoon-ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.platoon-ribbon-item.is-featured .platoon-ribbon-name { color: var(--paper); }
+.platoon-ribbon-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  padding: 0 0.18rem;
+  border: 1px solid rgba(198, 161, 91, 0.7);
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+.platoon-ribbon-name,
+.platoon-ribbon-discord {
+  color: var(--gold-soft);
+  font-weight: 650;
+  text-decoration: none;
+}
+.platoon-ribbon-name:hover,
+.platoon-ribbon-discord:hover,
+.platoon-ribbon-name:focus-visible,
+.platoon-ribbon-discord:focus-visible {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.platoon-ribbon-discord { color: var(--gold); }
+.platoon-ribbon-sep { color: rgba(198, 161, 91, 0.55); }
+.platoon-ribbon:hover .platoon-ribbon-marquee,
+.platoon-ribbon:focus-within .platoon-ribbon-marquee,
+.platoon-ribbon:active .platoon-ribbon-marquee,
+.platoon-ribbon.is-paused .platoon-ribbon-marquee {
+  animation-play-state: paused;
+}
+@keyframes platoon-ribbon-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .platoon-ribbon-dot { animation: online-pulse 2.4s ease-in-out infinite; }
+}
+@media (max-width: 520px) {
+  .platoon-ribbon { height: 36px; padding: 0 0.65rem; gap: 0.45rem; }
+  .platoon-ribbon-label-full { display: none; }
+  .platoon-ribbon-label-short { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .platoon-ribbon-marquee { animation: none; width: auto; }
+  .platoon-ribbon-viewport { overflow-x: auto; overflow-y: hidden; }
+  .platoon-ribbon-track[aria-hidden="true"] { display: none; }
+  .platoon-ribbon-dot { animation: none; }
+}
