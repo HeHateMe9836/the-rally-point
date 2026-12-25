@@ -14,31 +14,20 @@ const root = path.join(__dirname, "..");
 const HOOK = "https://discord.com/api/webhooks/123456789012345678/clipTokenSecretValue";
 const originalFetch = global.fetch;
 
-const NEW_IDS = [
-  "kMqXI6Sbv8M",
-  "fm7xkVc-aY8",
-  "fcxUtO37y7Y",
-  "5_Nd7AtOS0U",
-  "LdLi3jGRbbA",
-  "w6e7wYWLTKY",
-  "bRDW-9ORzLY",
-  "v9NzTvjcbyM"
+const SHORTS = [
+  { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", date: "2026-12-25" },
+  { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", date: "2026-12-25" },
+  { youtubeId: "vjZQDEb36Zk", title: "Hell Let Loose Short", date: "2026-12-25" },
+  { youtubeId: "ewTA4QBzwkE", title: "Hell Let Loose Short", date: "2026-12-25" },
+  { youtubeId: "oL7xjFcZulk", title: "Hell Let Loose Short", date: "2026-12-24" },
+  { youtubeId: "3QSsqkh0GP8", title: "Hell Let Loose Short", date: "2026-12-24" },
+  { youtubeId: "fwpF_4khRVE", title: "Hell Let Loose Short", date: "2026-12-24" },
+  { youtubeId: "TuAuCGE8vGI", title: "ping ping!", date: "2026-12-24" },
+  { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", date: "2026-12-24" },
+  { youtubeId: "v9NzTvjcbyM", title: "Hell Let Loose Short", date: "2026-12-23" }
 ];
 
-const EXISTING_IDS = [
-  "zbWsFUEG0uY",
-  "OefXpv3bq_w",
-  "1oNaAEUqJy0",
-  "sVjn2FV0di4",
-  "zGwPs8dC_JY",
-  "FoGfBEFC15o",
-  "Xkr41uN2K-w",
-  "dYPTJBj4kLc",
-  "qtqmqf74fXo",
-  "GAhCpSKxi_g"
-];
-
-const REAL_IDS = NEW_IDS.concat(EXISTING_IDS);
+const REAL_IDS = SHORTS.map(function (clip) { return clip.youtubeId; });
 
 function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
@@ -210,7 +199,7 @@ test("a platoon name is not stored as a slug in the approval snippet", async fun
 });
 });
 
-test("the shared clip list is the eighteen real HeHateMe videos and invents nothing", function () {
+test("the shared clip list is the ten real HeHateMe Shorts and invents nothing", function () {
   const list = clips.clips();
   const listed = loadPlatoons();
   assert.equal(listed.length, 5);
@@ -224,31 +213,31 @@ test("the shared clip list is the eighteen real HeHateMe videos and invents noth
   assert.equal(listed[2].featuredVideos, undefined);
   assert.equal(listed[3].featuredVideos, undefined);
   assert.equal(listed[4].featuredVideos, undefined);
-  assert.equal(list.length, 18);
+  assert.equal(list.length, 10);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
   assert.equal(new Set(REAL_IDS).size, REAL_IDS.length);
-  assert.deepEqual(list.slice(0, 8).map(function (clip) { return clip.youtubeId; }), NEW_IDS);
-  assert.deepEqual(list.slice(8).map(function (clip) { return clip.youtubeId; }), EXISTING_IDS);
-  list.forEach(function (clip) {
+  list.forEach(function (clip, index) {
     assert.equal(clip.creator, "HeHateMe#9836");
     assert.equal(clip.platoonSlug, undefined);
+    assert.equal(clip.title, SHORTS[index].title);
+    assert.equal(clip.date, SHORTS[index].date);
+    assert.equal(clip.format, "short");
+    assert.equal(clips.isShortClip(clip), true);
     assert.deepEqual(clips.normalize(clip), clip);
   });
-  list.slice(0, 8).forEach(function (clip) {
-    assert.equal(clip.title, "Hell Let Loose Clip");
-    assert.equal(clip.date, "2026-12-23");
-  });
-  assert.equal(list[8].title, "Hell Let Loose MG Clip");
-  assert.equal(list[8].date, undefined);
+  assert.equal(clips.normalize({ youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", isShort: true }).format, "short");
+  assert.equal(clips.normalize({ youtubeId: "M0ckClip123", title: "Landscape clip", creator: "MockSoldier#1111" }).format, undefined);
   assert.equal(clips.playerPath("HeHateMe#9836"), "/players/hehateme-9836");
-  assert.doesNotMatch(read("videos.js"), /zbWsFUEG0uY/);
+  assert.doesNotMatch(read("videos.js"), /C2dgJBvbPEU/);
   assert.match(read("videos.html"), /id="submit-clip"/);
   assert.match(read("videos.html"), /api\/submit-clip|submit-clip\.js/);
   assert.match(read("videos.html"), /data-video-grid/);
   assert.match(read("videos.html"), /src="js\/clips\.js"/);
+  assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
+  assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v31/);
-  assert.doesNotMatch(read("sw.js"), /rallypoint-v29/);
+  assert.match(read("sw.js"), /rallypoint-v32/);
+  assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
   assert.match(read("sw.js"), /\/player\.html/);
@@ -262,23 +251,28 @@ test("the shared clip list is the eighteen real HeHateMe videos and invents noth
   assert.doesNotMatch(read("api/submit-clip.js"), /discord\.com\/api\/webhooks\/\d+/);
 });
 
-test("every approved clip renders a thumbnail, watch link, and nocookie embed id", function () {
+test("every approved Short renders a vertical thumbnail, shorts link, and nocookie embed id", function () {
   const list = clips.clips();
   const feed = clips.renderFeed(list);
-  assert.equal((feed.match(/class="video-card"/g) || []).length, 18);
+  assert.equal((feed.match(/class="video-card is-short"/g) || []).length, 10);
   REAL_IDS.forEach(function (id, index) {
     assert.match(feed, new RegExp('data-youtube-id="' + id + '"'));
-    assert.match(feed, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/hqdefault\\.jpg"));
-    assert.match(feed, new RegExp("https://www\\.youtube\\.com/watch\\?v=" + id));
+    assert.match(feed, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
+    assert.match(feed, new RegExp("https://www\\.youtube\\.com/shorts/" + id));
+    assert.doesNotMatch(feed, new RegExp("https://www\\.youtube\\.com/watch\\?v=" + id));
     assert.equal(list[index].youtubeId, id);
+    assert.equal(clips.watchUrl(list[index]), "https://www.youtube.com/shorts/" + id);
+    assert.equal(clips.thumbUrl(list[index]), "https://i.ytimg.com/vi/" + id + "/oar2.jpg");
   });
   assert.match(feed, /data-youtube-id="v9NzTvjcbyM"/);
+  assert.match(feed, /width="720" height="1280"/);
   assert.match(read("videos.js"), /youtube-nocookie\.com\/embed\/" \+ id/);
+  assert.match(read("style.css"), /\.video-card\.is-short \.video-frame \{ aspect-ratio: 9 \/ 16; \}/);
   const homepage = clips.renderFeed(list.slice(0, 3));
-  NEW_IDS.slice(0, 3).forEach(function (id) {
+  REAL_IDS.slice(0, 3).forEach(function (id) {
     assert.match(homepage, new RegExp(id));
   });
-  EXISTING_IDS.forEach(function (id) {
+  REAL_IDS.slice(3).forEach(function (id) {
     assert.doesNotMatch(homepage, new RegExp(id));
   });
 });
@@ -320,6 +314,10 @@ test("one approved clip shows on the feed, the player page, and the platoon HQ",
   assert.match(feed, /href="\/platoons\/mock-rifles"/);
   assert.match(feed, /class="platoon-badge"/);
   assert.match(feed, /M0ckClip123/);
+  assert.match(feed, /class="video-card"/);
+  assert.doesNotMatch(feed, /class="video-card is-short"/);
+  assert.match(feed, /https:\/\/www\.youtube\.com\/watch\?v=M0ckClip123/);
+  assert.match(feed, /https:\/\/i\.ytimg\.com\/vi\/M0ckClip123\/hqdefault\.jpg/);
 
   const playerTemplate = read("player.html");
   const player = playerPage._pageFor([mock], [rosterPlatoon], "mocksoldier-1111", playerTemplate);
@@ -368,13 +366,14 @@ test("the founder player page lists his real clips and the sitemap can name it",
   const page = playerPage._pageFor(list, [], "hehateme-9836", read("player.html"));
   assert.equal(page.status, 200);
   assert.match(page.html, /HeHateMe#9836/);
-  assert.match(page.html, /18 approved clips/);
+  assert.match(page.html, /10 approved clips/);
   REAL_IDS.forEach(function (id) {
     assert.match(page.html, new RegExp(id));
-    assert.match(page.html, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/hqdefault\\.jpg"));
+    assert.match(page.html, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
+    assert.match(page.html, new RegExp("https://www\\.youtube\\.com/shorts/" + id));
   });
-  const firstNew = page.html.indexOf("kMqXI6Sbv8M");
-  const firstOld = page.html.indexOf("zbWsFUEG0uY");
+  const firstNew = page.html.indexOf("C2dgJBvbPEU");
+  const firstOld = page.html.indexOf("v9NzTvjcbyM");
   assert.ok(firstNew > -1 && firstOld > firstNew);
   assert.match(page.html, /No platoon is listed on these clips yet/);
   const urls = sitemap._urlsFor([], list);

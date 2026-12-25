@@ -98,6 +98,12 @@
     });
     grid.querySelectorAll(".video-thumb img").forEach(function (img) {
       img.addEventListener("error", function () {
+        var fallback = img.getAttribute("data-fallback") || "";
+        if (fallback && img.getAttribute("src") !== fallback) {
+          img.removeAttribute("data-fallback");
+          img.src = fallback;
+          return;
+        }
         img.remove();
       });
     });

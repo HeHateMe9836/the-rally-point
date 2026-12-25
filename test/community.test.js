@@ -18,24 +18,16 @@ function read(rel) {
 }
 
 const CLIPS = [
-  ["kMqXI6Sbv8M", "Hell Let Loose Clip"],
-  ["fm7xkVc-aY8", "Hell Let Loose Clip"],
-  ["fcxUtO37y7Y", "Hell Let Loose Clip"],
-  ["5_Nd7AtOS0U", "Hell Let Loose Clip"],
-  ["LdLi3jGRbbA", "Hell Let Loose Clip"],
-  ["w6e7wYWLTKY", "Hell Let Loose Clip"],
-  ["bRDW-9ORzLY", "Hell Let Loose Clip"],
-  ["v9NzTvjcbyM", "Hell Let Loose Clip"],
-  ["zbWsFUEG0uY", "Hell Let Loose MG Clip"],
-  ["OefXpv3bq_w", "Hell Let Loose MG Clip"],
-  ["1oNaAEUqJy0", "Hell Let Loose MG Clip"],
-  ["sVjn2FV0di4", "Hell Let Loose MG Clip"],
-  ["zGwPs8dC_JY", "Hell Let Loose MG clip"],
-  ["FoGfBEFC15o", "Hell Let Loose MG clip"],
-  ["Xkr41uN2K-w", "Hell Let Loose MG clip"],
-  ["dYPTJBj4kLc", "Hell.Let Loose MG clip"],
-  ["qtqmqf74fXo", "Hell Let Loose MG Gameplay"],
-  ["GAhCpSKxi_g", "Hell Let Loose MG clip"]
+  ["C2dgJBvbPEU", "Poor Little Fella!"],
+  ["xUTdXeBEu5E", "Road Raging Bastard!"],
+  ["vjZQDEb36Zk", "Hell Let Loose Short"],
+  ["ewTA4QBzwkE", "Hell Let Loose Short"],
+  ["oL7xjFcZulk", "Hell Let Loose Short"],
+  ["3QSsqkh0GP8", "Hell Let Loose Short"],
+  ["fwpF_4khRVE", "Hell Let Loose Short"],
+  ["TuAuCGE8vGI", "ping ping!"],
+  ["N_5EO5dsr7Q", "MG Hip Fire Cleanup!"],
+  ["v9NzTvjcbyM", "Hell Let Loose Short"]
 ];
 
 test("the frontline QR is a local asset and decodes to the site", function () {
@@ -57,7 +49,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v31/);
+  assert.match(sw, /rallypoint-v32/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);
@@ -156,16 +148,16 @@ test("Platoon HQ sections render roster, announcements, and clips only when pres
   assert.doesNotMatch(rosterHtml, /Featured Gameplay Highlights/);
 });
 
-test("the founder profile shows the eighteen real clips and no invented stats", function () {
+test("the founder profile shows the ten real Shorts and no invented stats", function () {
   const page = read("hehateme.html");
   const videos = read("js/clips.js");
   const ids = Array.from(videos.matchAll(/youtubeId:\s*"([A-Za-z0-9_-]{11})"/g), function (match) { return match[1]; });
-  assert.equal(ids.length, 18);
+  assert.equal(ids.length, 10);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(ids, CLIPS.map(function (clip) { return clip[0]; }));
   CLIPS.forEach(function (clip) {
-    assert.match(page, new RegExp("watch\\?v=" + clip[0]));
-    assert.match(page, new RegExp(clip[1].replace(".", "\\.")));
+    assert.match(page, new RegExp("shorts/" + clip[0]));
+    assert.match(page, new RegExp(clip[1].replace(".", "\\.").replace("!", "\\!")));
   });
   assert.match(page, /data-video-grid/);
   assert.match(page, /src="videos\.js"/);

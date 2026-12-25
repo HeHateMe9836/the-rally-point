@@ -523,7 +523,7 @@ test("schema, migrate helper, frontend hide rules, and Hobby function count", fu
   assert.match(frontend, /if \(!data\.configured\) return;/);
   assert.match(read("platoon.html"), /stage2\.js/);
   assert.match(read("videos.html"), /stage2\.js/);
-  assert.match(read("sw.js"), /rallypoint-v31/);
+  assert.match(read("sw.js"), /rallypoint-v32/);
   assert.match(read("sw.js"), /\/stage2\.js/);
   assert.match(read("sw.js"), /startsWith\('\/api\/'\)/);
 
