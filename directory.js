@@ -226,10 +226,17 @@
       var count = Number(platoon.members);
       return sum + (Number.isFinite(count) && count > 0 ? count : 0);
     }, 0);
-    var regions = {};
-    platoons.forEach(function (platoon) {
-      if (fields.regionById(platoon.region)) regions[platoon.region] = true;
-    });
+    var shorts = 0;
+    if (window.RALLY_CLIPS && typeof window.RALLY_CLIPS.shortsCount === "function") {
+      shorts = window.RALLY_CLIPS.shortsCount();
+    } else if (window.RALLY_CLIPS && typeof window.RALLY_CLIPS.clips === "function") {
+      var clipList = window.RALLY_CLIPS.clips();
+      var tagged = 0;
+      clipList.forEach(function (clip) {
+        if (clip && clip.format === "short") tagged += 1;
+      });
+      shorts = tagged || clipList.length;
+    }
     var dl = document.createElement("dl");
     function stat(label, value) {
       if (!value) return;
@@ -239,7 +246,7 @@
     }
     stat("Platoons", platoons.length);
     stat("Soldiers listed", members);
-    stat("Regions", Object.keys(regions).length);
+    stat("Shorts", shorts);
     root.append(dl);
     appendDiscordStats(root);
   }

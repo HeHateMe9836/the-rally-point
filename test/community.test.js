@@ -49,7 +49,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v33/);
+  assert.match(sw, /rallypoint-v34/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);

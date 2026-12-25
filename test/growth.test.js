@@ -546,7 +546,7 @@ test("THE 504TH DEVILS matches the directory schema and renders its detail page"
   assert.equal(platoon.playstyles.length, 1);
   assert.equal(platoon.playstyles[0], "Casual");
   assert.equal(fields.PLAYSTYLES.includes("Casual"), true);
-  assert.equal(platoon.members, 999);
+  assert.equal(platoon.members, 2951);
   assert.equal(fields.validatePlatoon({
     name: platoon.name,
     discord: platoon.discord,
@@ -554,7 +554,7 @@ test("THE 504TH DEVILS matches the directory schema and renders its detail page"
     region: platoon.region,
     platform: platoon.platform,
     playstyles: platoon.playstyles,
-    members: 999,
+    members: 2951,
     pitch: platoon.pitch,
     contact: "leader",
     rules: true
@@ -566,11 +566,23 @@ test("THE 504TH DEVILS matches the directory schema and renders its detail page"
     region: platoon.region,
     platform: platoon.platform,
     playstyles: platoon.playstyles,
-    members: 2947,
+    members: 10000,
     pitch: platoon.pitch,
     contact: "leader",
     rules: true
-  }).errors.members, "Enter an approximate member count from 1 to 999.");
+  }).ok, true);
+  assert.equal(fields.validatePlatoon({
+    name: platoon.name,
+    discord: platoon.discord,
+    logo: "",
+    region: platoon.region,
+    platform: platoon.platform,
+    playstyles: platoon.playstyles,
+    members: 10001,
+    pitch: platoon.pitch,
+    contact: "leader",
+    rules: true
+  }).errors.members, "Enter an approximate member count from 1 to 10000.");
   assert.equal(platoon.pitch, pitch);
   assert.equal(platoon.logo, "/assets/platoons/the-504th-devils.png");
   assert.equal(platoon.featured, undefined);
@@ -587,7 +599,7 @@ test("THE 504TH DEVILS matches the directory schema and renders its detail page"
   assert.equal(model.invite, "https://discord.gg/the504thdevils");
   assert.equal(model.code, "the504thdevils");
   assert.equal(model.logo, "/assets/platoons/the-504th-devils.png");
-  assert.equal(model.members, 999);
+  assert.equal(model.members, 2951);
   assert.equal(model.regionLabel, "🇺🇸 North America");
   assert.equal(model.platform, "Crossplay");
   assert.equal(model.playstyles.length, 1);
@@ -603,7 +615,7 @@ test("THE 504TH DEVILS matches the directory schema and renders its detail page"
   assert.doesNotMatch(html, /src="\/emblem\.svg"/);
   assert.match(html, /North America/);
   assert.match(html, /Crossplay/);
-  assert.match(html, /999 listed members/);
+  assert.match(html, /2951 listed members/);
   assert.match(html, /<ul class="tags"><li>Casual<\/li><\/ul>/);
   assert.match(html, /The 504th Devils are a Hell Let Loose community playing both WW2 and Vietnam\./);
   assert.match(html, /find a squad that shows up\./);
@@ -750,7 +762,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v33/);
+  assert.match(sw, /rallypoint-v34/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
@@ -801,4 +813,60 @@ test("the sponsor kit uses real sources and does not invent visitors", function 
     assert.match(html, /property="og:description"/, name);
     assert.match(html, /property="og:image"/, name);
   });
+});
+
+test("member counts accept 10000 and the homepage lists Shorts instead of Regions", function () {
+  const listed = loadPlatoons();
+  assert.equal(listed[0].members, 250);
+  assert.equal(listed[1].members, 45);
+  assert.equal(listed[2].members, 20);
+  assert.equal(listed[3].members, 215);
+  assert.equal(listed[4].members, 2951);
+  assert.equal(listed.reduce(function (sum, platoon) { return sum + platoon.members; }, 0), 3481);
+  assert.equal(fields.LIMITS.members, 10000);
+  const listing = {
+    name: "Example Rifles",
+    discord: "https://discord.gg/example",
+    logo: "",
+    region: "NA",
+    platform: "PC",
+    playstyles: ["Casual"],
+    pitch: "Evening ops for new players.",
+    contact: "leader",
+    rules: true
+  };
+  assert.equal(fields.validatePlatoon(Object.assign({}, listing, { members: 2951 })).ok, true);
+  assert.equal(fields.validatePlatoon(Object.assign({}, listing, { members: 10000 })).ok, true);
+  assert.equal(fields.validatePlatoon(Object.assign({}, listing, { members: 10001 })).errors.members, "Enter an approximate member count from 1 to 10000.");
+  assert.match(read("signup.html"), /name="members"[^>]*max="10000"/);
+  assert.match(read("lib/platoon-fields.js"), /members > LIMITS\.members/);
+  assert.doesNotMatch(read("lib/platoon-fields.js"), /1 to 999/);
+  assert.doesNotMatch(read("signup.html"), /max="999"/);
+
+  const clips = require("../js/clips");
+  assert.equal(clips.shortsCount(), 10);
+  assert.equal(clips.shortsCount([
+    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836" },
+    { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836" }
+  ]), 2);
+  assert.equal(clips.shortsCount([
+    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", format: "short" },
+    { youtubeId: "M0ckClip123", title: "Landscape clip", creator: "MockSoldier#1111" }
+  ]), 1);
+
+  const directory = read("directory.js");
+  assert.match(directory, /stat\("Platoons", platoons\.length\)/);
+  assert.match(directory, /stat\("Soldiers listed", members\)/);
+  assert.match(directory, /stat\("Shorts", shorts\)/);
+  assert.doesNotMatch(directory, /stat\("Regions"/);
+  const index = read("index.html");
+  assert.ok(index.indexOf('src="js/clips.js"') < index.indexOf('src="directory.js"'));
+  assert.match(index, /id="stats-bar"/);
+
+  const css = read("style.css");
+  assert.match(css, /\.rally-launcher \{[^}]*border-radius:\s*50%/);
+  assert.match(css, /\.rally-launcher \{[^}]*width:\s*52px/);
+  assert.match(css, /\.rally-launcher-icon \{ display: block; \}/);
+  assert.match(read("rally-bot.js"), /title="' \+ launcherLabel \+ '"/);
+  assert.match(read("rally-bot.js"), /aria-label="' \+ launcherLabel \+ '"/);
 });

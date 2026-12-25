@@ -214,6 +214,7 @@ test("the shared clip list is the ten real HeHateMe Shorts and invents nothing",
   assert.equal(listed[3].featuredVideos, undefined);
   assert.equal(listed[4].featuredVideos, undefined);
   assert.equal(list.length, 10);
+  assert.equal(clips.shortsCount(), 10);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
   assert.equal(new Set(REAL_IDS).size, REAL_IDS.length);
   list.forEach(function (clip, index) {
@@ -236,7 +237,7 @@ test("the shared clip list is the ten real HeHateMe Shorts and invents nothing",
   assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
   assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v33/);
+  assert.match(read("sw.js"), /rallypoint-v34/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);

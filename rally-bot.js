@@ -13,7 +13,7 @@
   root.id = "rally-bot";
   root.className = "rally-bot";
   root.innerHTML = ''
-    + '<button type="button" class="rally-launcher" aria-expanded="false" aria-controls="rally-panel" aria-label="' + launcherLabel + '">'
+    + '<button type="button" class="rally-launcher" aria-expanded="false" aria-controls="rally-panel" aria-label="' + launcherLabel + '" title="' + launcherLabel + '">'
     + '<svg class="rally-launcher-icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">'
     + '<path d="M12 3.15v3.15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
     + '<circle cx="12" cy="2.45" r="1.05" fill="currentColor"/>'

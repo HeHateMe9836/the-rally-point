@@ -103,6 +103,15 @@
     return out;
   }
 
+  function shortsCount(list) {
+    var videos = normalizeList(list);
+    var tagged = 0;
+    videos.forEach(function (clip) {
+      if (isShortClip(clip)) tagged += 1;
+    });
+    return tagged || videos.length;
+  }
+
   function normalizeList(list) {
     var source = Array.isArray(list) ? list : clips();
     var out = [];
@@ -261,6 +270,7 @@
     playerPath: playerPath,
     platoonPath: platoonPath,
     renderFeed: renderFeed,
+    shortsCount: shortsCount,
     slugify: slugify,
     thumbUrl: thumbUrl,
     watchUrl: watchUrl
