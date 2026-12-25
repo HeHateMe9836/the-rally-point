@@ -1,0 +1,15 @@
+{
+  "name": "the-rally-point",
+  "private": true,
+  "description": "Static Hell Let Loose community hub with optional Stage 2 Neon + Discord HQ APIs.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}

@@ -368,7 +368,13 @@ test("the repo directory file parses, and the build config stays static", functi
   }), [
     "/platoons/:slug -> /api/platoon-page?slug=:slug",
     "/players/:slug -> /api/player-page?slug=:slug",
-    "/sitemap.xml -> /api/sitemap"
+    "/sitemap.xml -> /api/sitemap",
+    "/api/auth/login -> /api/auth?action=login",
+    "/api/auth/callback -> /api/auth?action=callback",
+    "/api/auth/logout -> /api/auth?action=logout",
+    "/api/auth/me -> /api/auth?action=me",
+    "/api/comments -> /api/community?resource=comments",
+    "/api/reactions -> /api/community?resource=reactions"
   ]);
   assert.equal(vercel.redirects, undefined);
   const header = vercel.headers.find(function (item) {

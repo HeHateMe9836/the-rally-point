@@ -12,6 +12,10 @@ Preview deployments do not post. The script still lets the deploy succeed when `
 
 `DISCORD_WEBHOOK_URL` and `DISCORD_SPONSOR_WEBHOOK_URL` stay on the private form routes and are not used for this post. `vercel.json` keeps the existing static site, runs the script as the build, and sets an ignore command that always continues the build. Vercel only provides the previous deployment SHA when an ignore command is set.
 
+## Stage 2
+
+Optional free Neon Postgres and Discord sign-in for platoon HQ rosters, announcements, comments, and reactions. Setup is in `STAGE2_SETUP.md`. Until those environment variables are set, the public pages stay the same and Stage 2 widgets stay hidden.
+
 ## Tests
 
 ```bash

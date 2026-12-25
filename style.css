@@ -1038,3 +1038,65 @@ fieldset.field legend { font-family: "Allerta Stencil", Impact, sans-serif; colo
 @media (min-width: 800px) {
   .guide-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.stage2-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(18, 23, 16, 0.82);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+}
+.stage2-who { margin: 0; color: var(--paper); }
+.stage2-who strong { color: var(--gold); }
+.stage2-live-hq { margin-top: 1.35rem; display: grid; gap: 1rem; }
+.stage2-editor, .stage2-comments {
+  padding: 0.85rem 0.95rem;
+  background: rgba(18, 23, 16, 0.72);
+  border: 1px solid #4a5d23;
+  border-radius: 8px;
+}
+.stage2-editor h2, .stage2-comments h3, .stage2-editor h3 { margin: 0 0 0.55rem; }
+.stage2-inline-form, .stage2-stack-form, .stage2-comment-form {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+}
+.stage2-inline-form { grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .stage2-inline-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: center; }
+}
+.stage2-inline-form input, .stage2-stack-form input, .stage2-stack-form textarea, .stage2-comment-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  color: var(--ink);
+  background: #121710;
+  border: 1px solid #4a5d23;
+  border-radius: 6px;
+  font: inherit;
+}
+.stage2-reactions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0; }
+.stage2-pill {
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(74, 93, 35, 0.45);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.stage2-pill.is-active { background: var(--olive); color: #f3ead2; }
+.stage2-comment { margin: 0.55rem 0 0; padding-top: 0.45rem; border-top: 1px solid rgba(198, 161, 91, 0.28); }
+.stage2-comment-author { margin: 0; color: var(--gold-soft); font-weight: 700; }
+.stage2-comment-body, .stage2-empty, .stage2-signin-note { margin: 0.2rem 0 0; }
+.stage2-delete { margin-top: 0.35rem; }
+@media (max-width: 412px) {
+  .stage2-bar, .stage2-editor, .stage2-comments { padding: 0.7rem; }
+  .stage2-bar .btn, .stage2-editor .btn, .stage2-comment-form .btn { width: 100%; }
+}
