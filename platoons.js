@@ -69,7 +69,7 @@ window.RALLY_PLATOONS = [
     region: "NA",
     platform: "Crossplay",
     playstyles: ["Casual"],
-    members: 999,
+    members: 2951,
     pitch: "The 504th Devils are a Hell Let Loose community playing both WW2 and Vietnam. We run our own servers, fill them ourselves, host events and competitive matches, and build our own tools. Built by players, for players. Hop in voice, play a match, and find a squad that shows up."
   }
   // {
