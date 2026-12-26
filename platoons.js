@@ -46,6 +46,7 @@ window.RALLY_PLATOONS = [
   {
     name: "Hellbound Battalion",
     discord: "https://discord.gg/EQ3Xz94gN",
+    logo: "/assets/platoons/hellbound-battalion.png",
     region: "NA",
     platform: "Crossplay",
     playstyles: ["Casual", "Milsim", "Training/New Player Friendly"],
