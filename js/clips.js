@@ -20,6 +20,7 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
+    { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
     { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
     { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
     { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
