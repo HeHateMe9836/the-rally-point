@@ -15,6 +15,7 @@ const HOOK = "https://discord.com/api/webhooks/123456789012345678/clipTokenSecre
 const originalFetch = global.fetch;
 
 const SHORTS = [
+  { youtubeId: "9fODaIhT_A4", title: "MG Effective!", date: "2026-12-27" },
   { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", date: "2026-12-27" },
   { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", date: "2026-12-27" },
   { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", date: "2026-12-26" },
@@ -203,7 +204,7 @@ test("a platoon name is not stored as a slug in the approval snippet", async fun
 });
 });
 
-test("the shared clip list is the fourteen real HeHateMe Shorts and invents nothing", function () {
+test("the shared clip list is the fifteen real HeHateMe Shorts and invents nothing", function () {
   const list = clips.clips();
   const listed = loadPlatoons();
   assert.equal(listed.length, 5);
@@ -217,8 +218,8 @@ test("the shared clip list is the fourteen real HeHateMe Shorts and invents noth
   assert.equal(listed[2].featuredVideos, undefined);
   assert.equal(listed[3].featuredVideos, undefined);
   assert.equal(listed[4].featuredVideos, undefined);
-  assert.equal(list.length, 14);
-  assert.equal(clips.shortsCount(), 14);
+  assert.equal(list.length, 15);
+  assert.equal(clips.shortsCount(), 15);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
   assert.equal(new Set(REAL_IDS).size, REAL_IDS.length);
   list.forEach(function (clip, index) {
@@ -241,7 +242,7 @@ test("the shared clip list is the fourteen real HeHateMe Shorts and invents noth
   assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
   assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v38/);
+  assert.match(read("sw.js"), /rallypoint-v39/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
@@ -259,7 +260,7 @@ test("the shared clip list is the fourteen real HeHateMe Shorts and invents noth
 test("every approved Short renders a vertical thumbnail, shorts link, and nocookie embed id", function () {
   const list = clips.clips();
   const feed = clips.renderFeed(list);
-  assert.equal((feed.match(/class="video-card is-short"/g) || []).length, 14);
+  assert.equal((feed.match(/class="video-card is-short"/g) || []).length, 15);
   REAL_IDS.forEach(function (id, index) {
     assert.match(feed, new RegExp('data-youtube-id="' + id + '"'));
     assert.match(feed, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
@@ -371,13 +372,13 @@ test("the founder player page lists his real clips and the sitemap can name it",
   const page = playerPage._pageFor(list, [], "hehateme-9836", read("player.html"));
   assert.equal(page.status, 200);
   assert.match(page.html, /HeHateMe#9836/);
-  assert.match(page.html, /14 approved clips/);
+  assert.match(page.html, /15 approved clips/);
   REAL_IDS.forEach(function (id) {
     assert.match(page.html, new RegExp(id));
     assert.match(page.html, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
     assert.match(page.html, new RegExp("https://www\\.youtube\\.com/shorts/" + id));
   });
-  const firstNew = page.html.indexOf("IaAa0HDk3eA");
+  const firstNew = page.html.indexOf("9fODaIhT_A4");
   const firstOld = page.html.indexOf("v9NzTvjcbyM");
   assert.ok(firstNew > -1 && firstOld > firstNew);
   assert.match(page.html, /No platoon is listed on these clips yet/);
