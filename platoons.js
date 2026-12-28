@@ -72,6 +72,16 @@ window.RALLY_PLATOONS = [
     playstyles: ["Casual"],
     members: 2951,
     pitch: "The 504th Devils are a Hell Let Loose community playing both WW2 and Vietnam. We run our own servers, fill them ourselves, host events and competitive matches, and build our own tools. Built by players, for players. Hop in voice, play a match, and find a squad that shows up."
+  },
+  {
+    name: "Bad Company",
+    discord: "https://discord.gg/Badcompanyclan",
+    logo: "",
+    region: "EU",
+    platform: "Crossplay",
+    playstyles: ["Casual"],
+    members: 200,
+    pitch: "Provide a fun, welcoming, and inclusive environment for all members. Whether you're new or a veteran, we aim to ensure every member has someone to play with."
   }
   // {
   //   name: "Example Rifles",
