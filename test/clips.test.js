@@ -15,21 +15,21 @@ const HOOK = "https://discord.com/api/webhooks/123456789012345678/clipTokenSecre
 const originalFetch = global.fetch;
 
 const SHORTS = [
-  { youtubeId: "9fODaIhT_A4", title: "MG Effective!", date: "2026-12-27" },
-  { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", date: "2026-12-27" },
-  { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", date: "2026-12-27" },
-  { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", date: "2026-12-26" },
-  { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", date: "2026-12-25" },
-  { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", date: "2026-12-25" },
-  { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", date: "2026-12-25" },
-  { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", date: "2026-12-25" },
-  { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", date: "2026-12-25" },
-  { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", date: "2026-12-24" },
-  { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", date: "2026-12-24" },
-  { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", date: "2026-12-24" },
-  { youtubeId: "TuAuCGE8vGI", title: "ping ping!", date: "2026-12-24" },
-  { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", date: "2026-12-24" },
-  { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", date: "2026-12-23" }
+  { youtubeId: "9fODaIhT_A4", title: "MG Effective!", date: "2026-12-27", views: 874 },
+  { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", date: "2026-12-27", views: 1099 },
+  { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", date: "2026-12-27", views: 1046 },
+  { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", date: "2026-12-26", views: 1101 },
+  { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", date: "2026-12-25", views: 1124 },
+  { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", date: "2026-12-25", views: 59 },
+  { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", date: "2026-12-25", views: 1334 },
+  { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", date: "2026-12-25", views: 1395 },
+  { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", date: "2026-12-25", views: 1286 },
+  { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", date: "2026-12-24", views: 723 },
+  { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", date: "2026-12-24", views: 1115 },
+  { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", date: "2026-12-24", views: 1247 },
+  { youtubeId: "TuAuCGE8vGI", title: "ping ping!", date: "2026-12-24", views: 1260 },
+  { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", date: "2026-12-24", views: 1250 },
+  { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", date: "2026-12-23", views: 1109 }
 ];
 
 const REAL_IDS = SHORTS.map(function (clip) { return clip.youtubeId; });
@@ -229,6 +229,7 @@ test("the shared clip list is the fifteen real HeHateMe Shorts and invents nothi
     assert.equal(clip.platoonSlug, undefined);
     assert.equal(clip.title, SHORTS[index].title);
     assert.equal(clip.date, SHORTS[index].date);
+    assert.equal(clip.views, SHORTS[index].views);
     assert.equal(clip.format, "short");
     assert.equal(clips.isShortClip(clip), true);
     assert.deepEqual(clips.normalize(clip), clip);
@@ -244,7 +245,7 @@ test("the shared clip list is the fifteen real HeHateMe Shorts and invents nothi
   assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
   assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v41/);
+  assert.match(read("sw.js"), /rallypoint-v42/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
@@ -380,6 +381,9 @@ test("the founder player page lists his real clips and the sitemap can name it",
     assert.match(page.html, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
     assert.match(page.html, new RegExp("https://www\\.youtube\\.com/shorts/" + id));
   });
+  assert.match(page.html, /500\+ views/);
+  assert.match(page.html, /1K\+ views/);
+  assert.doesNotMatch(page.html, /59 views/);
   const firstNew = page.html.indexOf("9fODaIhT_A4");
   const firstOld = page.html.indexOf("v9NzTvjcbyM");
   assert.ok(firstNew > -1 && firstOld > firstNew);

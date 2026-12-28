@@ -1,7 +1,7 @@
 /* Approved Hell Let Loose clips. This is the only clip list.
    videos.html, /players/<slug>, and platoon HQ pages all read it.
    To feature a clip HeHateMe approved, put one object at the top:
-   { youtubeId, title, creator, platoonSlug, category, date, format }
+   { youtubeId, title, creator, platoonSlug, category, date, format, views }
    videos.html, the homepage grid, and player profiles paint CLIPS in
    array order, so newest approved uploads belong first.
    youtubeId is the 11-character YouTube id.
@@ -10,7 +10,9 @@
    is also listed on that platoon's HQ page.
    format is optional. Use "short" for a YouTube Short so cards stay 9:16
    and outbound links open /shorts/<id>.
-   Do not invent clips, players, or platoons. */
+   views is optional. Use the live YouTube view count as a whole number.
+   Short cards show a milestone badge from 500 views upward.
+   Do not invent clips, players, platoons, or view counts. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -20,21 +22,21 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
-    { youtubeId: "9fODaIhT_A4", title: "MG Effective!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short" },
-    { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short" },
-    { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", creator: "HeHateMe#9836", date: "2026-12-27", format: "short" },
-    { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", creator: "HeHateMe#9836", date: "2026-12-26", format: "short" },
-    { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short" },
-    { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "TuAuCGE8vGI", title: "ping ping!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short" },
-    { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", creator: "HeHateMe#9836", date: "2026-12-23", format: "short" }
+    { youtubeId: "9fODaIhT_A4", title: "MG Effective!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 874 },
+    { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1099 },
+    { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1046 },
+    { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", creator: "HeHateMe#9836", date: "2026-12-26", format: "short", views: 1101 },
+    { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1124 },
+    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 59 },
+    { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1334 },
+    { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1395 },
+    { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1286 },
+    { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 723 },
+    { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1115 },
+    { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1247 },
+    { youtubeId: "TuAuCGE8vGI", title: "ping ping!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1260 },
+    { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1250 },
+    { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", creator: "HeHateMe#9836", date: "2026-12-23", format: "short", views: 1109 }
   ];
 
   function escapeHtml(value) {
@@ -59,6 +61,33 @@
     return text;
   }
 
+  function parseViews(value) {
+    if (typeof value === "number") {
+      if (!Number.isFinite(value) || value < 0) return null;
+      return Math.floor(value);
+    }
+    if (typeof value === "string") {
+      var text = value.replace(/,/g, "").trim();
+      if (!/^\d+$/.test(text)) return null;
+      var parsed = Number(text);
+      if (!Number.isFinite(parsed) || parsed < 0) return null;
+      return parsed;
+    }
+    return null;
+  }
+
+  function formatViewBadge(views) {
+    var count = parseViews(views);
+    if (count == null || count < 500) return null;
+    if (count < 1000) return { label: "500+ views", tier: "500" };
+    if (count < 1000000) {
+      var k = Math.floor(count / 1000);
+      return { label: k + "K+ views", tier: "1k" };
+    }
+    var m = Math.floor(count / 1000000);
+    return { label: m + "M+ views", tier: "1m" };
+  }
+
   function normalize(item) {
     if (!item || typeof item !== "object") return null;
     var youtubeId = clipText(item.youtubeId || item.id, 11);
@@ -71,11 +100,13 @@
     var date = clipText(item.date, 32);
     var format = clipText(item.format, 16).toLowerCase();
     var isShort = format === "short" || item.isShort === true || item.short === true;
+    var views = parseViews(item.views);
     var clip = { youtubeId: youtubeId, title: title, creator: creator };
     if (platoonSlug) clip.platoonSlug = platoonSlug;
     if (category) clip.category = category;
     if (date) clip.date = date;
     if (isShort) clip.format = "short";
+    if (views != null) clip.views = views;
     return clip;
   }
 
@@ -239,6 +270,10 @@
     var dated = video.date
       ? '<p class="video-date">' + escapeHtml(video.date) + "</p>"
       : "";
+    var viewBadge = shortClip ? formatViewBadge(video.views) : null;
+    var viewsHtml = viewBadge
+      ? '<p class="video-views"><span class="view-badge view-badge--' + escapeHtml(viewBadge.tier) + '">' + escapeHtml(viewBadge.label) + "</span></p>"
+      : "";
     var thumb = thumbUrl(video);
     var fallback = shortClip ? "https://i.ytimg.com/vi/" + video.youtubeId + "/hqdefault.jpg" : "";
     var watch = watchUrl(video);
@@ -251,7 +286,7 @@
       "</button></div>" +
       "<figcaption><h3>" + title + "</h3>" +
       '<p class="video-byline">' + byline + "</p>" +
-      badge + category + dated +
+      badge + category + dated + viewsHtml +
       '<a href="' + watch + '" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>' +
       "</figcaption></figure>";
   }
@@ -268,6 +303,7 @@
     creators: creators,
     escapeHtml: escapeHtml,
     findCreator: findCreator,
+    formatViewBadge: formatViewBadge,
     labelFromSlug: labelFromSlug,
     memberships: memberships,
     isShortClip: isShortClip,
