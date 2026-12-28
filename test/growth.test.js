@@ -23,18 +23,20 @@ function htmlPages() {
 
 test("the directory lists every platoon and slugs stay stable", function () {
   const listed = loadPlatoons();
-  assert.equal(listed.length, 5);
+  assert.equal(listed.length, 6);
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
   assert.equal(listed[2].name, "Hellbound Battalion");
   assert.equal(listed[3].name, "6th Armoured Division");
   assert.equal(listed[4].name, "THE 504TH DEVILS");
+  assert.equal(listed[5].name, "Bad Company");
   const indexed = slugApi.indexPlatoons(listed);
   assert.equal(indexed[0].slug, "2nd-ranger-battalion");
   assert.equal(indexed[1].slug, "marine-combat-reconnaissance");
   assert.equal(indexed[2].slug, "hellbound-battalion");
   assert.equal(indexed[3].slug, "6th-armoured-division");
   assert.equal(indexed[4].slug, "the-504th-devils");
+  assert.equal(indexed[5].slug, "bad-company");
   assert.match(read("platoons.js"), /Example Rifles/);
   assert.equal(slugApi.slugify("Example Rifles!"), "example-rifles");
   assert.equal(slugApi.slugify("A & B"), "a-and-b");
@@ -142,7 +144,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.ok(meta.description.length > 40 && meta.description.length <= 160);
 
   const itemList = render.itemList(slugApi.indexPlatoons(listed));
-  assert.equal(itemList.numberOfItems, 5);
+  assert.equal(itemList.numberOfItems, 6);
   assert.equal(itemList.itemListElement[0].position, 1);
   assert.equal(itemList.itemListElement[0].name, "2nd Ranger Battalion");
   assert.equal(itemList.itemListElement[0].url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
@@ -158,6 +160,9 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.equal(itemList.itemListElement[4].position, 5);
   assert.equal(itemList.itemListElement[4].name, "THE 504TH DEVILS");
   assert.equal(itemList.itemListElement[4].url, "https://www.hllrallypoint.com/platoons/the-504th-devils");
+  assert.equal(itemList.itemListElement[5].position, 6);
+  assert.equal(itemList.itemListElement[5].name, "Bad Company");
+  assert.equal(itemList.itemListElement[5].url, "https://www.hllrallypoint.com/platoons/bad-company");
 
   const urls = sitemap._urlsFor(listed);
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/2nd-ranger-battalion"));
@@ -165,12 +170,14 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/hellbound-battalion"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/6th-armoured-division"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/the-504th-devils"));
-  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 5);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/bad-company"));
+  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 6);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/2nd-ranger-battalion<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/marine-combat-reconnaissance<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/hellbound-battalion<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/6th-armoured-division<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/the-504th-devils<\/loc>/);
+  assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/bad-company<\/loc>/);
 });
 
 test("Marine Combat Reconnaissance matches the directory schema and renders its detail page", function () {
@@ -660,6 +667,122 @@ test("THE 504TH DEVILS matches the directory schema and renders its detail page"
   assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/the-504th-devils<\/loc>/);
 });
 
+test("Bad Company matches the directory schema and renders its detail page", function () {
+  const listed = loadPlatoons();
+  const platoon = listed[5];
+  const pitch = "Provide a fun, welcoming, and inclusive environment for all members. Whether you're new or a veteran, we aim to ensure every member has someone to play with.";
+  assert.equal(listed[0].name, "2nd Ranger Battalion");
+  assert.equal(listed[1].name, "Marine Combat Reconnaissance");
+  assert.equal(listed[2].name, "Hellbound Battalion");
+  assert.equal(listed[3].name, "6th Armoured Division");
+  assert.equal(listed[4].name, "THE 504TH DEVILS");
+  assert.deepEqual(Object.keys(platoon).sort(), [
+    "discord",
+    "logo",
+    "members",
+    "name",
+    "pitch",
+    "platform",
+    "playstyles",
+    "region"
+  ]);
+  assert.equal(platoon.name, "Bad Company");
+  assert.equal(platoon.discord, "https://discord.gg/Badcompanyclan");
+  assert.equal(fields.normalizeDiscordInvite(platoon.discord), "https://discord.gg/Badcompanyclan");
+  assert.equal(discord.extractCode(platoon.discord), "Badcompanyclan");
+  assert.equal(platoon.region, "EU");
+  assert.equal(fields.regionById(platoon.region).label, "Europe");
+  assert.equal(platoon.platform, "Crossplay");
+  assert.equal(fields.PLATFORMS.includes(platoon.platform), true);
+  assert.equal(platoon.playstyles.length, 1);
+  assert.equal(platoon.playstyles[0], "Casual");
+  assert.equal(fields.PLAYSTYLES.includes("Casual"), true);
+  assert.equal(platoon.members, 200);
+  assert.equal(fields.validatePlatoon({
+    name: platoon.name,
+    discord: platoon.discord,
+    logo: "",
+    region: platoon.region,
+    platform: platoon.platform,
+    playstyles: platoon.playstyles,
+    members: 200,
+    pitch: platoon.pitch,
+    contact: "leader",
+    rules: true
+  }).ok, true);
+  assert.equal(platoon.pitch, pitch);
+  assert.equal(platoon.logo, "");
+  assert.equal(fields.displayLogo(platoon.logo), "");
+  assert.equal(platoon.featured, undefined);
+  assert.equal(platoon.sponsor, undefined);
+  assert.equal(platoon.slug, undefined);
+  assert.equal(platoon.roster, undefined);
+  assert.equal(platoon.announcements, undefined);
+  assert.equal(platoon.featuredVideos, undefined);
+
+  const entry = slugApi.findBySlug(listed, "bad-company");
+  assert.ok(entry);
+  assert.equal(entry.slug, "bad-company");
+  const model = render.modelFrom(entry, fields, discord);
+  assert.equal(model.invite, "https://discord.gg/Badcompanyclan");
+  assert.equal(model.code, "Badcompanyclan");
+  assert.equal(model.logo, "");
+  assert.equal(model.members, 200);
+  assert.equal(model.regionLabel, "🇪🇺 Europe");
+  assert.equal(model.platform, "Crossplay");
+  assert.equal(model.playstyles.length, 1);
+  assert.equal(model.playstyles[0], "Casual");
+  assert.deepEqual(model.roster, []);
+  assert.deepEqual(model.announcements, []);
+  assert.deepEqual(model.featuredVideos, []);
+  assert.equal(model.url, "https://www.hllrallypoint.com/platoons/bad-company");
+
+  const html = render.renderBody(model);
+  assert.match(html, /<img class="platoon-page-logo" src="\/emblem\.svg"/);
+  assert.doesNotMatch(html, /platoon-logo-custom/);
+  assert.match(html, /Europe/);
+  assert.match(html, /Crossplay/);
+  assert.match(html, /200 listed members/);
+  assert.match(html, /<ul class="tags"><li>Casual<\/li><\/ul>/);
+  assert.match(html, /Provide a fun, welcoming, and inclusive environment for all members\./);
+  assert.match(html, /ensure every member has someone to play with\./);
+  assert.match(html, /href="https:\/\/discord\.gg\/Badcompanyclan"/);
+  assert.match(html, /data-discord-code="Badcompanyclan"/);
+  assert.match(html, /Join Discord/);
+  assert.match(html, /Get your Rally Point badge/);
+  assert.doesNotMatch(html, /Member Roster/);
+  assert.doesNotMatch(html, /Platoon Announcements/);
+  assert.doesNotMatch(html, /Featured Gameplay Highlights/);
+  assert.doesNotMatch(html, /presented by/);
+  assert.doesNotMatch(html, /week-badge/);
+  assert.doesNotMatch(html, /Platoon of the Week/);
+
+  const template = read("platoon.html");
+  const page = platoonPage._pageFor(listed, "bad-company", template);
+  assert.equal(page.status, 200);
+  assert.match(page.html, /<title>Bad Company \| Hell Let Loose Platoon<\/title>/);
+  assert.match(page.html, /rel="canonical" href="https:\/\/www\.hllrallypoint\.com\/platoons\/bad-company"/);
+  assert.match(page.html, /content="index, follow"/);
+  assert.match(page.html, /"@type":"Organization"/);
+  assert.match(page.html, /https:\/\/discord\.gg\/Badcompanyclan/);
+  assert.match(page.html, /Provide a fun, welcoming, and inclusive environment for all members\./);
+  assert.match(page.html, /<li>Casual<\/li>/);
+  assert.match(page.html, /<img class="platoon-page-logo" src="\/emblem\.svg"/);
+  assert.doesNotMatch(page.html, /platoon-logo-custom/);
+  assert.doesNotMatch(page.html, /<!--platoon-body-->/);
+
+  const meta = render.metaFor(model);
+  assert.match(meta.title, /Bad Company/);
+  assert.equal(meta.url, "https://www.hllrallypoint.com/platoons/bad-company");
+  assert.equal(meta.robots, "index, follow");
+  assert.ok(meta.description.length > 40 && meta.description.length <= 160);
+
+  const urls = sitemap._urlsFor(listed);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/bad-company"));
+  const xml = sitemap._xmlFor(urls);
+  assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/bad-company<\/loc>/);
+});
+
 test("a platoon page renders escaped copy, a join link, and a badge", function () {
   const platoon = {
     name: 'Wolf <Pack>',
@@ -765,7 +888,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v39/);
+  assert.match(sw, /rallypoint-v40/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
@@ -825,7 +948,8 @@ test("member counts accept 10000 and the homepage lists Shorts instead of Region
   assert.equal(listed[2].members, 20);
   assert.equal(listed[3].members, 215);
   assert.equal(listed[4].members, 2951);
-  assert.equal(listed.reduce(function (sum, platoon) { return sum + platoon.members; }, 0), 3481);
+  assert.equal(listed[5].members, 200);
+  assert.equal(listed.reduce(function (sum, platoon) { return sum + platoon.members; }, 0), 3681);
   assert.equal(fields.LIMITS.members, 10000);
   const listing = {
     name: "Example Rifles",
