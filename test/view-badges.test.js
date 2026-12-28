@@ -62,25 +62,26 @@ test("Short cards render the matching view badge and skip clips under 500 views"
   const list = clips.clips();
   const feed = clips.renderFeed(list);
   const low = list.find(function (clip) { return clip.youtubeId === "C2dgJBvbPEU"; });
-  const newest = list.find(function (clip) { return clip.youtubeId === "9fODaIhT_A4"; });
+  const fiveHundred = list.find(function (clip) { return clip.youtubeId === "oL7xjFcZulk"; });
   const thousand = list.find(function (clip) { return clip.youtubeId === "vjZQDEb36Zk"; });
 
   assert.equal(low.views, 59);
-  assert.equal(newest.views, 874);
+  assert.equal(fiveHundred.title, "MG Trench Cleanup On Aisle #4");
+  assert.equal(fiveHundred.views, 723);
   assert.equal(thousand.views, 1395);
   assert.equal(clips.formatViewBadge(low.views), null);
-  assert.deepEqual(clips.formatViewBadge(newest.views), { label: "500+ views", tier: "500" });
+  assert.deepEqual(clips.formatViewBadge(fiveHundred.views), { label: "500+ views", tier: "500" });
   assert.deepEqual(clips.formatViewBadge(thousand.views), { label: "1K+ views", tier: "1k" });
 
   const lowCard = cardFor(feed, "C2dgJBvbPEU");
-  const newestCard = cardFor(feed, "9fODaIhT_A4");
+  const fiveHundredCard = cardFor(feed, "oL7xjFcZulk");
   const thousandCard = cardFor(feed, "vjZQDEb36Zk");
 
   assert.doesNotMatch(lowCard, /view-badge/);
   assert.doesNotMatch(lowCard, /views/);
-  assert.match(newestCard, /class="view-badge view-badge--500"/);
-  assert.match(newestCard, />500\+ views</);
-  assert.doesNotMatch(newestCard, /1K\+ views/);
+  assert.match(fiveHundredCard, /class="view-badge view-badge--500"/);
+  assert.match(fiveHundredCard, />500\+ views</);
+  assert.doesNotMatch(fiveHundredCard, /1K\+ views/);
   assert.match(thousandCard, /class="view-badge view-badge--1k"/);
   assert.match(thousandCard, />1K\+ views</);
 
@@ -99,8 +100,9 @@ test("Short cards render the matching view badge and skip clips under 500 views"
 test("player pages and badge styles keep Short milestone pills readable", function () {
   const page = playerPage._pageFor(clips.clips(), [], "hehateme-9836", read("player.html"));
   assert.equal(page.status, 200);
-  assert.match(page.html, /data-youtube-id="9fODaIhT_A4"/);
-  assert.match(cardFor(page.html, "9fODaIhT_A4"), />500\+ views</);
+  assert.match(page.html, /data-youtube-id="oL7xjFcZulk"/);
+  assert.match(cardFor(page.html, "oL7xjFcZulk"), />500\+ views</);
+  assert.match(cardFor(page.html, "9fODaIhT_A4"), />1K\+ views</);
   assert.match(cardFor(page.html, "vjZQDEb36Zk"), />1K\+ views</);
   assert.doesNotMatch(cardFor(page.html, "C2dgJBvbPEU"), /view-badge/);
 
@@ -108,5 +110,5 @@ test("player pages and badge styles keep Short milestone pills readable", functi
   assert.match(css, /\.view-badge \{[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.view-badge--500 \{[\s\S]*background:\s*rgba\(74, 93, 35/);
   assert.match(css, /\.view-badge--1k,[\s\S]*border:\s*1px solid var\(--gold\)/);
-  assert.match(read("sw.js"), /rallypoint-v42/);
+  assert.match(read("sw.js"), /rallypoint-v43/);
 });
