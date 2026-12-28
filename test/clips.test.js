@@ -244,7 +244,7 @@ test("the shared clip list is the fifteen real HeHateMe Shorts and invents nothi
   assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
   assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v40/);
+  assert.match(read("sw.js"), /rallypoint-v41/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);

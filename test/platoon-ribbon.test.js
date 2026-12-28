@@ -174,7 +174,7 @@ test("ribbon CSS stays slim, pauses, and respects reduced motion", function () {
   assert.match(js, /RALLY_PLATOONS/);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v40/);
+  assert.match(sw, /rallypoint-v41/);
   assert.doesNotMatch(sw, /rallypoint-v32/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/js\/platoon-ribbon\.js/);

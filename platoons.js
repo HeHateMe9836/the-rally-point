@@ -76,7 +76,7 @@ window.RALLY_PLATOONS = [
   {
     name: "Bad Company",
     discord: "https://discord.gg/Badcompanyclan",
-    logo: "",
+    logo: "/assets/platoons/bad-company.png",
     region: "EU",
     platform: "Crossplay",
     playstyles: ["Casual"],
