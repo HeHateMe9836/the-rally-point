@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rallypoint-v44';
+const CACHE_NAME = 'rallypoint-v45';
 const OFFLINE_URL = '/offline.html';
 const urlsToCache = [
   '/',
@@ -44,6 +44,7 @@ const urlsToCache = [
   '/assets/platoons/marine-combat-reconnaissance.png',
   '/assets/platoons/the-504th-devils.png',
   '/assets/platoons/bad-company.png',
+  '/assets/platoons/the-437-husky-squadron.png',
   '/support.html',
   '/partners.html',
   '/rules.html',

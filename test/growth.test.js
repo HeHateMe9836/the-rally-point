@@ -23,13 +23,14 @@ function htmlPages() {
 
 test("the directory lists every platoon and slugs stay stable", function () {
   const listed = loadPlatoons();
-  assert.equal(listed.length, 6);
+  assert.equal(listed.length, 7);
   assert.equal(listed[0].name, "2nd Ranger Battalion");
   assert.equal(listed[1].name, "Marine Combat Reconnaissance");
   assert.equal(listed[2].name, "Hellbound Battalion");
   assert.equal(listed[3].name, "6th Armoured Division");
   assert.equal(listed[4].name, "THE 504TH DEVILS");
   assert.equal(listed[5].name, "Bad Company");
+  assert.equal(listed[6].name, "The 437 Husky Squadron");
   const indexed = slugApi.indexPlatoons(listed);
   assert.equal(indexed[0].slug, "2nd-ranger-battalion");
   assert.equal(indexed[1].slug, "marine-combat-reconnaissance");
@@ -37,6 +38,7 @@ test("the directory lists every platoon and slugs stay stable", function () {
   assert.equal(indexed[3].slug, "6th-armoured-division");
   assert.equal(indexed[4].slug, "the-504th-devils");
   assert.equal(indexed[5].slug, "bad-company");
+  assert.equal(indexed[6].slug, "the-437-husky-squadron");
   assert.match(read("platoons.js"), /Example Rifles/);
   assert.equal(slugApi.slugify("Example Rifles!"), "example-rifles");
   assert.equal(slugApi.slugify("A & B"), "a-and-b");
@@ -144,7 +146,7 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.ok(meta.description.length > 40 && meta.description.length <= 160);
 
   const itemList = render.itemList(slugApi.indexPlatoons(listed));
-  assert.equal(itemList.numberOfItems, 6);
+  assert.equal(itemList.numberOfItems, 7);
   assert.equal(itemList.itemListElement[0].position, 1);
   assert.equal(itemList.itemListElement[0].name, "2nd Ranger Battalion");
   assert.equal(itemList.itemListElement[0].url, "https://www.hllrallypoint.com/platoons/2nd-ranger-battalion");
@@ -163,6 +165,9 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.equal(itemList.itemListElement[5].position, 6);
   assert.equal(itemList.itemListElement[5].name, "Bad Company");
   assert.equal(itemList.itemListElement[5].url, "https://www.hllrallypoint.com/platoons/bad-company");
+  assert.equal(itemList.itemListElement[6].position, 7);
+  assert.equal(itemList.itemListElement[6].name, "The 437 Husky Squadron");
+  assert.equal(itemList.itemListElement[6].url, "https://www.hllrallypoint.com/platoons/the-437-husky-squadron");
 
   const urls = sitemap._urlsFor(listed);
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/2nd-ranger-battalion"));
@@ -171,13 +176,15 @@ test("2nd Ranger Battalion matches the directory schema and renders its detail p
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/6th-armoured-division"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/the-504th-devils"));
   assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/bad-company"));
-  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 6);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/the-437-husky-squadron"));
+  assert.equal(urls.filter(function (url) { return url.includes("/platoons/"); }).length, 7);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/2nd-ranger-battalion<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/marine-combat-reconnaissance<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/hellbound-battalion<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/6th-armoured-division<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/the-504th-devils<\/loc>/);
   assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/bad-company<\/loc>/);
+  assert.match(sitemap._xmlFor(urls), /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/the-437-husky-squadron<\/loc>/);
 });
 
 test("Marine Combat Reconnaissance matches the directory schema and renders its detail page", function () {
@@ -785,6 +792,136 @@ test("Bad Company matches the directory schema and renders its detail page", fun
   assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/bad-company<\/loc>/);
 });
 
+test("The 437 Husky Squadron matches the directory schema and renders its detail page", function () {
+  const listed = loadPlatoons();
+  const platoon = listed[6];
+  const pitch = "Tight and very welcoming group. Run by OG HLL Vets. Northwest coast based. 420 and alcohol friendly. Comp experienced. Leagues; ICL, VCL currently 3rd place. Not strict, no ranks imposed on gamertag. No training demanded. Free speech protected, life comes first. 21+ Mature Group";
+  assert.equal(listed[0].name, "2nd Ranger Battalion");
+  assert.equal(listed[1].name, "Marine Combat Reconnaissance");
+  assert.equal(listed[2].name, "Hellbound Battalion");
+  assert.equal(listed[3].name, "6th Armoured Division");
+  assert.equal(listed[4].name, "THE 504TH DEVILS");
+  assert.equal(listed[5].name, "Bad Company");
+  assert.deepEqual(Object.keys(platoon).sort(), [
+    "discord",
+    "logo",
+    "members",
+    "name",
+    "pitch",
+    "platform",
+    "playstyles",
+    "region"
+  ]);
+  assert.equal(platoon.name, "The 437 Husky Squadron");
+  assert.equal(platoon.discord, "https://discord.com/invite/tGyxPR3JUp");
+  assert.equal(fields.normalizeDiscordInvite(platoon.discord), "https://discord.com/invite/tGyxPR3JUp");
+  assert.equal(discord.extractCode(platoon.discord), "tGyxPR3JUp");
+  assert.equal(platoon.region, "NA");
+  assert.equal(fields.regionById(platoon.region).label, "North America");
+  assert.equal(platoon.platform, "Crossplay");
+  assert.equal(fields.PLATFORMS.includes(platoon.platform), true);
+  assert.equal(platoon.playstyles.length, 4);
+  assert.equal(platoon.playstyles[0], "Competitive");
+  assert.equal(platoon.playstyles[1], "Casual");
+  assert.equal(platoon.playstyles[2], "Milsim");
+  assert.equal(platoon.playstyles[3], "Training/New Player Friendly");
+  platoon.playstyles.forEach(function (style) {
+    assert.equal(fields.PLAYSTYLES.includes(style), true);
+  });
+  assert.equal(platoon.members, 100);
+  assert.equal(fields.validatePlatoon({
+    name: platoon.name,
+    discord: platoon.discord,
+    logo: "",
+    region: platoon.region,
+    platform: platoon.platform,
+    playstyles: platoon.playstyles,
+    members: 100,
+    pitch: platoon.pitch,
+    contact: "leader",
+    rules: true
+  }).ok, true);
+  assert.equal(platoon.pitch, pitch);
+  assert.equal(platoon.logo, "/assets/platoons/the-437-husky-squadron.png");
+  assert.equal(fields.displayLogo(platoon.logo), "/assets/platoons/the-437-husky-squadron.png");
+  assert.equal(platoon.featured, undefined);
+  assert.equal(platoon.sponsor, undefined);
+  assert.equal(platoon.slug, undefined);
+  assert.equal(platoon.roster, undefined);
+  assert.equal(platoon.announcements, undefined);
+  assert.equal(platoon.featuredVideos, undefined);
+
+  const entry = slugApi.findBySlug(listed, "the-437-husky-squadron");
+  assert.ok(entry);
+  assert.equal(entry.slug, "the-437-husky-squadron");
+  const model = render.modelFrom(entry, fields, discord);
+  assert.equal(model.invite, "https://discord.com/invite/tGyxPR3JUp");
+  assert.equal(model.code, "tGyxPR3JUp");
+  assert.equal(model.logo, "/assets/platoons/the-437-husky-squadron.png");
+  assert.equal(model.members, 100);
+  assert.equal(model.regionLabel, "🇺🇸 North America");
+  assert.equal(model.platform, "Crossplay");
+  assert.equal(model.playstyles.length, 4);
+  assert.equal(model.playstyles[0], "Competitive");
+  assert.equal(model.playstyles[1], "Casual");
+  assert.equal(model.playstyles[2], "Milsim");
+  assert.equal(model.playstyles[3], "Training/New Player Friendly");
+  assert.deepEqual(model.roster, []);
+  assert.deepEqual(model.announcements, []);
+  assert.deepEqual(model.featuredVideos, []);
+  assert.equal(model.url, "https://www.hllrallypoint.com/platoons/the-437-husky-squadron");
+
+  const html = render.renderBody(model);
+  assert.match(html, /class="platoon-page-logo platoon-logo-custom"/);
+  assert.match(html, /src="\/assets\/platoons\/the-437-husky-squadron\.png"/);
+  assert.doesNotMatch(html, /src="\/emblem\.svg"/);
+  assert.match(html, /North America/);
+  assert.match(html, /Crossplay/);
+  assert.match(html, /100 listed members/);
+  assert.match(html, /<ul class="tags"><li>Competitive<\/li><li>Casual<\/li><li>Milsim<\/li><li>Training\/New Player Friendly<\/li><\/ul>/);
+  assert.match(html, /Tight and very welcoming group\./);
+  assert.match(html, /21\+ Mature Group/);
+  assert.match(html, /href="https:\/\/discord\.com\/invite\/tGyxPR3JUp"/);
+  assert.match(html, /data-discord-code="tGyxPR3JUp"/);
+  assert.match(html, /Join Discord/);
+  assert.match(html, /Get your Rally Point badge/);
+  assert.doesNotMatch(html, /Member Roster/);
+  assert.doesNotMatch(html, /Platoon Announcements/);
+  assert.doesNotMatch(html, /Featured Gameplay Highlights/);
+  assert.doesNotMatch(html, /presented by/);
+  assert.doesNotMatch(html, /week-badge/);
+  assert.doesNotMatch(html, /Platoon of the Week/);
+
+  const template = read("platoon.html");
+  const page = platoonPage._pageFor(listed, "the-437-husky-squadron", template);
+  assert.equal(page.status, 200);
+  assert.match(page.html, /<title>The 437 Husky Squadron \| Hell Let Loose Platoon<\/title>/);
+  assert.match(page.html, /rel="canonical" href="https:\/\/www\.hllrallypoint\.com\/platoons\/the-437-husky-squadron"/);
+  assert.match(page.html, /content="index, follow"/);
+  assert.match(page.html, /"@type":"Organization"/);
+  assert.match(page.html, /https:\/\/discord\.com\/invite\/tGyxPR3JUp/);
+  assert.match(page.html, /Tight and very welcoming group\./);
+  assert.match(page.html, /<li>Competitive<\/li>/);
+  assert.match(page.html, /<li>Casual<\/li>/);
+  assert.match(page.html, /<li>Milsim<\/li>/);
+  assert.match(page.html, /<li>Training\/New Player Friendly<\/li>/);
+  assert.match(page.html, /class="platoon-page-logo platoon-logo-custom"/);
+  assert.match(page.html, /<img src="\/assets\/platoons\/the-437-husky-squadron\.png" alt="" width="76" height="76" decoding="async">/);
+  assert.doesNotMatch(page.html, /src="\/emblem\.svg"/);
+  assert.doesNotMatch(page.html, /<!--platoon-body-->/);
+
+  const meta = render.metaFor(model);
+  assert.match(meta.title, /The 437 Husky Squadron/);
+  assert.equal(meta.url, "https://www.hllrallypoint.com/platoons/the-437-husky-squadron");
+  assert.equal(meta.robots, "index, follow");
+  assert.ok(meta.description.length > 40 && meta.description.length <= 160);
+
+  const urls = sitemap._urlsFor(listed);
+  assert.ok(urls.includes("https://www.hllrallypoint.com/platoons/the-437-husky-squadron"));
+  const xml = sitemap._xmlFor(urls);
+  assert.match(xml, /<loc>https:\/\/www\.hllrallypoint\.com\/platoons\/the-437-husky-squadron<\/loc>/);
+});
+
 test("a platoon page renders escaped copy, a join link, and a badge", function () {
   const platoon = {
     name: 'Wolf <Pack>',
@@ -890,7 +1027,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v44/);
+  assert.match(sw, /rallypoint-v45/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
@@ -951,7 +1088,8 @@ test("member counts accept 10000 and the homepage lists Shorts instead of Region
   assert.equal(listed[3].members, 215);
   assert.equal(listed[4].members, 2951);
   assert.equal(listed[5].members, 200);
-  assert.equal(listed.reduce(function (sum, platoon) { return sum + platoon.members; }, 0), 3681);
+  assert.equal(listed[6].members, 100);
+  assert.equal(listed.reduce(function (sum, platoon) { return sum + platoon.members; }, 0), 3781);
   assert.equal(fields.LIMITS.members, 10000);
   const listing = {
     name: "Example Rifles",

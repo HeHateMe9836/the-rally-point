@@ -82,6 +82,16 @@ window.RALLY_PLATOONS = [
     playstyles: ["Casual"],
     members: 200,
     pitch: "Provide a fun, welcoming, and inclusive environment for all members. Whether you're new or a veteran, we aim to ensure every member has someone to play with."
+  },
+  {
+    name: "The 437 Husky Squadron",
+    discord: "https://discord.com/invite/tGyxPR3JUp",
+    logo: "/assets/platoons/the-437-husky-squadron.png",
+    region: "NA",
+    platform: "Crossplay",
+    playstyles: ["Competitive", "Casual", "Milsim", "Training/New Player Friendly"],
+    members: 100,
+    pitch: "Tight and very welcoming group. Run by OG HLL Vets. Northwest coast based. 420 and alcohol friendly. Comp experienced. Leagues; ICL, VCL currently 3rd place. Not strict, no ranks imposed on gamertag. No training demanded. Free speech protected, life comes first. 21+ Mature Group"
   }
   // {
   //   name: "Example Rifles",
