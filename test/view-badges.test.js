@@ -118,5 +118,5 @@ test("player pages and badge styles keep Short milestone pills readable", functi
   assert.match(css, /\.view-badge \{[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.view-badge--500 \{[\s\S]*background:\s*rgba\(74, 93, 35/);
   assert.match(css, /\.view-badge--1k,[\s\S]*border:\s*1px solid var\(--gold\)/);
-  assert.match(read("sw.js"), /rallypoint-v44/);
+  assert.match(read("sw.js"), /rallypoint-v45/);
 });

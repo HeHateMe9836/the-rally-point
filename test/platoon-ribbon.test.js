@@ -45,7 +45,8 @@ test("the ribbon reads live platoons.js and puts the featured unit first", funct
     "Hellbound Battalion",
     "6th Armoured Division",
     "THE 504TH DEVILS",
-    "Bad Company"
+    "Bad Company",
+    "The 437 Husky Squadron"
   ]);
 
   const html = ribbon.renderRibbon(entries);
@@ -59,6 +60,7 @@ test("the ribbon reads live platoons.js and puts the featured unit first", funct
   assert.match(html, /href="\/platoons\/6th-armoured-division"/);
   assert.match(html, /href="\/platoons\/the-504th-devils"/);
   assert.match(html, /href="\/platoons\/bad-company"/);
+  assert.match(html, /href="\/platoons\/the-437-husky-squadron"/);
   assert.match(html, /target="_blank" rel="noopener noreferrer"/);
   assert.match(html, /aria-hidden="true">·</);
   assert.equal((html.match(/<ul class="platoon-ribbon-track"/g) || []).length, 2);
@@ -174,7 +176,7 @@ test("ribbon CSS stays slim, pauses, and respects reduced motion", function () {
   assert.match(js, /RALLY_PLATOONS/);
 
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v44/);
+  assert.match(sw, /rallypoint-v45/);
   assert.doesNotMatch(sw, /rallypoint-v32/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.match(precache, /\/js\/platoon-ribbon\.js/);
