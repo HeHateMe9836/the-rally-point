@@ -890,7 +890,7 @@ test("analytics is on every page and the service worker leaves insights alone", 
   assert.match(read("analytics.js"), /track\("sponsor\/partner link clicked"/);
   assert.match(read("partners-page.js"), /data-partner-link/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v43/);
+  assert.match(sw, /rallypoint-v44/);
   assert.match(sw, /pathname\.startsWith\('\/_vercel\/'\)/);
   const precache = sw.slice(sw.indexOf("const urlsToCache"), sw.indexOf("];"));
   assert.doesNotMatch(precache, /_vercel/);
@@ -973,7 +973,7 @@ test("member counts accept 10000 and the homepage lists Shorts instead of Region
   assert.doesNotMatch(read("signup.html"), /max="999"/);
 
   const clips = require("../js/clips");
-  assert.equal(clips.shortsCount(), 16);
+  assert.equal(clips.shortsCount(), 17);
   assert.equal(clips.shortsCount([
     { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836" },
     { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836" }
