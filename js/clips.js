@@ -22,7 +22,8 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
-    { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 434 },
+    { youtubeId: "r-1O32XUhec", title: "Not On My Watch!", creator: "HeHateMe#9836", date: "2026-12-29", format: "short", views: 840 },
+    { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 699 },
     { youtubeId: "8YfYbVLz4ZE", title: "MG Covering Push!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 574 },
     { youtubeId: "9fODaIhT_A4", title: "MG Effective!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1104 },
     { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1099 },

@@ -62,30 +62,31 @@ test("Short cards render the matching view badge and skip clips under 500 views"
   const list = clips.clips();
   const feed = clips.renderFeed(list);
   const low = list.find(function (clip) { return clip.youtubeId === "C2dgJBvbPEU"; });
-  const newest = list.find(function (clip) { return clip.youtubeId === "ABOacXI8TBg"; });
-  const fiveHundred = list.find(function (clip) { return clip.youtubeId === "8YfYbVLz4ZE"; });
+  const newest = list.find(function (clip) { return clip.youtubeId === "r-1O32XUhec"; });
+  const fiveHundred = list.find(function (clip) { return clip.youtubeId === "ABOacXI8TBg"; });
   const thousand = list.find(function (clip) { return clip.youtubeId === "vjZQDEb36Zk"; });
 
   assert.equal(low.views, 59);
-  assert.equal(newest.title, "Supply Truck & Commander Eliminated!");
-  assert.equal(newest.views, 434);
-  assert.equal(fiveHundred.title, "MG Covering Push!");
-  assert.equal(fiveHundred.views, 574);
+  assert.equal(newest.title, "Not On My Watch!");
+  assert.equal(newest.views, 840);
+  assert.equal(fiveHundred.title, "Supply Truck & Commander Eliminated!");
+  assert.equal(fiveHundred.views, 699);
   assert.equal(thousand.views, 1395);
   assert.equal(clips.formatViewBadge(low.views), null);
-  assert.equal(clips.formatViewBadge(newest.views), null);
+  assert.deepEqual(clips.formatViewBadge(newest.views), { label: "500+ views", tier: "500" });
   assert.deepEqual(clips.formatViewBadge(fiveHundred.views), { label: "500+ views", tier: "500" });
   assert.deepEqual(clips.formatViewBadge(thousand.views), { label: "1K+ views", tier: "1k" });
 
   const lowCard = cardFor(feed, "C2dgJBvbPEU");
-  const newestCard = cardFor(feed, "ABOacXI8TBg");
-  const fiveHundredCard = cardFor(feed, "8YfYbVLz4ZE");
+  const newestCard = cardFor(feed, "r-1O32XUhec");
+  const fiveHundredCard = cardFor(feed, "ABOacXI8TBg");
   const thousandCard = cardFor(feed, "vjZQDEb36Zk");
 
   assert.doesNotMatch(lowCard, /view-badge/);
   assert.doesNotMatch(lowCard, /views/);
-  assert.doesNotMatch(newestCard, /view-badge/);
-  assert.doesNotMatch(newestCard, /views/);
+  assert.match(newestCard, /class="view-badge view-badge--500"/);
+  assert.match(newestCard, />500\+ views</);
+  assert.doesNotMatch(newestCard, /1K\+ views/);
   assert.match(fiveHundredCard, /class="view-badge view-badge--500"/);
   assert.match(fiveHundredCard, />500\+ views</);
   assert.doesNotMatch(fiveHundredCard, /1K\+ views/);
@@ -107,16 +108,17 @@ test("Short cards render the matching view badge and skip clips under 500 views"
 test("player pages and badge styles keep Short milestone pills readable", function () {
   const page = playerPage._pageFor(clips.clips(), [], "hehateme-9836", read("player.html"));
   assert.equal(page.status, 200);
-  assert.match(page.html, /data-youtube-id="8YfYbVLz4ZE"/);
+  assert.match(page.html, /data-youtube-id="r-1O32XUhec"/);
+  assert.match(cardFor(page.html, "r-1O32XUhec"), />500\+ views</);
+  assert.match(cardFor(page.html, "ABOacXI8TBg"), />500\+ views</);
   assert.match(cardFor(page.html, "8YfYbVLz4ZE"), />500\+ views</);
   assert.match(cardFor(page.html, "9fODaIhT_A4"), />1K\+ views</);
   assert.match(cardFor(page.html, "vjZQDEb36Zk"), />1K\+ views</);
-  assert.doesNotMatch(cardFor(page.html, "ABOacXI8TBg"), /view-badge/);
   assert.doesNotMatch(cardFor(page.html, "C2dgJBvbPEU"), /view-badge/);
 
   const css = read("style.css");
   assert.match(css, /\.view-badge \{[\s\S]*white-space:\s*nowrap/);
   assert.match(css, /\.view-badge--500 \{[\s\S]*background:\s*rgba\(74, 93, 35/);
   assert.match(css, /\.view-badge--1k,[\s\S]*border:\s*1px solid var\(--gold\)/);
-  assert.match(read("sw.js"), /rallypoint-v45/);
+  assert.match(read("sw.js"), /rallypoint-v46/);
 });

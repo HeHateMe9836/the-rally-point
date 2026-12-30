@@ -18,6 +18,7 @@ function read(rel) {
 }
 
 const CLIPS = [
+  ["r-1O32XUhec", "Not On My Watch!"],
   ["ABOacXI8TBg", "Supply Truck & Commander Eliminated!"],
   ["8YfYbVLz4ZE", "MG Covering Push!"],
   ["9fODaIhT_A4", "MG Effective!"],
@@ -56,7 +57,7 @@ test("the frontline QR is a local asset and decodes to the site", function () {
   assert.match(index, /Every Battle Has a Story\./);
   assert.match(index, /google-site-verification" content="QJqSp8S0Hedd3AGERfsPe7Z9ewYwaqTA9mX49iHe_0k"/);
   const sw = read("sw.js");
-  assert.match(sw, /rallypoint-v45/);
+  assert.match(sw, /rallypoint-v46/);
   assert.match(sw, /join-frontline-qr\.svg/);
   assert.match(sw, /join-frontline-qr\.png/);
   assert.match(read("style.css"), /prefers-reduced-motion:\s*reduce/);
@@ -157,11 +158,11 @@ test("Platoon HQ sections render roster, announcements, and clips only when pres
   assert.doesNotMatch(rosterHtml, /Featured Gameplay Highlights/);
 });
 
-test("the founder profile shows the seventeen real Shorts and no invented stats", function () {
+test("the founder profile shows the eighteen real Shorts and no invented stats", function () {
   const page = read("hehateme.html");
   const videos = read("js/clips.js");
   const ids = Array.from(videos.matchAll(/youtubeId:\s*"([A-Za-z0-9_-]{11})"/g), function (match) { return match[1]; });
-  assert.equal(ids.length, 17);
+  assert.equal(ids.length, 18);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(ids, CLIPS.map(function (clip) { return clip[0]; }));
   CLIPS.forEach(function (clip) {
