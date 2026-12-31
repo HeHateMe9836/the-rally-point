@@ -22,7 +22,9 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
-    { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 52 },
+    { youtubeId: "KcJVAdXG7Lw", title: "Can you see the enemy?", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 818 },
+    { youtubeId: "iNE1kmlVy5M", title: "Hell Let Loose Short", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 903 },
+    { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 874 },
     { youtubeId: "r-1O32XUhec", title: "Not On My Watch!", creator: "HeHateMe#9836", date: "2026-12-29", format: "short", views: 837 },
     { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 743 },
     { youtubeId: "8YfYbVLz4ZE", title: "MG Covering Push!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 574 },
