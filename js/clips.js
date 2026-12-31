@@ -22,25 +22,27 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
-    { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 52 },
-    { youtubeId: "r-1O32XUhec", title: "Not On My Watch!", creator: "HeHateMe#9836", date: "2026-12-29", format: "short", views: 837 },
-    { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 743 },
-    { youtubeId: "8YfYbVLz4ZE", title: "MG Covering Push!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 574 },
-    { youtubeId: "9fODaIhT_A4", title: "MG Effective!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1104 },
-    { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1099 },
-    { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1046 },
-    { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", creator: "HeHateMe#9836", date: "2026-12-26", format: "short", views: 1101 },
-    { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1124 },
-    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 59 },
-    { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1334 },
-    { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1395 },
-    { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1286 },
-    { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 723 },
-    { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1115 },
-    { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1247 },
-    { youtubeId: "TuAuCGE8vGI", title: "ping ping!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1260 },
-    { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1250 },
-    { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", creator: "HeHateMe#9836", date: "2026-12-23", format: "short", views: 1109 }
+    { youtubeId: "KcJVAdXG7Lw", title: "Can you see the enemy?", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 854 },
+    { youtubeId: "iNE1kmlVy5M", title: "December 30, 2026", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 901 },
+    { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 880 },
+    { youtubeId: "r-1O32XUhec", title: "Not On My Watch!", creator: "HeHateMe#9836", date: "2026-12-29", format: "short", views: 915 },
+    { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 770 },
+    { youtubeId: "8YfYbVLz4ZE", title: "MG Covering Push!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 659 },
+    { youtubeId: "9fODaIhT_A4", title: "MG Effective!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1243 },
+    { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1243 },
+    { youtubeId: "3c5Dw6Kra-Y", title: "All but one! Garrison Marked.", creator: "HeHateMe#9836", date: "2026-12-27", format: "short", views: 1088 },
+    { youtubeId: "64oDOBorkgw", title: "Pure Chaos! Enemy Advancing!", creator: "HeHateMe#9836", date: "2026-12-26", format: "short", views: 1213 },
+    { youtubeId: "0Ln0dLit4Ic", title: "The Hunter Becomes The Hunted", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1175 },
+    { youtubeId: "C2dgJBvbPEU", title: "Poor Little Fella!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 78 },
+    { youtubeId: "xUTdXeBEu5E", title: "Road Raging Bastard!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1342 },
+    { youtubeId: "vjZQDEb36Zk", title: "Found Their Garrison!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1424 },
+    { youtubeId: "ewTA4QBzwkE", title: "Squad & Outpost Deleted!", creator: "HeHateMe#9836", date: "2026-12-25", format: "short", views: 1298 },
+    { youtubeId: "oL7xjFcZulk", title: "MG Trench Cleanup On Aisle #4", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 728 },
+    { youtubeId: "3QSsqkh0GP8", title: "It's All About Them Angles!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1120 },
+    { youtubeId: "fwpF_4khRVE", title: "Harry! You're Alive, But You're A Horrible Shot!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1249 },
+    { youtubeId: "TuAuCGE8vGI", title: "ping ping!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1265 },
+    { youtubeId: "N_5EO5dsr7Q", title: "MG Hip Fire Cleanup!", creator: "HeHateMe#9836", date: "2026-12-24", format: "short", views: 1253 },
+    { youtubeId: "v9NzTvjcbyM", title: "Flank Denied! Go Around!", creator: "HeHateMe#9836", date: "2026-12-23", format: "short", views: 1112 }
   ];
 
   function escapeHtml(value) {
