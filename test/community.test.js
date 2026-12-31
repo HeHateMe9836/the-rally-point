@@ -18,6 +18,7 @@ function read(rel) {
 }
 
 const CLIPS = [
+  ["68l9MSrmVdk", "Hipfire Headshot!"],
   ["r-1O32XUhec", "Not On My Watch!"],
   ["ABOacXI8TBg", "Supply Truck & Commander Eliminated!"],
   ["8YfYbVLz4ZE", "MG Covering Push!"],
@@ -158,11 +159,11 @@ test("Platoon HQ sections render roster, announcements, and clips only when pres
   assert.doesNotMatch(rosterHtml, /Featured Gameplay Highlights/);
 });
 
-test("the founder profile shows the eighteen real Shorts and no invented stats", function () {
+test("the founder profile shows the nineteen real Shorts and no invented stats", function () {
   const page = read("hehateme.html");
   const videos = read("js/clips.js");
   const ids = Array.from(videos.matchAll(/youtubeId:\s*"([A-Za-z0-9_-]{11})"/g), function (match) { return match[1]; });
-  assert.equal(ids.length, 18);
+  assert.equal(ids.length, 19);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(ids, CLIPS.map(function (clip) { return clip[0]; }));
   CLIPS.forEach(function (clip) {
