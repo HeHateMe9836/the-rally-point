@@ -15,7 +15,9 @@ const HOOK = "https://discord.com/api/webhooks/123456789012345678/clipTokenSecre
 const originalFetch = global.fetch;
 
 const SHORTS = [
-  { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", date: "2026-12-28", views: 434 },
+  { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", date: "2026-12-30", views: 52 },
+  { youtubeId: "r-1O32XUhec", title: "Not On My Watch!", date: "2026-12-29", views: 837 },
+  { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", date: "2026-12-28", views: 743 },
   { youtubeId: "8YfYbVLz4ZE", title: "MG Covering Push!", date: "2026-12-28", views: 574 },
   { youtubeId: "9fODaIhT_A4", title: "MG Effective!", date: "2026-12-27", views: 1104 },
   { youtubeId: "IaAa0HDk3eA", title: "Using MG Like a Sniper!", date: "2026-12-27", views: 1099 },
@@ -206,7 +208,7 @@ test("a platoon name is not stored as a slug in the approval snippet", async fun
 });
 });
 
-test("the shared clip list is the seventeen real HeHateMe Shorts and invents nothing", function () {
+test("the shared clip list is the nineteen real HeHateMe Shorts and invents nothing", function () {
   const list = clips.clips();
   const listed = loadPlatoons();
   assert.equal(listed.length, 7);
@@ -224,8 +226,8 @@ test("the shared clip list is the seventeen real HeHateMe Shorts and invents not
   assert.equal(listed[4].featuredVideos, undefined);
   assert.equal(listed[5].featuredVideos, undefined);
   assert.equal(listed[6].featuredVideos, undefined);
-  assert.equal(list.length, 17);
-  assert.equal(clips.shortsCount(), 17);
+  assert.equal(list.length, 19);
+  assert.equal(clips.shortsCount(), 19);
   assert.deepEqual(list.map(function (clip) { return clip.youtubeId; }), REAL_IDS);
   assert.equal(new Set(REAL_IDS).size, REAL_IDS.length);
   list.forEach(function (clip, index) {
@@ -249,7 +251,7 @@ test("the shared clip list is the seventeen real HeHateMe Shorts and invents not
   assert.match(read("videos.html"), /Watch YouTube Shorts from HeHateMe/);
   assert.doesNotMatch(read("videos.html"), /machine-gun clips/);
   assert.match(read("hehateme.html"), /videos\.html#submit-clip/);
-  assert.match(read("sw.js"), /rallypoint-v45/);
+  assert.match(read("sw.js"), /rallypoint-v46/);
   assert.doesNotMatch(read("sw.js"), /rallypoint-v31/);
   assert.match(read("sw.js"), /\/js\/clips\.js/);
   assert.match(read("sw.js"), /\/submit-clip\.js/);
@@ -267,7 +269,7 @@ test("the shared clip list is the seventeen real HeHateMe Shorts and invents not
 test("every approved Short renders a vertical thumbnail, shorts link, and nocookie embed id", function () {
   const list = clips.clips();
   const feed = clips.renderFeed(list);
-  assert.equal((feed.match(/class="video-card is-short"/g) || []).length, 17);
+  assert.equal((feed.match(/class="video-card is-short"/g) || []).length, 19);
   REAL_IDS.forEach(function (id, index) {
     assert.match(feed, new RegExp('data-youtube-id="' + id + '"'));
     assert.match(feed, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
@@ -379,7 +381,7 @@ test("the founder player page lists his real clips and the sitemap can name it",
   const page = playerPage._pageFor(list, [], "hehateme-9836", read("player.html"));
   assert.equal(page.status, 200);
   assert.match(page.html, /HeHateMe#9836/);
-  assert.match(page.html, /17 approved clips/);
+  assert.match(page.html, /19 approved clips/);
   REAL_IDS.forEach(function (id) {
     assert.match(page.html, new RegExp(id));
     assert.match(page.html, new RegExp("https://i\\.ytimg\\.com/vi/" + id + "/oar2\\.jpg"));
@@ -388,7 +390,7 @@ test("the founder player page lists his real clips and the sitemap can name it",
   assert.match(page.html, /500\+ views/);
   assert.match(page.html, /1K\+ views/);
   assert.doesNotMatch(page.html, /59 views/);
-  const firstNew = page.html.indexOf("ABOacXI8TBg");
+  const firstNew = page.html.indexOf("68l9MSrmVdk");
   const firstOld = page.html.indexOf("v9NzTvjcbyM");
   assert.ok(firstNew > -1 && firstOld > firstNew);
   assert.match(page.html, /No platoon is listed on these clips yet/);
