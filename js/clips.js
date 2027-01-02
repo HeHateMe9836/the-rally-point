@@ -22,6 +22,7 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
+    { youtubeId: "fuaQDS8qRqM", title: "Painting the walls red!", creator: "HeHateMe#9836", date: "2027-01-02", format: "short", views: 990 },
     { youtubeId: "6kzqkeYZfLc", title: "2nd Rangers for the win!", creator: "HeHateMe#9836", date: "2027-01-01", format: "short", views: 198 },
     { youtubeId: "0SKG0Eo-Kzk", title: "No Flanky Flanky!", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 15 },
     { youtubeId: "KcJVAdXG7Lw", title: "Can you see the enemy?", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 1064 },
