@@ -22,9 +22,11 @@
   var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
   var CLIPS = [
-    { youtubeId: "KcJVAdXG7Lw", title: "Can you see the enemy?", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 854 },
-    { youtubeId: "iNE1kmlVy5M", title: "December 30, 2026", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 901 },
-    { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 880 },
+    { youtubeId: "6kzqkeYZfLc", title: "2nd Rangers for the win!", creator: "HeHateMe#9836", date: "2027-01-01", format: "short", views: 198 },
+    { youtubeId: "0SKG0Eo-Kzk", title: "No Flanky Flanky!", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 15 },
+    { youtubeId: "KcJVAdXG7Lw", title: "Can you see the enemy?", creator: "HeHateMe#9836", date: "2026-12-31", format: "short", views: 1064 },
+    { youtubeId: "iNE1kmlVy5M", title: "December 30, 2026", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 1146 },
+    { youtubeId: "68l9MSrmVdk", title: "Hipfire Headshot!", creator: "HeHateMe#9836", date: "2026-12-30", format: "short", views: 1024 },
     { youtubeId: "r-1O32XUhec", title: "Not On My Watch!", creator: "HeHateMe#9836", date: "2026-12-29", format: "short", views: 915 },
     { youtubeId: "ABOacXI8TBg", title: "Supply Truck & Commander Eliminated!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 770 },
     { youtubeId: "8YfYbVLz4ZE", title: "MG Covering Push!", creator: "HeHateMe#9836", date: "2026-12-28", format: "short", views: 659 },
